@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-09-15 授業ノート</title>
+<style>
+/* Hallmark · macrostructure: Long Document(準拠) · tone: editorial · anchor hue: navy+amber */
+/* ==== tokens.css(共通デザイントークン。DESIGN-SYSTEM.md 準拠) ==== */
+:root {
+  --brand:#1f3a5f; --brand-strong:#152a47; --brand-soft:#eef3f9; --accent:#c2872b;
+  --ink:#14181f; --ink-soft:#3a4150; --muted:#6b7280;
+  --bg:#ffffff; --bg-subtle:#f7f8fa; --surface:#ffffff;
+  --line:#e6e8ec; --line-soft:#f0f1f4;
+  --ok:#059669; --warn:#d97706; --bad:#dc2626;
+  --font-sans:"Inter","Helvetica Neue","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",system-ui,sans-serif;
+  --font-serif:"Charter","Georgia","Hiragino Mincho ProN","Yu Mincho",serif;
+  --font-mono:"SFMono-Regular","Consolas","Menlo",monospace;
+  --fs-xs:.75rem; --fs-sm:.875rem; --fs-base:1rem; --fs-lg:1.25rem;
+  --fs-xl:1.563rem; --fs-2xl:1.953rem; --fs-3xl:2.441rem; --fs-4xl:3.052rem;
+  --leading:1.8; --leading-tight:1.3;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px;
+  --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px; --sp-9:96px;
+  --radius-sm:8px; --radius:14px; --radius-lg:20px; --radius-full:999px;
+  --shadow-sm:0 1px 2px rgba(20,24,31,.05);
+  --shadow:0 2px 8px rgba(20,24,31,.06),0 1px 2px rgba(20,24,31,.04);
+  --shadow-lg:0 12px 32px rgba(20,24,31,.10);
+  --measure:720px; --container:1120px;
+}
+
+/* ==== print-report.css(紙面スタイル) ==== */
+body{font-family:var(--font-serif);font-size:11.5pt;line-height:1.85;color:var(--ink);background:var(--bg-subtle);margin:0;}
+.page{max-width:760px;margin:32px auto;background:#fff;padding:64px 72px;box-shadow:var(--shadow-lg);border-radius:4px;}
+.report-head{border-bottom:3px solid var(--brand);padding-bottom:var(--sp-4);margin-bottom:var(--sp-7);}
+.report-head .eyebrow{font-family:var(--font-sans);font-size:var(--fs-sm);letter-spacing:.08em;text-transform:uppercase;color:var(--brand);font-weight:700;margin-bottom:var(--sp-2);}
+.report-head h1{font-family:var(--font-sans);font-size:24pt;line-height:1.3;margin:0 0 var(--sp-3);}
+.report-head .meta{font-family:var(--font-sans);color:var(--muted);font-size:var(--fs-sm);}
+h1,h2,h3,h4{font-family:var(--font-sans);line-height:1.3;font-style:normal;}
+h2{font-size:15.5pt;margin:1.8em 0 .6em;padding-bottom:.25em;border-bottom:1px solid var(--line);color:var(--brand-strong);}
+h3{font-size:12.5pt;color:var(--ink-soft);margin:1.4em 0 .4em;}
+h4{font-size:11pt;color:var(--brand-strong);margin:1.1em 0 .3em;}
+p{margin:0 0 1em;text-align:justify;}
+.lead{font-size:13pt;color:var(--ink-soft);font-family:var(--font-sans);text-align:left;}
+ul,ol{padding-left:1.4em;margin:0 0 1em;}
+li{margin:.35em 0;}
+blockquote{margin:1em 0;padding:.7em 1.2em;border-left:3px solid var(--brand);background:var(--brand-soft);color:var(--ink-soft);border-radius:0 6px 6px 0;font-family:var(--font-sans);font-size:var(--fs-sm);line-height:1.7;}
+blockquote cite{display:block;margin-top:.5em;color:var(--muted);font-style:normal;font-size:var(--fs-xs);}
+.callout{font-family:var(--font-sans);font-size:var(--fs-sm);border-left:4px solid var(--accent);background:#fbf4e6;padding:12px 16px;border-radius:0 8px 8px 0;margin:1em 0;color:var(--ink-soft);}
+.callout strong{color:var(--brand-strong);}
+table{border-collapse:collapse;width:100%;font-family:var(--font-sans);font-size:9.8pt;margin:1.2em 0;}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;}
+thead th{background:var(--bg-subtle);border-bottom:2px solid var(--line);}
+.toc{font-family:var(--font-sans);font-size:var(--fs-sm);background:var(--bg-subtle);border-radius:var(--radius-sm);padding:var(--sp-5) var(--sp-6);margin:0 0 var(--sp-7);}
+.toc div.ttl{font-weight:700;color:var(--brand-strong);margin-bottom:var(--sp-2);letter-spacing:.04em;}
+.toc ol{margin:0 0 .6em;padding-left:1.2em;}
+.toc .part-label{font-size:var(--fs-xs);letter-spacing:.06em;color:var(--accent);font-weight:700;margin-top:.9em;}
+.toc a{color:var(--ink-soft);text-decoration:none;}
+.toc a:hover{color:var(--brand);text-decoration:underline;}
+.glossary dt{font-family:var(--font-sans);font-weight:700;color:var(--brand-strong);margin-top:.9em;}
+.glossary dd{margin:.2em 0 0;}
+
+/* ==== この回で足した部品 ==== */
+.part-open{margin:var(--sp-8) 0 var(--sp-5);padding:var(--sp-5) 0 0;border-top:3px solid var(--brand);}
+.part-open .num{font-family:var(--font-sans);font-size:var(--fs-xs);letter-spacing:.12em;color:var(--accent);font-weight:700;}
+.part-open h2{border:0;margin:.2em 0 .3em;padding:0;font-size:19pt;color:var(--brand-strong);}
+.part-open .zh{font-family:var(--font-sans);color:var(--muted);font-size:var(--fs-sm);}
+.zh-inline{font-family:var(--font-sans);color:var(--muted);font-size:.86em;font-weight:400;}
+.goals{font-family:var(--font-sans);font-size:var(--fs-sm);background:var(--brand-soft);border-radius:var(--radius-sm);padding:var(--sp-4) var(--sp-5);margin:0 0 var(--sp-6);color:var(--ink-soft);}
+.goals .ttl{font-weight:700;color:var(--brand-strong);margin-bottom:.3em;}
+.goals ol{margin:0;padding-left:1.3em;}
+.chart{font-family:var(--font-sans);font-size:var(--fs-sm);margin:1.4em 0;}
+.chart .ttl{font-weight:700;color:var(--brand-strong);margin-bottom:.2em;}
+.chart .src{color:var(--muted);font-size:var(--fs-xs);margin-top:.5em;}
+.bar-row{display:grid;grid-template-columns:150px 1fr 44px;align-items:center;gap:10px;margin:5px 0;}
+.bar-row .lb{color:var(--ink-soft);}
+.bar-track{background:var(--line-soft);border-radius:var(--radius-full);height:10px;overflow:hidden;}
+.bar-fill{height:100%;background:var(--brand);border-radius:inherit;}
+.bar-row.hi .lb{color:var(--bad);font-weight:700;}
+.bar-row.hi .bar-fill{background:var(--bad);}
+.bar-row .vl{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;}
+.note-gap{font-family:var(--font-sans);font-size:var(--fs-xs);color:var(--muted);border-left:3px solid var(--line);padding:.4em 0 .4em 12px;margin:1.2em 0;}
+
+@page{size:A4;margin:20mm;}
+@media print{
+  body{background:#fff;}
+  .page{box-shadow:none;margin:0;max-width:100%;padding:0;border-radius:0;}
+  h2,h3{break-after:avoid;}
+  table,blockquote,.chart{break-inside:avoid;}
+}
+@media (max-width:480px){
+  .page{padding:32px 20px;margin:0;box-shadow:none;}
+  .report-head h1{font-size:19pt;}
+  .part-open h2{font-size:16pt;}
+  .bar-row{grid-template-columns:118px 1fr 40px;gap:8px;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="report-head">
+    <div class="eyebrow">アメリカと中国の政治 ・ 授業ノート</div>
+    <h1>大統領はなぜ強くなったのか、官僚機構はなぜ動きにくいのか</h1>
+    <div class="meta">2026年9月15日の授業(14:20頃〜15:50) ・ 復習まとめ</div>
+  </header>
+
+  <p class="lead">
+    この回は、アメリカ連邦政府の「行政のかたまり」を2つに分けて見ていく内容でした。
+    前半が<strong>大統領制度</strong>、後半が<strong>連邦官僚制度</strong>です。
+    貫いているテーマは一つで、「憲法がほとんど中身を書かなかった行政権が、
+    200年かけてどう膨らみ、どこで引っかかるようになったか」。
+    大統領は<em>権力が伸びた側</em>、官僚機構は<em>膨らんだのに信頼されない側</em>として対になっています。
+    スライドは中国語だったので、試験で使える中国語の言い方を見出しに併記しました。
+  </p>
+
+  <nav class="toc">
+    <div class="ttl">目次</div>
+    <div class="part-label">第1部 ・ 大統領制度</div>
+    <ol>
+      <li><a href="#s1">大統領権力の拡張</a></li>
+      <li><a href="#s2">大統領の職責と役割 ― 5つの顔</a></li>
+      <li><a href="#s3">大統領を支える仕組み</a></li>
+      <li><a href="#s4">大統領と議会 ― 終わらない綱引き</a></li>
+      <li><a href="#s5">大統領と国民 ― 変わり続ける関係</a></li>
+    </ol>
+    <div class="part-label">第2部 ・ 連邦官僚制度</div>
+    <ol start="6">
+      <li><a href="#s6">官僚機構はどう組み立てられているか</a></li>
+      <li><a href="#s7">官僚機構は実際に何をしているか</a></li>
+      <li><a href="#s8">誰が官僚なのか</a></li>
+      <li><a href="#s9">官僚機構は誰から影響を受けるか</a></li>
+      <li><a href="#s10">争点と課題 ― 嫌われながら膨らむ組織</a></li>
+    </ol>
+    <ol start="11">
+      <li><a href="#gloss">覚えておきたい用語(中日対訳)</a></li>
+    </ol>
+  </nav>
+
+  <!-- ============================ 第1部 ============================ -->
+  <div class="part-open">
+    <div class="num">PART 1</div>
+    <h2>アメリカの大統領制度</h2>
+    <div class="zh">美国 总统制度</div>
+  </div>
+
+  <div class="goals">
+    <div class="ttl">この部の学習目標(学习目标)</div>
+    <ol>
+      <li>大統領権力の拡張を追跡する(追踪总统权力的扩张)</li>
+      <li>大統領の役割と職責を確定する(确定总统的角色和职责)</li>
+      <li>大統領顧問の組織と機能を説明する(描述总统顾问的组织和职能)</li>
+      <li>大統領と議会の衝突を分析する(分析总统与国会之间的冲突)</li>
+      <li>大統領とアメリカ国民の関係を説明する(描述总统与美国人民之间的关系)</li>
+    </ol>
+  </div>
+
+  <h2 id="s1">1. 大統領権力の拡張 <span class="zh-inline">总统权力的扩张</span></h2>
+
+  <h3>出発点は「ほとんど何も書いていない憲法」</h3>
+  <p>
+    大統領の権力がどこから来るかというと、憲法の<strong>第2条(第二条款)</strong>です。
+    ただ、そこに書かれているのは驚くほど少なく、授業では3つだけ挙がりました。
+  </p>
+  <ul>
+    <li><strong>武装部隊の総司令官</strong>(武装部队总司令 ＝ Commander in Chief)</li>
+    <li><strong>各部門の長官を任命し、その意見を求める</strong>(任命并征求部门负责人的意见)</li>
+    <li><strong>議会に政策を勧告する</strong>(向国会推荐政策)</li>
+  </ul>
+  <p>
+    そしてもう一つ、拡張を可能にした要因が<strong>法文の曖昧さと柔軟さ</strong>(模糊灵活的法律措辞)です。
+    書き方がぼんやりしているおかげで、①<strong>司法解釈の余地</strong>(司法解释的空间)が生まれ、
+    ②<strong>実践がそれを埋めていく</strong>(鼓励实践)。
+    つまり大統領権力は、憲法を書き換えることではなく「やってみて前例にする」ことで伸びてきた、というのがこの節の骨です。
+  </p>
+  <div class="callout">
+    <strong>試験に出そうな一言:</strong> 大統領権力の拡張は「制憲者の設計」＋「曖昧な法文言」の二段構え。
+    設計が小さかったからこそ、曖昧さが後から効いた。
+  </div>
+
+  <h3>休眠時期 ― 19世紀の大統領は弱かった <span class="zh-inline">休眠时期的总统</span></h3>
+  <p>
+    建国から19世紀の大半まで、大統領職は「休眠」状態と呼ばれます。理由は個人の資質ではなく<strong>構造的要因</strong>(结构性因素)。
+  </p>
+  <ul>
+    <li><strong>アメリカ経済の構造</strong>によるもの(美国经济结构所致) ― 連邦政府が経済に関与する余地がまだ小さい</li>
+    <li><strong>アメリカの国力</strong>によるもの(美国国家实力所致) ― 国際的な存在感が小さく、外交・軍事の出番も小さい</li>
+  </ul>
+  <p>
+    その中でも例外的に力を発揮した「休眠時期の傑出した大統領」(休眠时期的杰出总统)として挙がったのが、
+    <strong>ワシントン、ジェファソン、ジャクソン、ポーク、リンカーン</strong>の5人です。
+    いずれも建国・領土拡張・戦争といった、構造が例外的に大統領を必要とした場面に当たっています。
+  </p>
+  <p>
+    この「小ささ」を体感させるためにワシントンの閲兵の絵が出て、数字が添えられていました。
+    <strong>常備軍700人 → 現在は現役140万人＋予備役110万人</strong>。
+    軍の規模がそのまま、総司令官という肩書きの重みの変化になっている、という見せ方です。
+  </p>
+
+  <h3>20世紀の変革 <span class="zh-inline">二十世纪的变革</span></h3>
+  <p>
+    ここが第1部の山場です。授業では「精力的な人物」と「構造の変化」が<strong>結合した</strong>ときに権力が飛躍する、と整理されていました。
+    人だけでも、状況だけでも足りない、という点が大事です。
+  </p>
+  <table>
+    <thead><tr><th style="width:11em">大統領</th><th>何が拡張の引き金になったか</th></tr></thead>
+    <tbody>
+      <tr><td>セオドア・ローズヴェルト<br><span class="zh-inline">西奥多·罗斯福</span></td><td>精力的な人物と構造変化の結合(精力充沛的人和结构变化的结合)。拡張モデルの原型</td></tr>
+      <tr><td>ウッドロー・ウィルソン<br><span class="zh-inline">伍德罗·威尔逊</span></td><td>経済への規制(经济监管)、第一次世界大戦(一战)</td></tr>
+      <tr><td>フランクリン・ローズヴェルト<br><span class="zh-inline">富兰克林·罗斯福</span></td><td>ニューディール(新政)、第二次世界大戦(二战)。行政国家の完成期</td></tr>
+      <tr><td>ジョン・F・ケネディ<br><span class="zh-inline">约翰·肯尼迪</span></td><td>テレビメディアの台頭(电视媒体的兴起)。国民に直接語りかける手段を得た</td></tr>
+      <tr><td>ロナルド・レーガン<br><span class="zh-inline">罗纳德·里根</span></td><td>保守主義アジェンダ(保守主义议程)、活力ある大統領像の再現(充满活力的总统再现)</td></tr>
+      <tr><td>ジョージ・W・ブッシュ<br><span class="zh-inline">乔治·布什</span></td><td>大統領権力の広い解釈(对总统权力的宽泛解读)</td></tr>
+      <tr><td>バラク・オバマ<br><span class="zh-inline">巴拉克·奥巴马</span></td><td>経済刺激計画(2008年サブプライム危機への対応)、平価医療法案＝ACA(平价医疗法案)</td></tr>
+      <tr><td>ドナルド・トランプ<br><span class="zh-inline">唐纳德·特朗普</span></td><td>言辞と弾劾(言辞和弹劾 ＝ 言語スタイル・メディア関係・反エスタブリッシュメント)／部分的な保守アジェンダ(移民政策・減税・貿易協定の見直し)</td></tr>
+    </tbody>
+  </table>
+  <p>
+    このリストにはスライド写真も添えられていました。
+    FDRのニューディールを象徴する<strong>フーバーダム</strong>の工事現場、
+    冷戦を終わらせにいった<strong>レーガンとゴルバチョフの赤の広場</strong>、
+    <strong>「戦争指導者」</strong>としてのブッシュ・チェイニー・ラムズフェルド、
+    そして机の上で署名される<strong>大統領令(Executive Orders)</strong>。
+    どれも「議会を通さずに大統領が動かした場面」を並べている、と読むと筋が通ります。
+  </p>
+
+  <!-- ---------------- 2 ---------------- -->
+  <h2 id="s2">2. 大統領の職責と役割 ― 5つの顔 <span class="zh-inline">总统的职责和角色</span></h2>
+  <p>
+    大統領という一人の人物が、同時に5つの役割を兼ねています。これが第1部で一番の暗記ポイントです。
+  </p>
+  <table>
+    <thead><tr><th style="width:12em">役割</th><th>中身</th></tr></thead>
+    <tbody>
+      <tr><td><strong>国家元首</strong><br><span class="zh-inline">国家元首</span></td><td>象徴としての役割</td></tr>
+      <tr><td><strong>国内政策の責任者</strong><br><span class="zh-inline">国内政策负责人</span></td><td>立法リーダー＋経済管理者</td></tr>
+      <tr><td><strong>行政長官</strong><br><span class="zh-inline">行政长官</span></td><td>法の執行・人事・行政命令</td></tr>
+      <tr><td><strong>外交政策と軍事の指導者</strong><br><span class="zh-inline">外交政策和军事领袖</span></td><td>外交の顔＋三軍統帥</td></tr>
+      <tr><td><strong>党首</strong><br><span class="zh-inline">党首</span></td><td>自分の政党のトップ</td></tr>
+    </tbody>
+  </table>
+
+  <h4>① 国家元首 ― 「象徴性」が権力の燃料になる</h4>
+  <p>スライドは<strong>象徴性</strong>(象征性)という一語でまとめ、そこから3つに分けていました。</p>
+  <ol>
+    <li>国家の権威と団結の象徴(国家权威和团结的象征)</li>
+    <li>儀礼上の職責(礼仪职责)</li>
+    <li><strong>大統領が権力を行使するのを助ける役割</strong>(有助于总统行使权力的角色)</li>
+  </ol>
+  <div class="callout">
+    <strong>ここが面白いところ:</strong> 3番目が重要。儀礼的で無害に見える「国家の象徴」という立場が、
+    実際の政治的な力を通しやすくしている。日本の天皇のような純粋な象徴元首と違い、
+    アメリカでは象徴と実権が同じ人に乗っているので、象徴性がそのまま権力の増幅器になる。
+  </div>
+
+  <h4>② 国内政策の責任者 ― 立法リーダー／経済管理者</h4>
+  <p><strong>立法リーダー(立法领袖)</strong>として:</p>
+  <ul>
+    <li><strong>一般教書演説</strong>(国情咨文 ＝ State of the Union)</li>
+    <li><strong>1921年予算法</strong>(1921年预算法) ― これで<strong>年度予算の原案を作る権限が議会から大統領へ移った</strong>。地味だが決定的な転換点</li>
+    <li>主要な立法を主導する(领导主要立法)</li>
+  </ul>
+  <p><strong>経済管理者(经济管理者)</strong>として:</p>
+  <ul>
+    <li>大恐慌以来の変化(大萧条以来的变化) ― それ以前は経済は大統領の仕事ではなかった</li>
+    <li><strong>雇用法</strong>(雇佣法) ― 大統領が毎年の経済状況報告を提出する義務を負う</li>
+    <li>保守派の大統領でさえ、積極的な経済政策を実施する圧力に直面する(保守派总统面临实施积极经济政策的压力)</li>
+  </ul>
+  <div class="callout">
+    <strong>試験に出そうな一言:</strong> 「小さな政府」を掲げる保守派大統領も、就任すると景気対策を求められる。
+    制度が役割を押しつけるので、イデオロギーだけでは行動を説明できない。
+  </div>
+
+  <h4>③ 行政長官 ― 権限は4つ、ただし届かない</h4>
+  <ul>
+    <li>法律が執行されることを確保する(确保法律得到执行)</li>
+    <li><strong>任命と解雇の権力</strong>(提名和解雇的权力)</li>
+    <li><strong>行政命令</strong>(行政命令 ＝ Executive Order)</li>
+    <li><strong>単一行政原則</strong>(单一行政原则 ＝ Unitary Executive Theory) ― 行政権はすべて大統領一人に属する、という考え方</li>
+  </ul>
+  <p>
+    そしてスライドに星印で但し書きがありました。
+    <strong>「総統の官僚機構に対する統制は限定的である」</strong>(总统对官僚机构的控制是有限的)。
+    この一行が、そのまま第2部への橋渡しになっています。
+  </p>
+
+  <h4>④ 外交政策と軍事の指導者</h4>
+  <table>
+    <thead><tr><th style="width:50%">外交政策の指導者(外交政策领导者)</th><th>三軍統帥(三军统帅)</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>
+          ・大使(大使)<br>
+          ・外交(外交)<br>
+          ・条約(条约)<br>
+          ・<strong>行政協定／協定</strong>(行政协议/协定) ― 上院の批准が要らない実務的な取り決め
+        </td>
+        <td>
+          ・<strong>攻撃戦争と防御戦争の区別がもはや無い ― 先制攻撃</strong>(进攻战争和防御战争区别不再—先发制人打击)<br>
+          ・<strong>緊急権力</strong>(紧急权力)<br>
+          ・<strong>先例を創り出す</strong>(创造先例) ― 司法の判断には遅れがある(司法裁决具有滞后性)
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <strong>ここが面白いところ:</strong> 「司法判断には遅れがある」がキモ。
+    大統領が先に動いてしまうと、裁判所が違憲だと判断する頃には事実が既成のものになっている。
+    だから軍事・外交は、大統領権力がもっとも伸びやすい領域になる。
+  </div>
+
+  <h4>⑤ 党首 ― 構造的な矛盾を抱える役割</h4>
+  <ul>
+    <li><strong>明白な矛盾: 党派の利益と公共の利益</strong>(明显的矛盾:党派利益与公共利益)</li>
+    <li><strong>党首としての役割が活発すぎると、世論の支持を損なう</strong>(过于活跃的党首角色影响公众认可度)</li>
+  </ul>
+  <p>
+    ①の国家元首(全国民の象徴)と⑤の党首(半分の国民の代表)が同じ人物に同居しているので、
+    片方を強くやるともう片方が傷む。これが5つの顔の中で唯一、内部で衝突している組み合わせです。
+  </p>
+
+  <!-- ---------------- 3 ---------------- -->
+  <h2 id="s3">3. 大統領を支える仕組み <span class="zh-inline">总统的支持系统</span></h2>
+  <p>支持システムは4つの層に分かれます。上から順に、大統領との距離が遠くなっていくイメージで覚えると整理しやすいです。</p>
+
+  <h4>① ホワイトハウススタッフ <span class="zh-inline">白宫工作人员</span></h4>
+  <p>スライドの注記では<strong>「顧問と側近、固定ではない」</strong>(顾问和亲信,非固定)。法律で決まった組織ではなく、大統領が自分で組み替えられる部分です。</p>
+  <ul>
+    <li><strong>首席補佐官</strong>(幕僚长 ＝ Chief of Staff)</li>
+    <li><strong>競争構造と階層構造</strong>(竞争结构与等级结构) ― スタッフを競わせる型か、ピラミッド型か。大統領ごとに運営スタイルが違う</li>
+    <li>国家安全保障顧問、国内政策顧問(国家安全顾问、国内政策顾问)</li>
+    <li>報道官(新闻秘书 ＝ Press Secretary)</li>
+    <li>特別補佐官、経済顧問(特别助理、经济顾问)</li>
+    <li><strong>スタッフ陣の構成は大統領によって異なる</strong>(幕僚团队构成因总统而异)</li>
+  </ul>
+
+  <h4>② 大統領行政府(EOP) <span class="zh-inline">总统行政办公室</span></h4>
+  <table>
+    <thead><tr><th style="width:50%">機関</th><th>略称</th></tr></thead>
+    <tbody>
+      <tr><td>管理予算局(管理和预算办公室)</td><td>OMB</td></tr>
+      <tr><td>経済諮問委員会(经济顾问委员会)</td><td>CEA</td></tr>
+      <tr><td>国家安全保障会議(国家安全委员会)</td><td>NSC</td></tr>
+      <tr><td>情報諮問委員会(情报顾问委员会)</td><td>IAB</td></tr>
+    </tbody>
+  </table>
+
+  <h4>③ 副大統領 <span class="zh-inline">副总统</span></h4>
+  <ul>
+    <li><strong>第12修正(1804)</strong> ― ペアでの立候補(搭档竞选)。大統領候補と副大統領候補がセットで選ばれるようになった</li>
+    <li><strong>第25修正(1967)</strong> ― 大統領の継承(总统继任)。欠けたときの手続きを定めた</li>
+    <li><strong>責任の増大</strong>(增加责任) ― 例として<strong>ゴア、チェイニー、バイデン</strong>。近年の副大統領は実質的な政策の担い手になっている</li>
+  </ul>
+
+  <h4>④ 内閣会議 <span class="zh-inline">内阁会议</span></h4>
+  <ul>
+    <li><strong>非公式だが伝統的な慣例</strong>(非官方但有传统惯例) ― 憲法に根拠はないが、歴代すべての大統領が持っている</li>
+    <li>構成: 副大統領／行政部門の長官／その他大統領が求める人(副总统・行政部门负责人・其他总统要求的人)</li>
+    <li><strong>省庁の利益と公務員の利益の利用</strong>(部门利益和公务员利益的利用)</li>
+    <li><strong>それでも決定権は大統領が自分の手に握り続ける</strong>(总统仍将决策权控制在自己手中)</li>
+  </ul>
+  <div class="callout">
+    <strong>ここが面白いところ:</strong> 議院内閣制の「内閣」と名前は同じでも中身が違う。
+    アメリカの内閣は合議して決める機関ではなく、大統領が聞くための場。
+    授業でも「稀な内閣会議」(一次罕见的内阁会议)という写真がわざわざ出ていて、
+    全員が集まって会議をすること自体が珍しい、という皮肉が込められていました。
+  </div>
+
+  <!-- ---------------- 4 ---------------- -->
+  <h2 id="s4">4. 大統領と議会 ― 終わらない綱引き <span class="zh-inline">总统与国会:持久的拉锯战</span></h2>
+  <h4>憲法設計に由来する衝突(宪法设计的冲突)</h4>
+  <ol>
+    <li><strong>権力分立と抑制均衡</strong>(分权制衡)</li>
+    <li><strong>議院内閣制との違い</strong>(与议会制的区别) ― 議院内閣制なら行政と立法の多数派が一致するが、アメリカは一致しなくてよい制度になっている</li>
+    <li><strong>選出方法の違い</strong>(不同的选举方式) ― 大統領は全国、下院議員は選挙区、上院議員は州。見ている有権者が違うので、意見が食い違うのが正常</li>
+  </ol>
+
+  <h4>大統領が議会との闘いで成功する条件は何か(是什么让总统在与国会斗争中取得成功?)</h4>
+  <ol>
+    <li><strong>党派とイデオロギー</strong>(党派与意识形态) ― 議会の多数派が自党かどうか</li>
+    <li><strong>外交政策と国家安全保障の問題</strong>(外交政策和国家安全问题) ― この領域では議会が譲りやすい</li>
+    <li><strong>拒否権</strong>(否决权) ― 通す力より「通させない力」のほうが確実に効く</li>
+    <li><strong>国民の支持度</strong>(民众支持度) ― 支持率が高い大統領には議員も逆らいにくい</li>
+  </ol>
+  <div class="callout">
+    <strong>試験に出そうな一言:</strong> 4つのうち3つ(党派・外交安保・支持率)は大統領が完全には制御できない外部条件。
+    大統領が確実に持っている武器は拒否権だけ。だから「大統領は強い」のではなく「止める力が強い」。
+  </div>
+
+  <!-- ---------------- 5 ---------------- -->
+  <h2 id="s5">5. 大統領と国民 ― 変わり続ける関係 <span class="zh-inline">总统与人民:不断发展的关系</span></h2>
+  <p>スライドは4つの箱で構成されていました。</p>
+  <ul>
+    <li><strong>より国民に近く: 直接選挙</strong>(更贴近人民:直选)</li>
+    <li><strong>世論を導く: メディア技術の発展</strong>(引领舆论:媒体技术的发展)</li>
+    <li><strong>公衆に応える: 危機の時期、操作と応答</strong>(回应公众:危机时期,操纵与回应) ― 危機のときに世論を「操作する」のか「応答する」のかの両面がある</li>
+    <li><strong>大統領の人気: 専門的な世論調査</strong>(总统的受欢迎程度:专业民调)</li>
+  </ul>
+
+  <h3>支持率の推移(1946〜2020)</h3>
+  <p>
+    Gallupの年平均職務支持率のグラフが示され、教科書の注釈で歴史的な山と谷が説明されていました。
+    <strong>支持率は「その人が有能かどうか」ではなく、経済と戦争でほぼ決まっている</strong>というのが読み取り方です。
+  </p>
+  <table>
+    <thead><tr><th style="width:9em">時点</th><th>できごと</th><th style="width:5em">向き</th></tr></thead>
+    <tbody>
+      <tr><td>1950年6月</td><td>朝鮮戦争の開始(トルーマン)</td><td>下落</td></tr>
+      <tr><td>1958年7月</td><td>平和と繁栄の時代だったが、1958年半ばに景気後退(アイゼンハワー)</td><td>下落</td></tr>
+      <tr><td>1968年3月</td><td>ベトナム戦争への反対が高まり、ジョンソンが再選を目指さないと表明</td><td>下落</td></tr>
+      <tr><td>1974年8月</td><td>ウォーターゲート事件でニクソン辞任</td><td>急落</td></tr>
+      <tr><td>1980年11月</td><td>景気悪化と高インフレの中、カーターが再選に失敗</td><td>下落</td></tr>
+      <tr><td>1982年12月</td><td>失業率が10.8%に到達(レーガン)</td><td>下落</td></tr>
+      <tr><td>1991年2月</td><td>湾岸戦争の終結(G.H.W.ブッシュ)</td><td>急騰</td></tr>
+      <tr><td>1998年1月</td><td>クリントン弾劾。ただし失業率は4.6%と好調</td><td>高止まり</td></tr>
+      <tr><td>2001年9月</td><td><strong>9.11同時多発テロ後、ブッシュが月間支持率90%超という史上最高を記録</strong></td><td>最高値</td></tr>
+      <tr><td>2008年10月</td><td>大不況(グレート・リセッション)の始まり</td><td>急落</td></tr>
+      <tr><td>2013年1月</td><td>景気低迷が続き、オバマは約半数の支持で2期目の宣誓</td><td>低迷</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <strong>ここが面白いところ:</strong> 1998年に注目。クリントンは弾劾されているのに支持率は落ちていない。
+    同じ欄に「失業率4.6%」と書いてあるのがその答えで、
+    <strong>スキャンダルより経済のほうが支持率への影響が大きい</strong>ことを一枚で示している。
+  </div>
+
+  <div class="note-gap">
+    写真の連番に3か所とび(IMG_0958 / 0960 / 0964)があります。位置から見て、
+    ①第4節「大統領と議会」の後ろに1枚、②第5節「大統領と国民」の中に1枚、
+    ③第2部の「内閣級行政部門」あたりに1枚、このノートに入っていないスライドがあります。
+  </div>
+
+  <!-- ============================ 第2部 ============================ -->
+  <div class="part-open">
+    <div class="num">PART 2</div>
+    <h2>アメリカの連邦官僚制度</h2>
+    <div class="zh">美国 联邦官僚制度</div>
+  </div>
+
+  <div class="goals">
+    <div class="ttl">この部の学習目標(学习目标)</div>
+    <ol>
+      <li>連邦官僚機構の組織のされ方を説明する</li>
+      <li>連邦官僚機構の役割と責任を確定する</li>
+      <li>人員の配置のされ方を説明し、官僚がアメリカ公衆をどれだけ代表しているかを確かめる</li>
+      <li>他の政治アクターが連邦官僚機構に影響を与える方法を説明する</li>
+      <li>アメリカ官僚機構の独特な構造が、連邦法の実施と執行にどんな困難をもたらすかを説明する</li>
+      <li>連邦官僚機構の効率と応答能力を高める方法を確定する</li>
+    </ol>
+  </div>
+
+  <h2 id="s6">6. 官僚機構はどう組み立てられているか <span class="zh-inline">官僚机构的组织方式</span></h2>
+  <p>4つの型に分かれます。<strong>大統領からの距離(＝どれだけ統制されるか)</strong>が型を分ける軸です。</p>
+
+  <h4>① 内閣級行政部門 <span class="zh-inline">内阁级行政部门</span></h4>
+  <p>
+    いわゆる「省」。授業では連邦政府の全体組織図が示され、憲法(The Constitution)から立法・行政・司法の三権が分かれ、
+    行政の下に15の省が並ぶ構造が確認されました。
+    農務省、商務省、国防総省、教育省、エネルギー省、保健福祉省、国土安全保障省、住宅都市開発省、内務省、司法省、労働省、国務省、運輸省、財務省、退役軍人省です。
+    その下にさらに、独立機関と政府法人(Independent Establishments and Government Corporations)がずらりと並びます
+    ― CIA、EPA、FRB(連邦準備制度)、FCC、NASA、SEC、社会保障庁、郵便公社など。
+    この「一覧が1枚に収まらない」という見た目自体が、次の節のメッセージになっています。
+  </p>
+
+  <h4>② 独立規制委員会 <span class="zh-inline">独立监管委员会</span></h4>
+  <blockquote>
+    独立規制委員会とは、行政部門の中にありながら<strong>大統領と議会の直接の統制を受けない</strong>実体であり、
+    規則・制度を公布して公衆を保護する。
+    <cite>独立监管委员会:行政部门中不受总统和国会直接控制的实体,它发布规章制度以保护公众。</cite>
+  </blockquote>
+  <p>自由市場の各部門を規制する機関として、<strong>SEC(米国証券取引委員会)、FCC(連邦通信委員会)、CPSC(消費者製品安全委員会)</strong>が挙がりました。特徴は:</p>
+  <ul>
+    <li>政府構造の外にある(在政府结构之外)</li>
+    <li>専門性が強い(专业性强)／独立性が高い(独立性高)／<strong>党派バランスが取られている</strong>(党派平衡)</li>
+    <li>政治的圧力を受けることが比較的少ない(较少承受政治压力)</li>
+  </ul>
+
+  <h4>③ 独立行政機関 <span class="zh-inline">独立行政机构</span></h4>
+  <ul>
+    <li><strong>直接大統領に報告する</strong>(直接向总统报告)</li>
+    <li>大統領が指名し、上院が承認する(由总统提名并经参议院确认)</li>
+    <li>例: <strong>環境保護庁(EPA)、CIA</strong></li>
+  </ul>
+  <p>②と③は名前が似ていますが、②は大統領から独立、③は大統領直属。ここは試験で入れ替えられやすいので注意です。</p>
+
+  <h4>④ その他の連邦機構 <span class="zh-inline">其他联邦机构</span></h4>
+  <table>
+    <thead><tr><th style="width:9em">種類</th><th>定義</th></tr></thead>
+    <tbody>
+      <tr><td><strong>政府公社</strong><br><span class="zh-inline">政府公司</span></td><td>民間投資家がやりたがらない、あるいはやれない重要な経済活動を実行するために作られたもの</td></tr>
+      <tr><td><strong>準政府組織</strong><br><span class="zh-inline">准政府组织</span></td><td>公的組織と民間組織の混合体。取締役会メンバーの一部は民間部門が任命する。政府が<strong>完全な統制を行使しないまま</strong>、ある特定の領域の活動に参加できるようにする仕組み</td></tr>
+      <tr><td><strong>基金会</strong><br><span class="zh-inline">基金会</span></td><td>政治が科学や芸術に干渉するのを防ぐため、政府の他の部門から切り離されている。例: 全米人文科学基金(NEH/NEA)、全米科学財団(NSF)</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ---------------- 7 ---------------- -->
+  <h2 id="s7">7. 官僚機構は実際に何をしているか <span class="zh-inline">官僚机构的具体职责</span></h2>
+  <ol>
+    <li><strong>事業と政策を執行する</strong>(执行项目和政策)</li>
+    <li><strong>自由裁量権を行使する</strong>(行使自由裁量权)
+      <ul>
+        <li>a. 専門的な情報には限りがある(专业信息有限)</li>
+        <li>b. 対立を埋める(弥合分歧)</li>
+        <li>c. 緊急の措置(紧急措施)</li>
+      </ul>
+    </li>
+    <li><strong>管理する</strong>(管理) ― 費用便益分析、行政干渉の過多。中国語のことわざで <strong>「一放就乱、一抓就死」</strong>(手を緩めれば乱れ、締めつければ死ぬ)と表現されていました</li>
+    <li><strong>裁決する</strong>(裁决) ― 準司法的な裁決。例: <strong>全米労働関係委員会(NLRB)</strong></li>
+  </ol>
+  <p>
+    そして星印の但し書き: <strong>「自由裁量権と民主主義」</strong>(自由裁量权和民主)。
+    キーワードは<strong>選挙を経ていない政策立案者・実施者</strong>(未经选举的政策制定者和实施者)、
+    <strong>省益</strong>(部门利益)、<strong>レントシーキング</strong>(寻租)の3つ。
+  </p>
+  <div class="callout">
+    <strong>ここが第2部の中心的な問い:</strong> 誰にも選ばれていない官僚が、
+    法律の空白を自分の判断で埋めている。専門性のためには裁量が必要だが、
+    裁量があるかぎり民主的な正統性の問題は消えない。この緊張が以下すべての節の背景にある。
+  </div>
+
+  <h3>規則はどれだけ増えたか</h3>
+  <p>
+    <strong>連邦官報(Federal Register)の年間発行ページ数</strong>のグラフで、裁量の量が可視化されていました。
+  </p>
+  <ul>
+    <li>1960年(ケネディ期の入口)は約<strong>1.4万ページ</strong></li>
+    <li>1970年代前半に急増し、カーター期の1980年前後に約<strong>7.3万ページ</strong>でいったん頂点</li>
+    <li>レーガン期に約<strong>4.5万ページ</strong>まで低下(＝規制緩和が数字に出ている)</li>
+    <li>その後は再び増加傾向。オバマ期の終わり2016年に<strong>9.5万ページ超</strong>という最高値</li>
+    <li>トランプ期に約<strong>6.1万ページ</strong>へ急落し、その後やや回復</li>
+  </ul>
+  <div class="callout">
+    <strong>試験に出そうな一言:</strong> 折れ線が大統領の交代でくっきり曲がる。
+    つまり官僚機構は自律的に膨張しているのではなく、<strong>政権の方針が規則の量に直接反映される</strong>。
+    「官僚は誰の統制も受けない」という単純な見方への反証としてこのグラフが置かれている。
+  </div>
+
+  <!-- ---------------- 8 ---------------- -->
+  <h2 id="s8">8. 誰が官僚なのか <span class="zh-inline">谁是官僚?</span></h2>
+  <p>2種類います ― <strong>公務員の専門職員</strong>と<strong>政治任命者</strong>(公务员专业人员和政治任命人员)。</p>
+  <ol>
+    <li><strong>専門職の公務員</strong>は官僚機構の<strong>比較的下の層</strong>で働き、通常は<strong>競争的な応募手続き</strong>を通して職を得る</li>
+    <li><strong>政治任命者</strong>は官僚機構の<strong>最上層</strong>で働き、<strong>大統領が指名し上院が承認</strong>する。<strong>人数は少ない</strong></li>
+  </ol>
+
+  <h4>功績制度(メリットシステム) <span class="zh-inline">功绩制度</span></h4>
+  <p><strong>1. 競争的公務員制度 ― 連邦被雇用者の約60%</strong></p>
+  <ul>
+    <li>その前身が<strong>猟官制</strong>(分赃制度／惠泽 ＝ spoils / patronage appointments)。選挙に勝った側が公職を配る仕組み</li>
+    <li><strong>1883年 公務員法</strong>(1883年公务员法 ＝ ペンドルトン法) ― 競争試験を導入し、連邦雇用の60%をカバー</li>
+    <li>運用機関: <strong>人事管理局(OPM)</strong>と<strong>実績制度保護委員会(MSPB)</strong></li>
+  </ul>
+  <p><strong>2. 機関別の業績システム ― 約35%</strong></p>
+  <p>
+    多くの連邦機関は、その特殊な任務に適した特別な訓練と経験を持つ人員を必要とします。
+    そうした機関のために、議会が<strong>各機関が自分で管理する独自の業績制度</strong>を作りました(連邦被雇用者の約35%をカバー)。
+  </p>
+
+  <h4>政治任命者 <span class="zh-inline">政治任命者</span></h4>
+  <table>
+    <thead><tr><th style="width:44%">最高意思決定ポスト(最高决策职位)</th><th>政策上の考慮(政策考虑)</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>
+          ・約<strong>4,000人</strong><br>
+          ・そのうち<strong>4分の1</strong>が上院の承認を必要とする
+        </td>
+        <td>
+          ・専門知識、経験(专业知识、经验)<br>
+          ・<strong>選挙の見返り</strong>(竞选回报)<br>
+          ・<strong>休会任命</strong>(休会任命 ＝ 上院の承認を得ていない任命)<br>
+          ・大多数の任命者は<strong>任期が短い(平均22か月)</strong>。理由は3つ ―
+          ①企業への転身、②悪い評判を背負わされる、③官僚制の硬直への不満
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4>経験不足がもたらす結果 <span class="zh-inline">缺乏经验的后果</span></h4>
+  <p>
+    事例として<strong>FEMA(連邦緊急事態管理庁)長官マイケル・ブラウン</strong>の議会公聴会の写真が出ました。
+    ハリケーン・カトリーナへの機関の対応を議会で説明しようとしたものの、
+    <strong>ハリケーン襲来から2週間も経たずに圧力を受けて辞任</strong>しています。
+  </p>
+  <div class="callout">
+    <strong>ここが面白いところ:</strong> 「選挙の見返りで任命」と「平均22か月で辞める」と「経験不足の結果」は一続きの話。
+    専門性より政治的な貸し借りで上層部が埋まり、その人たちがすぐ去るから組織に経験が蓄積しない。
+    カトリーナはその構造的な欠陥が災害で露出した例として置かれている。
+  </div>
+
+  <!-- ---------------- 9 ---------------- -->
+  <h2 id="s9">9. 官僚機構は誰から影響を受けるか <span class="zh-inline">官僚机构受到的影响</span></h2>
+  <p>影響源は5つ ― 大統領／議会／裁判所／公衆と報道／利益集団。</p>
+
+  <table>
+    <thead><tr><th style="width:50%">大統領と官僚機構(总统和官僚机构)</th><th>議会と官僚機構(国会和官僚机构)</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>
+          1. 大統領はしばしば官僚主義の妨害を感じる(总统经常感到官僚主义的阻碍?)<br>
+          2. 大統領のリーダーシップの道具(总统领导的工具)<br>
+          3. 予算プロセス(预算流程)<br>
+          4. 責任の問題(责任问题)
+        </td>
+        <td>
+          1. 立法機関の組織と使命 ― <strong>大統領と統制権を共有する</strong>／<strong>新しい機関を創設する</strong><br>
+          2. 大統領の任命を承認する(确认总统任命)<br>
+          3. <strong>機関の予算を統制する</strong>(控制代理机构预算)<br>
+          4. <strong>監督公聴会を開く</strong>(举行监督听证会)
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4>裁判所と官僚機構 <span class="zh-inline">法院和官僚机构</span></h4>
+  <ul>
+    <li><strong>直接の統制は比較的少ない</strong>(较少的直接控制) ― <strong>事件が起きるのを待たなければならない</strong>(必须等待案例)</li>
+    <li><strong>権利章典を執行する</strong>(执行权利法案) ― 平等な取り扱い(平等待遇)</li>
+    <li><strong>1946年『行政手続法』</strong>(行政程序法 ＝ APA)</li>
+  </ul>
+
+  <h4>公衆・報道機関と官僚機構 <span class="zh-inline">公众、新闻媒体和官僚机构</span></h4>
+  <ul>
+    <li><strong>公衆の官僚主義への関心は非常に低い</strong>(公众对官僚主义的关注很少)。例外は<strong>税収・情報機関・災害対応</strong>(税收、情报、灾难响应)</li>
+    <li><strong>報道機関は官僚主義の失敗を指摘する</strong>(新闻媒体指出官僚主义的失败) ― メディア監督、内部告発者(吹哨人)、そして<strong>政治闘争の道具</strong>(政治斗争的工具)</li>
+  </ul>
+
+  <h4>利益集団と官僚機構 <span class="zh-inline">利益集团和官僚机构</span></h4>
+  <ul>
+    <li><strong>ロビイング</strong>(游说)</li>
+    <li>公式の<strong>「パブリックコメント」</strong>チャネルを通じて(通过官方"公众意见"渠道)</li>
+    <li>公聴会やルールメイキング小委員会への参加という形で、<strong>規則の起草を提案し、その執筆に参加する</strong></li>
+  </ul>
+  <div class="callout">
+    <strong>ここが面白いところ:</strong> 利益集団は規則を「外から批判する」のではなく「中に入って一緒に書く」。
+    公衆の関心が低い(前の項目)のと組み合わさると、規制される側だけが規則づくりの現場にいる、という構図になる。
+  </div>
+
+  <!-- ---------------- 10 ---------------- -->
+  <h2 id="s10">10. 争点と課題 ― 嫌われながら膨らむ組織 <span class="zh-inline">美国官僚机构:争议与挑战</span></h2>
+
+  <h4>挑戦その1: 敵意ある政治文化 <span class="zh-inline">有敌意的政治文化</span></h4>
+  <p><strong>1. アメリカの政府への信頼度は低い</strong>(美国对政府的信任度低)</p>
+  <blockquote>
+    アメリカ人は、緊急事態に関わる場合を除いて、民間部門のほうがうまくやれると考えている。
+    <cite>美国人认为私营部门可以做得更好,除非涉及紧急情况。</cite>
+  </blockquote>
+  <p><strong>2. 公務員は制約を受けている</strong>(公务员受到限制)</p>
+  <ul>
+    <li>声望が低い(声望低)</li>
+    <li>才能ある人が政府で働きたがらない(有才华的人不渴望在政府工作)</li>
+    <li>法的な制約と監督(法律限制和监督)</li>
+  </ul>
+
+  <h3>業界別の好感度 ― 連邦政府はどこにいるか</h3>
+  <p>「その業界に良い印象を持っている公衆の割合」を業界ごとに並べたグラフです。連邦政府は<strong>25%</strong>で、リストの最下位クラスでした。</p>
+  <div class="chart">
+    <div class="ttl">公衆が各業界に持つ好意的な見方の割合(抜粋)</div>
+    <div class="bar-row"><div class="lb">レストラン</div><div class="bar-track"><div class="bar-fill" style="width:66%"></div></div><div class="vl">66%</div></div>
+    <div class="bar-row"><div class="lb">コンピュータ</div><div class="bar-track"><div class="bar-fill" style="width:61%"></div></div><div class="vl">61%</div></div>
+    <div class="bar-row"><div class="lb">食料品</div><div class="bar-track"><div class="bar-fill" style="width:58%"></div></div><div class="vl">58%</div></div>
+    <div class="bar-row"><div class="lb">農業</div><div class="bar-track"><div class="bar-fill" style="width:58%"></div></div><div class="vl">58%</div></div>
+    <div class="bar-row"><div class="lb">自動車</div><div class="bar-track"><div class="bar-fill" style="width:53%"></div></div><div class="vl">53%</div></div>
+    <div class="bar-row"><div class="lb">旅行</div><div class="bar-track"><div class="bar-fill" style="width:52%"></div></div><div class="vl">52%</div></div>
+    <div class="bar-row"><div class="lb">銀行</div><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div><div class="vl">50%</div></div>
+    <div class="bar-row"><div class="lb">小売</div><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div><div class="vl">50%</div></div>
+    <div class="bar-row"><div class="lb">教育</div><div class="bar-track"><div class="bar-fill" style="width:45%"></div></div><div class="vl">45%</div></div>
+    <div class="bar-row"><div class="lb">インターネット</div><div class="bar-track"><div class="bar-fill" style="width:43%"></div></div><div class="vl">43%</div></div>
+    <div class="bar-row"><div class="lb">出版</div><div class="bar-track"><div class="bar-fill" style="width:39%"></div></div><div class="vl">39%</div></div>
+    <div class="bar-row"><div class="lb">石油・ガス</div><div class="bar-track"><div class="bar-fill" style="width:39%"></div></div><div class="vl">39%</div></div>
+    <div class="bar-row"><div class="lb">医療</div><div class="bar-track"><div class="bar-fill" style="width:38%"></div></div><div class="vl">38%</div></div>
+    <div class="bar-row"><div class="lb">法曹</div><div class="bar-track"><div class="bar-fill" style="width:35%"></div></div><div class="vl">35%</div></div>
+    <div class="bar-row"><div class="lb">広告・PR</div><div class="bar-track"><div class="bar-fill" style="width:33%"></div></div><div class="vl">33%</div></div>
+    <div class="bar-row"><div class="lb">製薬</div><div class="bar-track"><div class="bar-fill" style="width:27%"></div></div><div class="vl">27%</div></div>
+    <div class="bar-row hi"><div class="lb">連邦政府</div><div class="bar-track"><div class="bar-fill" style="width:25%"></div></div><div class="vl">25%</div></div>
+    <div class="src">出典: 授業スライド(Pearson)。グラフから読み取った主な項目を抜粋。</div>
+  </div>
+  <div class="callout">
+    <strong>試験に出そうな一言:</strong> 連邦政府25%は、広告業界(33%)より低く、製薬(27%)よりも低い。
+    「政府が嫌われている」のは制度上の事実ではなく、政治文化の事実。
+    だからこの後の改革論が、効率の話ではなく<strong>「民間のようにやれ」</strong>という話になる。
+  </div>
+
+  <h4>連邦官僚機構の改革 <span class="zh-inline">改革联邦官僚机构</span></h4>
+  <ul>
+    <li><strong>規模の縮小</strong>(缩减规模) ― スリム化と民営化(瘦身和私有化)</li>
+    <li><strong>より商業的な運営へ</strong>(更具商业化运作) ― お役所仕事の削減、インセンティブ制度の改革(减少繁文缛节、改革激励机制)</li>
+    <li><strong>官僚の権力濫用への予防を強める</strong>(加强对官僚滥用权力的预防)</li>
+    <li><strong>大統領の統制を強める</strong>(加强总统控制)</li>
+    <li><strong>官僚改革のリスク</strong>(官僚改革的风险) ― 公的サービスの低下(降低公务服务)、公務員の価値の低下(降低公务员价值)</li>
+  </ul>
+  <div class="callout">
+    <strong>ここが面白いところ:</strong> 改革の5項目のうち、最初の4つは互いに矛盾しうる。
+    「民営化して小さくする」と「大統領の統制を強める」は逆方向。
+    そして5つ目でわざわざリスクを書いているのが、この教科書の姿勢
+    ― 改革は無料ではなく、効率を上げると公的サービスの質と公務員の士気を削る、という但し書き。
+  </div>
+
+  <h3>政府の雇用者数は本当に増えたのか</h3>
+  <p>
+    最後に、連邦・州・地方の政府被雇用者の推移(1962年ケネディ期〜2016年トランプ期。出典: 米国勢調査局)のグラフ。
+    3本の線が全く違う動きをしているのが要点です。
+  </p>
+  <table>
+    <thead><tr><th style="width:17em">指標</th><th>動き</th></tr></thead>
+    <tbody>
+      <tr><td><strong>連邦文民職員の総数</strong>(百万人)</td><td>約250万〜300万人で<strong>ほぼ横ばい</strong>。50年以上ほとんど変わっていない</td></tr>
+      <tr><td><strong>州・地方政府の職員総数</strong>(百万人)</td><td>約700万人 → 2000年代に<strong>1,800万人超</strong>まで急増。その後1,500万人前後へ</td></tr>
+      <tr><td><strong>人口1,000人あたりの連邦職員数</strong></td><td>1968年ごろの約15人が頂点で、以後<strong>一貫して減少</strong>し、直近は約8人</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <strong>試験に出そうな一言:</strong> 「連邦官僚機構が肥大化した」という通念は、人数で見ると正しくない。
+    <strong>人口比では半分近くに減っている</strong>。増えたのは州・地方政府の職員と、
+    第7節で見た<strong>規則の量</strong>。つまり官僚機構は「人が増えた」のではなく
+    <strong>「やることと規則が増えた」</strong>。第2部全体の結論として押さえる。
+  </div>
+
+  <!-- ============================ 用語 ============================ -->
+  <h2 id="gloss">11. 覚えておきたい用語(中日対訳)</h2>
+  <dl class="glossary">
+    <dt>模糊灵活的法律措辞 ― 曖昧で柔軟な法文言</dt>
+    <dd>憲法第2条の書き方が漠然としていること。司法解釈の余地と実践による拡張を生み、大統領権力が伸びる土台になった。</dd>
+
+    <dt>休眠时期 ― 休眠期</dt>
+    <dd>建国から19世紀の大半まで、大統領職が弱かった時代。原因は個人ではなく経済構造と国力という構造的要因。</dd>
+
+    <dt>行政命令 ― 行政命令(Executive Order)</dt>
+    <dd>議会の立法を経ずに大統領が発する命令。行政長官としての4つの権限の1つ。</dd>
+
+    <dt>单一行政原则 ― 単一行政原則(Unitary Executive Theory)</dt>
+    <dd>行政権はすべて大統領1人に属するという理論。官僚機構への統制を正当化する根拠になる。</dd>
+
+    <dt>行政协议/协定 ― 行政協定</dt>
+    <dd>上院の批准を必要としない対外的な取り決め。条約(条约)より使いやすいため外交権の拡張に寄与した。</dd>
+
+    <dt>国情咨文 ― 一般教書演説(State of the Union)</dt>
+    <dd>大統領が議会に対して行う年次の政策演説。立法リーダーとしての中心的な手段。</dd>
+
+    <dt>1921年预算法 ― 1921年予算法</dt>
+    <dd>年度予算の原案作成権を議会から大統領へ移した法律。大統領の国内政策上の権力が制度的に増えた転換点。</dd>
+
+    <dt>总统行政办公室(EOP) ― 大統領行政府</dt>
+    <dd>OMB・CEA・NSC・IAB などからなる、大統領直属の政策スタッフ機構。</dd>
+
+    <dt>第二十五修正案 ― 憲法第25修正(1967)</dt>
+    <dd>大統領の継承手続きを定めた修正。第12修正(1804)はペアでの立候補を定めたもの。混同しやすいので対で覚える。</dd>
+
+    <dt>否决权 ― 拒否権(Veto)</dt>
+    <dd>大統領が議会との闘いで確実に持っている唯一の武器。他の3条件(党派・外交安保・支持率)は外部要因。</dd>
+
+    <dt>独立监管委员会 ― 独立規制委員会</dt>
+    <dd>行政部門の中にありながら大統領と議会の直接統制を受けず、規則を出して公衆を保護する。SEC・FCC・CPSC。党派バランスが取られる。</dd>
+
+    <dt>独立行政机构 ― 独立行政機関</dt>
+    <dd>大統領に直接報告し、大統領指名＋上院承認で長が決まる。EPA・CIA。上の「独立規制委員会」と逆の性格なので区別する。</dd>
+
+    <dt>准政府组织 ― 準政府組織</dt>
+    <dd>公私の混合体。取締役の一部を民間が任命し、政府が完全な統制をせずに特定領域に関与できるようにする。</dd>
+
+    <dt>自由裁量权 ― 自由裁量権(Discretion)</dt>
+    <dd>官僚が法律の空白を自分の判断で埋める権限。専門性のために必要だが、選挙を経ない者が政策を決めるという民主的正統性の問題を生む。</dd>
+
+    <dt>一放就乱一抓就死</dt>
+    <dd>緩めれば乱れ、締めつければ死ぬ。官僚的管理のジレンマを表す中国語の言い回しとしてスライドに登場。</dd>
+
+    <dt>寻租 ― レントシーキング(Rent-seeking)</dt>
+    <dd>規制や許認可という人為的な仕組みから利益を引き出そうとする行動。自由裁量権の負の側面。</dd>
+
+    <dt>分赃制度 ― 猟官制(Spoils system / Patronage)</dt>
+    <dd>選挙に勝った側が支持者に公職を配る仕組み。1883年公務員法(ペンドルトン法)の競争試験導入で縮小した。</dd>
+
+    <dt>功绩制度 ― 功績制度(Merit system)</dt>
+    <dd>競争試験で採用する制度。連邦被雇用者の約60%をカバー。運用は OPM(人事管理局)と MSPB(実績制度保護委員会)。別に機関別の業績システムが約35%。</dd>
+
+    <dt>休会任命 ― 休会任命(Recess appointment)</dt>
+    <dd>上院の承認を得ないまま行う任命。政治任命における「政策考慮」の1つとして挙げられた。</dd>
+
+    <dt>行政程序法(1946) ― 行政手続法(APA)</dt>
+    <dd>裁判所が官僚機構に影響を与える根拠となる法律。ただし裁判所は事件が起きるのを待つ必要があり、統制は事後的。</dd>
+
+    <dt>吹哨人 ― 内部告発者(Whistleblower)</dt>
+    <dd>報道機関が官僚の失敗を指摘する際の情報源。同時に政治闘争の道具にもなる。</dd>
+
+    <dt>游说 ― ロビイング(Lobbying)</dt>
+    <dd>利益集団がパブリックコメントや公聴会、ルールメイキングへの参加を通じて規則の起草段階から関与すること。</dd>
+  </dl>
+
+  <div class="note-gap">
+    このノートは、授業中に撮影したスライド写真46枚(IMG_0934〜0982、2026年9月15日 14:23〜15:50撮影)から起こしたものです。
+    連番に3か所のとび(0958 / 0960 / 0964)があり、その分のスライドは含まれていません。
+    引用はすべて Pearson Education 版の教科書スライドの中国語本文からで、日本語は訳と補足です。
+  </div>
+
+</div>
+</body>
+</html>

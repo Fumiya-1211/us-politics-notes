@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-09-08 授業ノート</title>
+<style>
+/* Hallmark · macrostructure: Long Document(準拠) · tone: editorial · anchor hue: navy+amber */
+/* ==== tokens.css(共通デザイントークン。DESIGN-SYSTEM.md 準拠) ==== */
+:root {
+  --brand:#1f3a5f; --brand-strong:#152a47; --brand-soft:#eef3f9; --accent:#c2872b;
+  --ink:#14181f; --ink-soft:#3a4150; --muted:#6b7280;
+  --bg:#ffffff; --bg-subtle:#f7f8fa; --surface:#ffffff;
+  --line:#e6e8ec; --line-soft:#f0f1f4;
+  --ok:#059669; --warn:#d97706; --bad:#dc2626;
+  --font-sans:"Inter","Helvetica Neue","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",system-ui,sans-serif;
+  --font-serif:"Charter","Georgia","Hiragino Mincho ProN","Yu Mincho",serif;
+  --font-mono:"SFMono-Regular","Consolas","Menlo",monospace;
+  --fs-xs:.75rem; --fs-sm:.875rem; --fs-base:1rem; --fs-lg:1.25rem;
+  --fs-xl:1.563rem; --fs-2xl:1.953rem; --fs-3xl:2.441rem; --fs-4xl:3.052rem;
+  --leading:1.8; --leading-tight:1.3;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px;
+  --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px; --sp-9:96px;
+  --radius-sm:8px; --radius:14px; --radius-lg:20px; --radius-full:999px;
+  --shadow-sm:0 1px 2px rgba(20,24,31,.05);
+  --shadow:0 2px 8px rgba(20,24,31,.06),0 1px 2px rgba(20,24,31,.04);
+  --shadow-lg:0 12px 32px rgba(20,24,31,.10);
+  --measure:720px; --container:1120px;
+}
+
+/* ==== print-report.css(紙面スタイル) ==== */
+body{font-family:var(--font-serif);font-size:11.5pt;line-height:1.85;color:var(--ink);background:var(--bg-subtle);margin:0;}
+.page{max-width:760px;margin:32px auto;background:#fff;padding:64px 72px;box-shadow:var(--shadow-lg);border-radius:4px;}
+.report-head{border-bottom:3px solid var(--brand);padding-bottom:var(--sp-4);margin-bottom:var(--sp-7);}
+.report-head .eyebrow{font-family:var(--font-sans);font-size:var(--fs-sm);letter-spacing:.08em;text-transform:uppercase;color:var(--brand);font-weight:700;margin-bottom:var(--sp-2);}
+.report-head h1{font-family:var(--font-sans);font-size:24pt;line-height:1.3;margin:0 0 var(--sp-3);}
+.report-head .meta{font-family:var(--font-sans);color:var(--muted);font-size:var(--fs-sm);}
+h1,h2,h3,h4{font-family:var(--font-sans);line-height:1.3;font-style:normal;}
+h2{font-size:15.5pt;margin:1.8em 0 .6em;padding-bottom:.25em;border-bottom:1px solid var(--line);color:var(--brand-strong);}
+h3{font-size:12.5pt;color:var(--ink-soft);margin:1.4em 0 .4em;}
+p{margin:0 0 1em;text-align:justify;}
+.lead{font-size:13pt;color:var(--ink-soft);font-family:var(--font-sans);}
+ul,ol{padding-left:1.4em;margin:0 0 1em;}
+li{margin:.35em 0;}
+blockquote{margin:1em 0;padding:.7em 1.2em;border-left:3px solid var(--brand);background:var(--brand-soft);color:var(--ink-soft);border-radius:0 6px 6px 0;font-family:var(--font-sans);font-size:var(--fs-sm);line-height:1.7;}
+blockquote cite{display:block;margin-top:.5em;color:var(--muted);font-style:normal;font-size:var(--fs-xs);}
+.callout{font-family:var(--font-sans);font-size:var(--fs-sm);border-left:4px solid var(--accent);background:#fbf4e6;padding:12px 16px;border-radius:0 8px 8px 0;margin:1em 0;color:var(--ink-soft);}
+.callout strong{color:var(--brand-strong);}
+figure{margin:1.4em 0;text-align:center;}
+figcaption{font-family:var(--font-sans);font-size:var(--fs-sm);color:var(--muted);margin-top:.5em;}
+table{border-collapse:collapse;width:100%;font-family:var(--font-sans);font-size:9.8pt;margin:1.2em 0;}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;}
+thead th{background:var(--bg-subtle);border-bottom:2px solid var(--line);}
+.refs{font-family:var(--font-sans);font-size:var(--fs-sm);color:var(--ink-soft);}
+.refs li{word-break:break-word;}
+.toc{font-family:var(--font-sans);font-size:var(--fs-sm);background:var(--bg-subtle);border-radius:var(--radius-sm);padding:var(--sp-5) var(--sp-6);margin:0 0 var(--sp-7);}
+.toc div.ttl{font-weight:700;color:var(--brand-strong);margin-bottom:var(--sp-2);letter-spacing:.04em;}
+.toc ol{margin:0;padding-left:1.2em;}
+.toc a{color:var(--ink-soft);text-decoration:none;}
+.toc a:hover{color:var(--brand);text-decoration:underline;}
+.glossary dt{font-family:var(--font-sans);font-weight:700;color:var(--brand-strong);margin-top:.9em;}
+.glossary dd{margin:.2em 0 0;}
+@page{size:A4;margin:20mm;}
+@media print{
+  body{background:#fff;}
+  .page{box-shadow:none;margin:0;max-width:100%;padding:0;border-radius:0;}
+  h2,h3{break-after:avoid;}
+  figure,table,blockquote{break-inside:avoid;}
+}
+@media (max-width:480px){
+  .page{padding:32px 20px;margin:0;box-shadow:none;}
+  .report-head h1{font-size:19pt;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="report-head">
+    <div class="eyebrow">アメリカと中国の政治 ・ 授業ノート</div>
+    <h1>太平洋をめぐる大国間競争と、それを縛ろうとした国際法</h1>
+    <div class="meta">2026年9月8日の授業 ・ 復習まとめ</div>
+  </header>
+
+  <p class="lead">
+    今日の授業は、太平洋という海をめぐって米・英・豪などの大国がどう軍備を競い、
+    その一方で世界がどうやって「核兵器」「化学兵器」「海の使い方」にルールをかけようとしてきたか、
+    という2本立てでした。19世紀の予言的な言葉から、AUKUS(米英豪の原子力潜水艦協定)という
+    ごく最近のニュースまで、150年以上のタイムラインを行き来する内容だったので、
+    ここでは「①大量破壊兵器のルール」「②海の法律(UNCLOS)」「③太平洋をめぐる軍拡競争の歴史」
+    「④化学兵器の歴史的事件」「⑤現代につながる核問題」の5つに整理しました。
+  </p>
+
+  <nav class="toc">
+    <div class="ttl">目次</div>
+    <ol>
+      <li><a href="#sec1">大量破壊兵器をなくすための国際的な枠組み</a></li>
+      <li><a href="#sec2">海の法律(UNCLOS)— 汚染・投棄・潜水艦のルール</a></li>
+      <li><a href="#sec3">太平洋をめぐる大国間競争の歴史</a></li>
+      <li><a href="#sec4">化学兵器をめぐる歴史的な事件</a></li>
+      <li><a href="#sec5">現代につながる核問題</a></li>
+      <li><a href="#gloss">覚えておきたい用語</a></li>
+      <li><a href="#src">授業で引用された主な出典</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="sec1">1. 大量破壊兵器をなくすための国際的な枠組み</h2>
+  <p>
+    まず出てきたのは、核兵器の拡散を防ぐための2つの土台となる条約・機関。
+    <strong>NPT(核拡散防止条約)</strong>は、核兵器そのものと核兵器の技術が広がるのを防ぎつつ、
+    原子力の「平和利用」での協力は進め、最終的には核軍縮を目指す、という条約だと国連軍縮部が説明しています。
+  </p>
+  <blockquote>
+    「NPTは、核兵器と核兵器技術の拡散を防ぐこと、原子力の平和利用における協力を促進すること、
+    そして核軍縮と全面的かつ完全な軍縮という目標をさらに前進させることを目的とした、画期的な条約である。」
+    <cite>国連軍縮部(UNODA)によるNPTの説明</cite>
+  </blockquote>
+  <p>
+    これを実際に監視・運用する役目を担うのが<strong>IAEA(国際原子力機関)</strong>。
+    IAEA憲章の第2条は「原子力の平和・健康・繁栄への貢献を世界規模で加速・拡大する」ことを掲げつつ、
+    自分たちが提供した支援・資材が軍事目的に使われないよう保証する、という二面性を持っています。
+    さらに第3条(5)では、IAEAが「セーフガード(保障措置)」という仕組みを作り、
+    国家同士の二国間・多国間の原子力協定にもこの保障措置を適用できる権限を持つ、と定められています。
+  </p>
+  <div class="callout">
+    <strong>ポイント:</strong> IAEAは「原子力を広める」役目と「軍事転用を防ぐ」役目を同時に持つ、
+    アクセルとブレーキを一つの機関が担っている点がややこしいが重要。
+  </div>
+  <p>
+    もう一つ、大量破壊兵器の「定義」そのものについても学びました。2000年11月20日、
+    国連総会は「核兵器の全面廃絶への道筋」という決議の中で、次のように大量破壊兵器を位置づけています。
+  </p>
+  <blockquote>
+    「大量破壊兵器は、核爆発兵器、放射性物質兵器、致死性の化学・生物兵器、そして将来開発される
+    兵器のうち原爆や上記兵器に匹敵する破壊力を持つものすべてを含むと定義されるべきである。」
+    <cite>国連総会決議・第69回本会議、2000年11月20日</cite>
+  </blockquote>
+  <p>
+    ここで下線が引かれていた「<em>including their means of delivery</em>(それを運ぶ手段を含む)」
+    という一文がポイントで、兵器そのものだけでなく「ミサイルなど運搬手段の拡散も防ぐ」という
+    考え方が示されています。
+
+  </p>
+
+  <h2 id="sec2">2. 海の法律(UNCLOS)— 汚染・投棄・潜水艦のルール</h2>
+  <p>
+    次に扱ったのは<strong>UNCLOS(国連海洋法条約)</strong>。海の環境と軍事利用、両方に関わる条文が紹介されました。
+  </p>
+  <p>
+    第1条(1)(4)は「海洋汚染」を、人間が直接・間接に物質やエネルギーを海に持ち込み、
+    生物資源や漁業などの正当な海の利用、人の健康、水質、快適さに悪影響を与える(またはその恐れがある)ことと定義。
+    続く第1条(1)(5)(a)は「投棄(ダンピング)」を、船舶・航空機・海上施設からの意図的な廃棄物の処分、
+    および船舶・航空機・施設そのものを意図的に処分することと定義しています。
+  </p>
+  <p>
+    軍事的に興味深いのが第20条。<strong>領海内では、潜水艦などの潜水航行体は水面上を航行し、
+    自国の旗を掲げなければならない</strong>と定められています。つまり潜水艦の最大の強みである
+    「隠れて動く」ことは、他国の領海内では法律上認められていない、ということです。
+  </p>
+
+  <h2 id="sec3">3. 太平洋をめぐる大国間競争の歴史</h2>
+  <p>
+    ここからは、19世紀後半から20世紀前半にかけて、太平洋の覇権をめぐって
+    英国・米国・オーストラリア・ニュージーランド・日本がどう動いたかという歴史パート。
+    授業は複数の一次史料(演説・報告書・新聞記事)を年代順に読み解く形で進みました。
+  </p>
+
+  <h3>1862年 — 早すぎた予言</h3>
+  <blockquote>
+    「オーストラリア、ニュージーランド、そして太平洋の数多くの島々の通商は、今はまだ幼年期にある。
+    今後の数世紀で、想像もつかないほどの拡大を遂げることは疑いない。石炭層・河川・港・勤勉な人口を持つ中国は、
+    人知の及ぶ限り、世界で最も商業的に重要な位置を占めることになるだろう。」
+    <cite>Army and Navy Club, 1862年</cite>
+  </blockquote>
+  <p>
+    産業化前の中国を「将来、世界で最も商業的に重要な場所になる」と見抜いていた点が象徴的で、
+    太平洋の重要性は19世紀半ばの時点ですでに認識されていたことが分かります。
+  </p>
+
+  <h3>1908年 — 豪州の潜水艦・駆逐艦建造計画</h3>
+  <p>
+    英国海軍省(Admiralty)のW. グラハム・グリーンは、オーストラリアのディーキン首相が
+    3年間で年25万ポンドを潜水艦9隻・駆逐艦6隻の建造に充てようとしていると報告。
+    ただし、こうした艦艇が有事の際に英国海軍の司令官の指揮下に入らなければ、
+    帝国全体としての利点は薄れると釘を刺しています。自治領(ドミニオン)が自前の海軍力を持ち始めた一方、
+    それを本国がどう指揮系統に組み込むかが課題になっていたことが分かります。
+  </p>
+
+  <h3>1906年 — ドレッドノート級と建艦競争</h3>
+  <p>
+    1906年2月10日、英国が革新的な戦艦「ドレッドノート」を進水させたことで、
+    列強間の建艦競争は新しい段階に入ります。ドイツ・イタリアなど新興国家の台頭、
+    各国の国民経済・国家アイデンティティにおける植民地主義の役割、
+    そして1898年以降の米国の太平洋進出が重なり、列強間の疑心暗鬼が強まっていた時期でした。
+  </p>
+  <p>
+    英国の「二強基準(two-power standard)」— 英海軍は他の2大国の海軍力を合わせた規模を維持する、
+    という原則 — が財政的に厳しくなる中、オーストラリア・ニュージーランドはそれぞれ独自に、
+    英国海軍のドレッドノート購入費用を負担しようと提案。最終的にオーストラリアの計画は縮小され、
+    巡洋戦艦「オーストラリア」と、巡洋艦メルボルン・シドニー・エンカウンター、
+    駆逐艦ワレゴ・パラマッタ・ヤラという構成に落ち着きます(平時はドミニオンの指揮下)。
+  </p>
+
+  <h3>1914年 — 「米国に太平洋政策など存在しない」</h3>
+  <blockquote>
+    「政府の立場から言えば、現時点で米国には太平洋政策というものが存在しないと、私は確信を持って言える。
+    国務省内の継続性の欠如を見れば当然だ。同じ政党が政権を担っていても関係者が入れ替わり継続性が途切れ、
+    外交部門の上層においては継続性が絶対的に欠如しているのだから。」
+    <cite>チャールズ・H・ストックトン海軍少将、1914年4月4日</cite>
+  </blockquote>
+  <p>
+    政権交代のたびに担当者が変わり、一貫した対太平洋戦略を持てないという米国の弱点を、
+    米海軍の内部からも指摘していた記録です。
+  </p>
+
+  <h3>1926年 — チャーチルが見抜いた「力の移行」</h3>
+  <blockquote>
+    「もし米海軍が我々より強力になれば、戦争は起きないとしても、大英帝国の白人自治領は
+    ますます米国の方を頼るようになるだろう。そして米国はその流れを歓迎するはずだ……
+    日本の脅威を過度に強調することは、英国の戦略思考に誤った方向とゆがみを与えていると、
+    彼(チャーチル)は確信していた。」
+    <cite>ウィンストン・チャーチル、帝国防衛委員会、1926年7月22日</cite>
+  </blockquote>
+  <p>
+    「日本の脅威」を理由にした軍拡が、実は米国への主導権シフトという別の問題から
+    目をそらしていたのではないか、というチャーチル自身の警告です。
+  </p>
+
+  <h3>1922〜1924年 — ワシントン軍縮会議とHMASオーストラリアの自沈</h3>
+  <p>
+    1922年のワシントン軍縮会議を受け、オーストラリア政府は主力艦「オーストラリア」の解体を決定。
+    政府は次のような声明を残しています。
+  </p>
+  <blockquote>
+    「若きオーストラリア海軍の最初の大艦として、その全盛期において、我々の文明防衛への貢献であった。
+    その退役は我々の平和への貢献を象徴するものである。偉大な功績の記憶ゆえの痛切な悔恨とともに、
+    我々はこれを捧げる。しかし、この犠牲の大きさと捧げ方そのものが、
+    永続的な国際平和の唯一の希望であるワシントン会議の原則への、我々の実践的な信念の証となることを願う。」
+    <cite>1922年ワシントン軍縮会議後のオーストラリア政府声明</cite>
+  </blockquote>
+  <p>
+    ただし授業では、平和への理想だけが理由ではなかった点も強調されました。
+    巡洋戦艦は海軍予算・人員の大きな割合を消費し続けており、予算が削減される中で
+    「他により良い使い道がある」という現実的な判断も働いていた、とされています。
+    こうして「オーストラリア」は1924年4月12日、シドニー沖で自沈処分されました。
+  </p>
+
+  <h2 id="sec4">4. 化学兵器をめぐる歴史的な事件</h2>
+  <p>
+    1922年2月6日、米・英・仏・伊・日の5か国はワシントンで、毒ガスなど窒息性・有毒な
+    気体および類似の液体・物質・装置の戦争での使用を禁止すると宣言しました。
+    これは「文明世界の一般的な世論によって正当に非難されてきた」使用法を、
+    国際法として拘束力を持たせる試みでした。
+  </p>
+  <p>
+    この禁止と、ニュルンベルク裁判・東京裁判で問われた「平和に対する罪」
+    (侵略戦争や国際法違反の戦争の計画・準備・開始・遂行、またはそのための共同謀議への関与)
+    を重ね合わせて考えるよう、授業では促されました。
+  </p>
+  <p>
+    しかし現実には、この禁止が守られなかった事例が紹介されました。
+    オーストラリア政府の研究者・歴史家ジェフ・プランケットの指摘です。
+  </p>
+  <blockquote>
+    「1931年に始まった日中戦争において、日本は化学兵器を使用し、
+    世界からの非難に対して『ジュネーブ条約の署名国ではないため、その条文にも趣旨にも
+    拘束されない』と反論した。こうして中国での毒ガス使用は、日本が犯したとされる
+    数々の残虐行為の長いリストに単純に加えられることになった。」
+    <cite>ジェフ・プランケット(豪政府調査員・歴史家)</cite>
+  </blockquote>
+  <p>
+    「条約に署名していないから拘束されない」という理屈が、国際法の実効性の限界を示す例として扱われました。
+    一方で米軍側も、化学戦への備えを解かなかった記録が紹介されています。
+  </p>
+  <blockquote>
+    「米国が第二次世界大戦に参戦した時点で、主な同盟国・敵国と同様、米軍もまた毒ガス戦の可能性を
+    警戒していた。第一次世界大戦のようなガス攻撃は再発しなかったが、化学戦部隊は
+    結局起こらなかった種類の戦争に備え続けるという立場に置かれていた。」
+    <cite>ハル・C・パティソン准将(米陸軍軍事史局長)、1965年3月15日</cite>
+  </blockquote>
+  <p>
+    そして1945年、日本の降伏に至る文脈を示す一節。
+  </p>
+  <blockquote>
+    「1945年7月26日、ついに清算の日が訪れた。14年にわたり地球の広大な陸海にまたがり、
+    略奪・殺戮・窃取を重ねてきた日本は、その罪を問われることになった。米国・英国・中国は
+    ソ連と連携し、即時降伏を要求した。さもなくば『徹底的破壊』が待っていた。」
+    <cite>降伏をめぐる記述、1945年7月26日</cite>
+  </blockquote>
+  <p>
+    戦後、日本国内に残された化学兵器の処分についても具体例が紹介されました。
+  </p>
+  <blockquote>
+    「英連邦占領軍(BCOF)管区内の秘密の島で発見された毒ガス3000トンのうち一部を積んだ
+    上陸用舟艇(LST)が、月曜深夜、太平洋の最深部に沈められた。詳細は本日BCOFにより公表された。」
+    <cite>キャンベラ・タイムズ紙、1946年8月17日</cite>
+  </blockquote>
+  <blockquote>
+    「長年にわたり1万7000トンの毒ガスがこの島で製造・貯蔵されており、その廃棄処理は
+    BCOF本部の専門将校にとって最重要任務の一つだった。ドイツでも同様の任務にあたった
+    シドニー出身のA・スピニー飛行隊司令官もその一人である。この島、大久野島(通称『うさぎ島』)は
+    本州と四国の間の瀬戸内海に位置し、広島の東約70kmにある。その生産物の一部は
+    50年以上にわたり沼田川を汚染し続けた。」
+    <cite>大久野島の毒ガス製造施設に関する記述</cite>
+  </blockquote>
+  <div class="callout">
+    <strong>ポイント:</strong> 大久野島は戦時中「地図から消された島」として日本陸軍の毒ガス製造拠点だった場所。
+    戦後の処分作業自体が環境汚染を新たに生んだという、負の連鎖が示されている。
+  </div>
+  <p>
+    授業ではさらに、オーストラリア・タウンズビル沖に残る化学兵器の投棄地点を示す地図も紹介されました。
+    モウリリャン港湾の迫撃砲弾、ノースブルック島周辺のマスタードガス爆弾、
+    そして1970年に浚渫作業で見つかった1トンのマスタードガス・ドラム缶など、
+    戦争が終わってから数十年後にも「未処理のまま海に残る化学兵器」が問題になり続けていることが分かります。
+  </p>
+
+  <h2 id="sec5">5. 現代につながる核問題</h2>
+  <p>
+    最後は、今も進行中のニュースへとつながりました。まずは<strong>AUKUS</strong>
+    (豪・英・米による原子力潜水艦導入の枠組み)。2022年3月14日、ガーディアン紙は次のように報じています。
+  </p>
+  <blockquote>
+    「核拡散のリスクを抑えるため、オーストラリアは自国領内に訓練用原子炉を持たず、
+    潜水艦乗員は米英で訓練を受けることに合意した。豪州は使用済み核燃料の濃縮・再処理を行わず、
+    米英から提供される核分裂性物質は、寿命を通じて燃料交換の不要な溶接済みユニットで供給される。
+    豪州は、兵器転用可能な形に使用済み燃料を化学的に再処理する設備を取得しないことも約束している。
+    『この取り組み、この協議期間の初日から、我々は核不拡散を最優先してきた』と、
+    米政府高官の一人は述べた。」
+    <cite>The Guardian, 2022年3月14日</cite>
+  </blockquote>
+  <p>
+    一方で放射性廃棄物の扱いは今後の課題として残っています。2023年3月22日、
+    リチャード・マールズ豪副首相兼国防相は次のように議会に報告しました。
+  </p>
+  <blockquote>
+    「義務を果たす一環として、豪州は原子力潜水艦の取得・運用によって生じる放射性廃棄物を
+    すべて管理することを約束している。これは複雑な課題だが、正しく行うための時間はある。
+    はっきり言えば、原子力潜水艦の最初の原子炉を処分する必要が生じるのは2050年代以降になる。
+    今後12か月以内に、現在または将来の国防用地の中から、この廃棄物の保管・処分にふさわしい
+    候補地を特定するプロセスを示す予定である。」
+    <cite>リチャード・マールズ豪副首相・国防相、2023年3月22日</cite>
+  </blockquote>
+  <p>
+    核実験がもたらす環境影響をめぐる国際司法の場での争いも取り上げられました。
+    国際司法裁判所(ICJ)の「核実験事件(ニュージーランド対フランス)」です。
+  </p>
+  <blockquote>
+    「ニュージーランドは……現時点において、ムルロア環礁またはファンガタウファ環礁で
+    今後実施される核実験の結果として海洋環境に放射性物質が持ち込まれることで
+    不利な影響を受けるであろう権利の承認、および適切に実施された環境影響評価の
+    恩恵を受ける権利を求めている。」
+    <cite>Nuclear Tests (New Zealand v France), ICJ, 1995年9月22日</cite>
+  </blockquote>
+  <p>
+    そして、冷戦期の核実験の影響が今も残っていることを示す最新の科学報道。
+  </p>
+  <blockquote>
+    「1940年代・50年代に米国が行った核実験は、数千キロ離れた南シナ海においても
+    平均より高い放射線量の一因とされてきた。10年以上に及ぶ研究の末、科学者たちは
+    冷戦期のマーシャル諸島での核実験が、海路全体を汚染したことを示す最後の証拠を
+    見つけたと発表した。」
+    <cite>Stephen Chen, South China Morning Post, 2023年6月13日</cite>
+  </blockquote>
+  <div class="callout">
+    <strong>今日のまとめ:</strong> NPT・IAEA・UNCLOSのような「ルールを作る側」の努力と、
+    実際の戦争・軍拡・核実験という「ルールが破られる/追いつかない現実」が、
+    19世紀から現在のAUKUSまで一貫して並走してきた、というのが今日の授業全体を貫くテーマだった。
+  </div>
+
+  <h2 id="gloss">覚えておきたい用語</h2>
+  <dl class="glossary">
+    <dt>NPT(核拡散防止条約)</dt>
+    <dd>核兵器の拡散防止、原子力平和利用の推進、将来的な核軍縮を3本柱とする条約。</dd>
+
+    <dt>IAEA(国際原子力機関)</dt>
+    <dd>原子力の平和利用を推進しつつ、軍事転用を防ぐための「保障措置(セーフガード)」を運用する国連関連機関。</dd>
+
+    <dt>UNCLOS(国連海洋法条約)</dt>
+    <dd>海の利用・環境保護・領海内での船舶(潜水艦を含む)の航行ルールなどを定めた条約。</dd>
+
+    <dt>ドレッドノート(HMS Dreadnought)</dt>
+    <dd>1906年に英国が進水させた革新的戦艦。以後の戦艦はすべてこれを基準に建造競争が始まった。</dd>
+
+    <dt>二強基準(two-power standard)</dt>
+    <dd>英国海軍が、他の2大国の海軍力の合計に匹敵する規模を維持しようとした伝統的な原則。</dd>
+
+    <dt>ニュルンベルク裁判・東京裁判</dt>
+    <dd>第二次世界大戦後、ドイツ・日本の指導者の戦争責任を裁いた国際軍事裁判。「平和に対する罪」という概念を確立。</dd>
+
+    <dt>BCOF(英連邦占領軍)</dt>
+    <dd>第二次大戦後、日本を占領した英連邦(英・豪・NZ・インドなど)の軍。日本国内の化学兵器処分にも関与。</dd>
+
+    <dt>大久野島(うさぎ島)</dt>
+    <dd>広島県沖、瀬戸内海の島。戦時中は地図から消され、日本陸軍の毒ガス製造拠点だった。</dd>
+
+    <dt>AUKUS(オーカス)</dt>
+    <dd>オーストラリア・英国・米国による安全保障の枠組み。豪州への原子力潜水艦技術の提供が柱の一つ。</dd>
+
+    <dt>ICJ(国際司法裁判所)</dt>
+    <dd>国家間の紛争を裁く国連の主要な司法機関。「核実験事件」ではニュージーランドがフランスの核実験を提訴。</dd>
+  </dl>
+
+  <h3 id="src">授業で引用された主な出典</h3>
+  <ol class="refs">
+    <li>United Nations Office for Disarmament Affairs, NPTの説明</li>
+    <li>IAEA Statute, Article II / Article III(5)</li>
+    <li>UNCLOS, Article 1(1)(4), Article 1(1)(5)(a), Article 20</li>
+    <li>Army and Navy Club, 1862</li>
+    <li>Rear-Admiral Charles H. Stockton, USN, 4 April 1914</li>
+    <li>Winston Churchill, Committee of Imperial Defence, 22 July 1926</li>
+    <li>W. Graham Greene, Admiralty, 10 February 1908</li>
+    <li>Australian Government statement after the 1922 Washington Disarmament Conference</li>
+    <li>The United States of America, the British Empire, France, Italy and Japan, Washington, 6 February 1922</li>
+    <li>UN General Assembly Resolution, 69th plenary meeting, 20 November 2000</li>
+    <li>Brigadier General Hal C. Pattison, Chief of Military History, 15 March 1965</li>
+    <li>Geoff Plunkett(Australian Government Researcher and Historian)</li>
+    <li>The Canberra Times, 17 August 1946</li>
+    <li>The Guardian, 14 March 2022</li>
+    <li>Richard Marles MP, Deputy Prime Minister and Minister for Defence, 22 March 2023</li>
+    <li>Nuclear Tests (New Zealand v France), ICJ, 22 September 1995</li>
+    <li>Stephen Chen, South China Morning Post, 13 June 2023</li>
+    <li>Chemical munitions dump areas and recoveries off Townsville(地図資料)</li>
+  </ol>
+
+</div>
+</body>
+</html>
