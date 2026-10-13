@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-09-29 授業ノート</title>
+<style>
+/* Hallmark · macrostructure: Long Document(シリーズ準拠) · tone: editorial · anchor hue: navy+amber
+ * pre-emit critique: P4 H5 E4 S5 R5 V4(体裁はシリーズ固定のため Variety は意図的に据え置き)
+ */
+/* ==== tokens.css(共通デザイントークン。DESIGN-SYSTEM.md 準拠) ==== */
+:root {
+  --brand:#1f3a5f; --brand-strong:#152a47; --brand-soft:#eef3f9; --accent:#c2872b; --accent-soft:#fbf4e6;
+  --ink:#14181f; --ink-soft:#3a4150; --muted:#6b7280;
+  --bg:#ffffff; --bg-subtle:#f7f8fa; --surface:#ffffff;
+  --line:#e6e8ec; --line-soft:#f0f1f4; --seg-mid:#c9ced6;
+  --ok:#059669; --warn:#d97706; --bad:#dc2626;
+  --font-sans:"Inter","Helvetica Neue","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",system-ui,sans-serif;
+  --font-serif:"Charter","Georgia","Hiragino Mincho ProN","Yu Mincho",serif;
+  --font-zh:"Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  --font-mono:"SFMono-Regular","Consolas","Menlo",monospace;
+  --fs-xs:.75rem; --fs-sm:.875rem; --fs-base:1rem; --fs-lg:1.25rem;
+  --leading:1.8; --leading-tight:1.3;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px;
+  --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px; --sp-9:96px;
+  --radius-sm:8px; --radius:14px; --radius-lg:20px; --radius-full:999px;
+  --shadow-lg:0 12px 32px rgba(20,24,31,.10);
+}
+
+/* ==== print-report.css(紙面スタイル) ==== */
+html,body{overflow-x:clip;}
+[hidden]{display:none !important;}
+body{font-family:var(--font-serif);font-size:11.5pt;line-height:1.85;color:var(--ink);background:var(--bg-subtle);margin:0;}
+.page{max-width:760px;margin:32px auto;background:var(--surface);padding:64px 72px;box-shadow:var(--shadow-lg);border-radius:4px;}
+.back{font-family:var(--font-sans);font-size:var(--fs-sm);margin-bottom:var(--sp-5);}
+.back a{color:var(--brand);text-decoration:none;}
+.back a:hover{text-decoration:underline;}
+.report-head{border-bottom:3px solid var(--brand);padding-bottom:var(--sp-4);margin-bottom:var(--sp-7);}
+.report-head .eyebrow{font-family:var(--font-sans);font-size:var(--fs-sm);letter-spacing:.08em;color:var(--brand);font-weight:700;margin-bottom:var(--sp-2);}
+.report-head h1{font-family:var(--font-sans);font-size:24pt;line-height:1.3;margin:0 0 var(--sp-3);overflow-wrap:anywhere;}
+.report-head .meta{font-family:var(--font-sans);color:var(--muted);font-size:var(--fs-sm);}
+h1,h2,h3,h4{font-family:var(--font-sans);line-height:1.3;font-style:normal;}
+h2{font-size:15.5pt;margin:1.8em 0 .6em;padding-bottom:.25em;border-bottom:1px solid var(--line);color:var(--brand-strong);}
+h3{font-size:12.5pt;color:var(--ink-soft);margin:1.4em 0 .4em;}
+h4{font-size:11pt;color:var(--brand-strong);margin:1.1em 0 .3em;}
+p{margin:0 0 1em;text-align:justify;}
+.lead{font-size:13pt;color:var(--ink-soft);font-family:var(--font-sans);text-align:left;}
+ul,ol{padding-left:1.4em;margin:0 0 1em;}
+li{margin:.35em 0;}
+blockquote{margin:1em 0;padding:.7em 1.2em;border-left:3px solid var(--brand);background:var(--brand-soft);color:var(--ink-soft);border-radius:0 6px 6px 0;font-family:var(--font-sans);font-size:var(--fs-sm);line-height:1.7;}
+blockquote cite{display:block;margin-top:.5em;color:var(--muted);font-style:normal;font-size:var(--fs-xs);}
+.callout{font-family:var(--font-sans);font-size:var(--fs-sm);border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:1em 0;color:var(--ink-soft);}
+.callout strong{color:var(--brand-strong);}
+.table-wrap{overflow-x:auto;margin:1.2em 0;}
+table{border-collapse:collapse;width:100%;font-family:var(--font-sans);font-size:9.8pt;margin:1.2em 0;}
+.table-wrap table{margin:0;}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;}
+thead th{background:var(--bg-subtle);border-bottom:2px solid var(--line);}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.toc{font-family:var(--font-sans);font-size:var(--fs-sm);background:var(--bg-subtle);border-radius:var(--radius-sm);padding:var(--sp-5) var(--sp-6);margin:0 0 var(--sp-7);}
+.toc div.ttl{font-weight:700;color:var(--brand-strong);margin-bottom:var(--sp-2);letter-spacing:.04em;}
+.toc ol{margin:0 0 .6em;padding-left:1.4em;}
+.toc .part-label{font-size:var(--fs-xs);letter-spacing:.06em;color:var(--accent);font-weight:700;margin-top:.9em;}
+.toc a{color:var(--ink-soft);text-decoration:none;}
+.toc a:hover{color:var(--brand);text-decoration:underline;}
+.glossary dt{font-family:var(--font-sans);font-weight:700;color:var(--brand-strong);margin-top:.9em;}
+.glossary dd{margin:.2em 0 0;}
+
+/* ==== シリーズ共通の部品 ==== */
+.part-open{margin:var(--sp-8) 0 var(--sp-5);padding:var(--sp-5) 0 0;border-top:3px solid var(--brand);}
+.part-open .num{font-family:var(--font-sans);font-size:var(--fs-xs);letter-spacing:.12em;color:var(--accent);font-weight:700;}
+.part-open h2{border:0;margin:.2em 0 .3em;padding:0;font-size:19pt;color:var(--brand-strong);}
+.part-open .en{font-family:var(--font-sans);color:var(--muted);font-size:var(--fs-sm);}
+.zh-inline,.en-inline{font-family:var(--font-sans);color:var(--muted);font-size:.86em;font-weight:400;}
+.zh-inline,.zh{font-family:var(--font-zh);}
+.goals{font-family:var(--font-sans);font-size:var(--fs-sm);background:var(--brand-soft);border-radius:var(--radius-sm);padding:var(--sp-4) var(--sp-5);margin:0 0 var(--sp-6);color:var(--ink-soft);}
+.goals .ttl{font-weight:700;color:var(--brand-strong);margin-bottom:.3em;}
+.goals ol{margin:0;padding-left:1.6em;}
+.goals .src{font-size:var(--fs-xs);color:var(--muted);}
+.chart{font-family:var(--font-sans);font-size:var(--fs-sm);margin:1.4em 0;}
+.chart .ttl{font-weight:700;color:var(--brand-strong);margin-bottom:.4em;}
+.chart .src{color:var(--muted);font-size:var(--fs-xs);margin-top:.6em;}
+.bar-row{display:grid;grid-template-columns:150px minmax(0,1fr) 52px;align-items:center;gap:10px;margin:5px 0;}
+.bar-row .lb{color:var(--ink-soft);}
+.bar-track{background:var(--line-soft);border-radius:var(--radius-full);height:10px;overflow:hidden;}
+.bar-fill{height:100%;background:var(--brand);border-radius:inherit;}
+.bar-fill.alt{background:var(--accent);}
+.bar-row.hi .lb{color:var(--brand-strong);font-weight:700;}
+.bar-row .vl{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;}
+.note-gap{font-family:var(--font-sans);font-size:var(--fs-xs);color:var(--muted);border-left:3px solid var(--line);padding:.4em 0 .4em 12px;margin:1.2em 0;}
+
+/* ==== この回で足した部品 ==== */
+/* 積み上げ横棒(Fig 4.8) */
+.stack-row{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:10px;margin:8px 0;}
+.stack-row .lb{color:var(--ink-soft);}
+.stack{display:flex;height:22px;border-radius:4px;overflow:hidden;font-size:var(--fs-xs);font-variant-numeric:tabular-nums;}
+.stack span{display:flex;align-items:center;justify-content:center;min-width:0;color:var(--surface);font-weight:700;}
+.stack .s-hurt{background:var(--accent);}
+.stack .s-mid{background:var(--seg-mid);color:var(--ink-soft);}
+.stack .s-help{background:var(--brand);}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:.6em 0 0;color:var(--muted);font-size:var(--fs-xs);}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;}
+.legend .k-hurt{background:var(--accent);} .legend .k-mid{background:var(--seg-mid);} .legend .k-help{background:var(--brand);}
+.legend .k-d{background:var(--brand);} .legend .k-r{background:var(--accent);}
+/* 対の横棒(Fig 4.3) */
+.pair{margin:12px 0;}
+.pair .q{color:var(--ink-soft);margin-bottom:4px;}
+.pair .bar-row{grid-template-columns:2.4em minmax(0,1fr) 52px;margin:3px 0;}
+.pair .bar-row .lb{color:var(--muted);font-size:var(--fs-xs);}
+/* 4層の枠組み(Fig 4.10) */
+.ladder{font-family:var(--font-sans);font-size:var(--fs-sm);margin:1.4em 0;}
+.rung{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line);}
+.rung:last-child{border-bottom:1px solid var(--line);}
+.rung .layer{font-weight:700;color:var(--brand-strong);}
+.rung .layer small{display:block;font-weight:400;color:var(--muted);font-size:var(--fs-xs);margin-top:2px;}
+.rung ul{margin:0;padding-left:1.1em;color:var(--ink-soft);}
+.rung.top{background:var(--brand-soft);padding-left:12px;padding-right:12px;border-radius:6px 6px 0 0;}
+.ladder .dir{color:var(--muted);font-size:var(--fs-xs);margin-bottom:.4em;}
+.says{font-family:var(--font-sans);font-size:var(--fs-sm);background:var(--bg-subtle);border-radius:var(--radius-sm);padding:12px 16px;margin:1em 0;color:var(--ink-soft);}
+.says .who{font-size:var(--fs-xs);font-weight:700;letter-spacing:.06em;color:var(--accent);margin-bottom:.2em;}
+
+@page{size:A4;margin:20mm;}
+@media print{
+  body{background:var(--surface);}
+  .page{box-shadow:none;margin:0;max-width:100%;padding:0;border-radius:0;}
+  .back{display:none;}
+  h2,h3{break-after:avoid;}
+  table,blockquote,.chart,.ladder,.callout{break-inside:avoid;}
+}
+@media (max-width:480px){
+  .page{padding:32px 20px;margin:0;box-shadow:none;}
+  .report-head h1{font-size:19pt;}
+  .part-open h2{font-size:16pt;}
+  .toc{padding:var(--sp-4) var(--sp-4);}
+  .bar-row{grid-template-columns:104px minmax(0,1fr) 46px;gap:8px;}
+  .stack-row{grid-template-columns:1fr;gap:4px;}
+  .rung{grid-template-columns:1fr;gap:6px;}
+  p{text-align:left;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="back"><a href="index.html">← 授業ノート一覧へ</a></div>
+
+  <header class="report-head">
+    <div class="eyebrow">アメリカと中国の政治 ・ 授業ノート</div>
+    <h1>人口・移民・格差 ― アメリカ政治の「土台」を読む</h1>
+    <div class="meta">2026年9月29日の授業(国慶節前の最終回) ・ 復習まとめ</div>
+  </header>
+
+  <p class="lead">
+    この回は2本立てでした。導入は<strong>「国際ニュースをどう読むか」</strong>という勉強法の話、
+    本題は教科書第4章<strong>「アメリカ政治の土台」</strong>で、人口・移民・経済格差・貧困が
+    政治をどう形づくるかを見ていく内容です。
+    貫いている問いは一つで、<strong>「アメリカはこれだけ豊かなのに、なぜ格差や貧困に政治が手を打たないのか」</strong>。
+    最後のスライド(Figure 4.10)がその答えを4層の図にしています。
+    今回のスライドは英語だったので、見出しには英語の原文を併記し、授業(中国語)で出た言い方は用語集に入れました。
+  </p>
+
+  <nav class="toc">
+    <div class="ttl">目次</div>
+    <div class="part-label">導入 ・ 国際ニュースの読み方</div>
+    <ol>
+      <li><a href="#s1">毎日ニュースを読む ― 何を、どう読むか</a></li>
+      <li><a href="#s2">同じ出来事、違う報道 ― 習近平主席の訪米を例に</a></li>
+      <li><a href="#s3">理論は現実に当てて使う ― 短い動画の危うさ</a></li>
+    </ol>
+    <div class="part-label">第4章 ・ アメリカ政治の土台</div>
+    <ol start="4">
+      <li><a href="#s4">人口はまだ増えているが、ほぼ止まりかけ</a></li>
+      <li><a href="#s5">多様化する人口 ― 移民と人種構成</a></li>
+      <li><a href="#s6">移民の恩恵と緊張、そして党派の溝</a></li>
+      <li><a href="#s7">移民政策の現在 ― 運転免許・庇護・送還</a></li>
+      <li><a href="#s8">人口はどこに住み、どれだけ老いているか</a></li>
+      <li><a href="#s9">経済が政治を形づくる ― 農業ロビーと中米貿易</a></li>
+      <li><a href="#s10">格差は広がっている ― 所得と富</a></li>
+      <li><a href="#s11">苦しむ労働者階級とチップ文化</a></li>
+      <li><a href="#s12">貧困 ― なぜ政府は手を打たないのか</a></li>
+    </ol>
+    <ol start="13">
+      <li><a href="#gloss">覚えておきたい用語(英・日・中)</a></li>
+    </ol>
+  </nav>
+
+  <!-- ============================ 導入 ============================ -->
+  <div class="part-open">
+    <div class="num">INTRO</div>
+    <h2>国際ニュースの読み方</h2>
+    <div class="zh">如何持续追踪国际时事</div>
+  </div>
+
+  <h2 id="s1">1. 毎日ニュースを読む ― 何を、どう読むか</h2>
+  <p>
+    先生の最初のメッセージは単純で、<strong>国際関係を学ぶなら、毎日ニュースを読め</strong>。
+    すぐに効き目は出ないが、数年続けると国際問題への判断が目に見えて成熟する、という話でした。
+    授業中に学生が挙げた普段の情報源は、Yahoo!ニュース(日本語)、CGTN、外交部の週刊まとめ、WeChat公式アカウント、
+    『参考消息』、The New York Times、The Wall Street Journal、Financial Times など。英語の媒体に限る必要はない、とのことです。
+  </p>
+
+  <h4>『参考消息』は便利だが、抜粋であることを忘れない</h4>
+  <p>
+    『参考消息』は海外メディアの記事を抜き出して載せるので、国際情勢を手早くつかむには向いています。
+    ただし<strong>どれを選び、どう切るかに編集の偏りが入る</strong>ので、元記事の重点がずれることがある。
+    海外メディアが本当は何を言いたいのかを知りたいなら、<strong>原文に当たる</strong>こと。
+  </p>
+
+  <h4>先生が勧めた読み物</h4>
+  <table>
+    <thead><tr><th style="width:11em">種類</th><th>挙がったもの</th></tr></thead>
+    <tbody>
+      <tr><td>英語の主要紙</td><td>Financial Times、The Wall Street Journal、The New York Times。無料で読める英語のアジア向けニュースも挙がった(文字起こしでは媒体名がはっきり聞き取れず)</td></tr>
+      <tr><td>中国語で読める海外紙</td><td><strong>シンガポールの『聯合早報』</strong>。中国からもサイト・アプリで無料で読め、中国とも欧米とも違う視点が入る。ただし批判的に読むこと</td></tr>
+      <tr><td>政策・研究誌</td><td>『亜太安全与海洋研究』『現代国際関係』『当代美国評論』、そして『世界知識』。<strong>『世界知識』は時間がない人でも最近の出来事と基本的な分析を定期的に押さえられる</strong></td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="s2">2. 同じ出来事、違う報道 ― 習近平主席の訪米を例に</h2>
+  <p>
+    中国の英語メディア(Global Times、China Daily)は英語の質が以前よりずっと良くなった、と認めたうえで、
+    先生は<strong>「世界の主流メディアがどう見ているかも読め」</strong>と言いました。例が習近平主席の国賓訪米です。
+  </p>
+  <table>
+    <thead><tr><th style="width:50%">中国のメディア</th><th>英米の主要紙(WSJ・NYT など)</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>訪問の成功と、両国関係の改善を強調</td>
+        <td>米国内の批判、両党の議員の不満、成果への評価の分かれを伝える。実質的な成果がない、人権・新疆・台湾を避けた、という批判も</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    贈られる2頭のジャイアントパンダについても議論になりました。中国では友好の象徴(<strong>パンダ外交</strong>)と受け取られますが、
+    若い世代にまだ効くかは学生の間で意見が分かれました ― 「中国で見たい」という人もいれば、「日本でもう見た」「わざわざ中国で見なくても」という人も。
+    <strong>同じ出来事でも、見る側によって意味が変わる</strong>ことの小さな実例として置かれていました。
+  </p>
+
+  <h4>中米関係は安定に入ったのか</h4>
+  <p>
+    学生の見方は「<strong>短期的には比較的安定、長期的には競争と協力が並存</strong>」。協力の余地として経済貿易を挙げ、
+    今回の訪問では台湾問題が表立って取り上げられなかったことに注目しました。
+    先生はこれを認めつつ、中国側は「米国は台湾独立を支持しない」と公に述べたが米国側はあまり公には応じていない、
+    米国の駐中国大使の Fox News でのインタビューや、米国務省が「現時点で(台湾への)武器売却の計画はない」という報道を否定したことなど、
+    解釈が複数ある材料を紹介しました。
+    国内メディアの言う<strong>「戦略的安定」に入ったかどうかは、授業では結論を出していません</strong>。
+  </p>
+
+  <h2 id="s3">3. 理論は現実に当てて使う ― 短い動画の危うさ</h2>
+  <p>
+    大学院の試験や面接では、<strong>現実主義・構成主義・自由主義</strong>といった理論を使って、
+    ロシア・ウクライナ紛争や米国とイランの戦争のような現実の事例を分析させられる。
+    だから少なくとも<strong>当事者は誰か、何がどう起きたか</strong>は押さえておく必要がある、というのが先生の注意です。
+  </p>
+  <div class="callout">
+    <strong>先生の警告:</strong> 短い動画で国際情報を仕入れるのはやめる。誤情報が多く、AIで作られたものも増えていて、
+    学生には見分けがつかないことがある。国際的に信頼されているメディアと、権威ある研究資料を優先する。
+  </div>
+
+  <!-- ============================ 第4章 ============================ -->
+  <div class="part-open">
+    <div class="num">CHAPTER 4</div>
+    <h2>アメリカ政治の土台</h2>
+    <div class="en">The Political Foundations of American Government(人口・経済・政治文化)</div>
+  </div>
+
+  <div class="goals">
+    <div class="ttl">この章の学習目標(Learning Objectives)</div>
+    <ol>
+      <li>最近の人口動態の傾向が、アメリカ政治にどんな影響を与えているかを説明する</li>
+      <li>アメリカ経済が、政府と政治をどう形づくっているかを論じる</li>
+      <li>アメリカの政治文化を成す価値観と信念、それが政治と政府にどう影響するかを説明する</li>
+    </ol>
+    <div class="src">4.1・4.2 はこの回で扱い、4.3(政治文化)は国慶節明けに続ける予定。</div>
+  </div>
+
+  <h2 id="s4">4. 人口はまだ増えているが、ほぼ止まりかけ <span class="en-inline">America's Population Is Still Growing, but Slowing to a Crawl</span></h2>
+  <table>
+    <thead><tr><th style="width:11em">項目</th><th>スライドの数字</th></tr></thead>
+    <tbody>
+      <tr><td>総人口</td><td>3億3,100万人(2020年国勢調査)→ <strong>3億4,200万人(2025年)</strong>。インド・中国に次ぐ<strong>世界3位</strong></td></tr>
+      <tr><td>伸び率</td><td>2025年に<strong>0.5%</strong>まで減速。出生率は過去最低の<strong>1.6</strong></td></tr>
+      <tr><td>なぜまだ増えるのか</td><td><strong>移民が主役</strong> ― 2024年の人口増の<strong>84%</strong>が移民によるもの</td></tr>
+      <tr><td>この先</td><td><strong>2038年までに死亡数が出生数を上回る</strong>見込み(自然増がゼロ以下になる)</td></tr>
+    </tbody>
+  </table>
+  <p>
+    Figure 4.1 は1960年の約1.8億人から2020年の約3.3億人まで右肩上がりで、2060年に約4億人へ届く予測線が続く図です。
+    ただしスライドに付いた更新注記では、<strong>2023年の国勢調査局の予測は「2080年ごろ約3.7億人で頭打ち、2100年に3.66億人へ減少」</strong>。
+    図の「4億人へ」は古い予測で、最新の見通しはもっと低いという点に注意です。
+  </p>
+  <div class="callout">
+    <strong>試験に出そうな一言:</strong> アメリカの人口増は、もう<strong>「生まれる数」ではなく「入ってくる数」</strong>で支えられている。
+    だから移民政策は治安や文化の問題である前に、<strong>人口そのものを左右する政策</strong>になっている。次の節以降の移民の話はここにつながる。
+  </div>
+
+  <h2 id="s5">5. 多様化する人口 ― 移民と人種構成 <span class="en-inline">America's Population Is Becoming More Diverse</span></h2>
+  <ul>
+    <li><strong>移民が多様性をもたらす</strong> ― 移民の出身地は時代とともに変わってきた。<strong>この20年はアジアと中南米</strong>が中心</li>
+    <li><strong>外国生まれの人口</strong>が増えている</li>
+    <li><strong>民族・人種の構成</strong>が変わりつつある</li>
+  </ul>
+
+  <h3>人種・民族構成の見通し(Figure 4.2)</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>グループ</th><th class="num">2018</th><th class="num">2030 推計</th><th class="num">2060 推計</th><th class="num">2024 推計(更新)</th></tr></thead>
+    <tbody>
+      <tr><td>非ヒスパニック系白人</td><td class="num">約60%</td><td class="num">約56%</td><td class="num">約44%</td><td class="num">57.5%</td></tr>
+      <tr><td>ヒスパニック(人種を問わず)</td><td class="num">約18%</td><td class="num">約21%</td><td class="num">約28%</td><td class="num">20%</td></tr>
+      <tr><td>アフリカ系</td><td class="num">約13%</td><td class="num">約14%</td><td class="num">約15%</td><td class="num">約14%</td></tr>
+      <tr><td>アジア系</td><td class="num">約6%</td><td class="num">約7%</td><td class="num">約9%</td><td class="num">約6.5%</td></tr>
+      <tr><td>2つ以上の人種</td><td class="num">約3%</td><td class="num">約4%</td><td class="num">約6%</td><td class="num">―</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note-gap" style="margin-top:-.4em">2018〜2060年の値はグラフからの読み取り(概数)。2024年の値はスライドの更新注記。</p>
+  <p>
+    更新注記の結論は<strong>「2040年代半ばに、白人が過半数を割る(majority-minority)」</strong>見込み。
+    授業では、アジア系は長く約3%だったのが今は6〜7%に上がり、その中でインド系が急増していること、
+    アメリカの移民社会が「<strong>メルティング・ポット(大熔炉)</strong>」と呼ばれること、
+    マスク氏の一家は南アフリカ出身、国務長官の家族はキューバ出身、といった例が紹介されました。
+  </p>
+  <div class="note-gap">
+    口頭説明との食い違い: 文字起こしでは「非ヒスパニック系白人は約半分、黒人は約20%」と聞こえる箇所がありますが、
+    スライドの2024年推計は白人57.5%・黒人約14%です。試験ではスライドの数字を使うのが安全です。
+  </div>
+
+  <h2 id="s6">6. 移民の恩恵と緊張、そして党派の溝 <span class="en-inline">Benefits and Tensions of Immigration</span></h2>
+  <table>
+    <thead><tr><th style="width:50%">移民の恩恵(Benefits)</th><th>移民がもたらす緊張(Tensions)</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>
+          ・文化の多様性<br>
+          ・<strong>貧しくなった都市部の再生</strong><br>
+          ・<strong>働き手世代の人口の増加</strong>
+        </td>
+        <td>
+          ・過去: アイルランド系カトリック、中国人、東欧・南欧系への反発<br>
+          ・近年: ヒスパニックとムスリムの移民への懸念<br>
+          ・<strong>党派による違い</strong>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>授業での肉付け ― 安い労働力という現実</h3>
+  <p>
+    先生はフィリピンの家事労働者を例にしました。フィリピン国内の月収は約2,000元、香港や台湾で働くと月5,000元弱でも2〜3倍になる。
+    一方、南京の住み込み家政婦は数年前で月6,000元超、若い人なら7,000〜8,000元、産後ケア(月嫂)は8,000〜10,000元。
+    <strong>中国の人件費はもう高い</strong>ので、地元の1〜2割の賃金で働く移民がいれば社会全体のサービス費用は下がる ― というのが先生の見立てです(政策提案ではなく分析として)。
+  </p>
+  <ul>
+    <li><strong>ヨーロッパの移民の波</strong>: 2000年前後のEU拡大で東欧から、その後アラブの春・シリアなど中東の混乱・北アフリカの政変・ロシア・ウクライナ戦争で西欧へ</li>
+    <li><strong>「フランス人とは誰か」</strong>: フランス代表サッカーチームの人種構成をめぐる論争。アイデンティティの問題</li>
+    <li><strong>都市の再生</strong>: 富裕層は郊外へ、新しい移民は仕事と同郷の集まりを求めて都市へ。1970〜80年代に産業の空洞化で衰えたブルックリン、ブロンクスなどは、移民の流入で人口と商業が戻った</li>
+    <li><strong>若返り</strong>: 移民家庭は出生率が高い。先生はアメリカの公立大学で教えていたとき、子ども連れで登録手続きに来るラテン系の学生を見たという</li>
+    <li><strong>宗教の緊張</strong>: 世俗化したヨーロッパのキリスト教と、信仰の実践が活発なムスリム社会。学生からは、イギリスで「ムハンマド」が人気の男の子の名前になったというニュースも</li>
+    <li>香港の初期の商業エリートや有名人の多くが外からの移住者だったことも、移民が都市を国際化させた例として挙がった</li>
+  </ul>
+
+  <h3>党派の溝(Figure 4.3)</h3>
+  <div class="chart">
+    <div class="ttl">「アメリカは〜すべきだ」と答えた人の割合</div>
+    <div class="pair">
+      <div class="q">米墨国境の警備を強化する</div>
+      <div class="bar-row"><div class="lb">民主</div><div class="bar-track"><div class="bar-fill" style="width:49%"></div></div><div class="vl">約49%</div></div>
+      <div class="bar-row"><div class="lb">共和</div><div class="bar-track"><div class="bar-fill alt" style="width:91%"></div></div><div class="vl">約91%</div></div>
+    </div>
+    <div class="pair">
+      <div class="q">不法移民の強制送還を増やす</div>
+      <div class="bar-row"><div class="lb">民主</div><div class="bar-track"><div class="bar-fill" style="width:31%"></div></div><div class="vl">約31%</div></div>
+      <div class="bar-row"><div class="lb">共和</div><div class="bar-track"><div class="bar-fill alt" style="width:83%"></div></div><div class="vl">約83%</div></div>
+    </div>
+    <div class="pair">
+      <div class="q">不法移民が合法的に留まれる道をつくる</div>
+      <div class="bar-row"><div class="lb">民主</div><div class="bar-track"><div class="bar-fill" style="width:82%"></div></div><div class="vl">約82%</div></div>
+      <div class="bar-row"><div class="lb">共和</div><div class="bar-track"><div class="bar-fill alt" style="width:48%"></div></div><div class="vl">約48%</div></div>
+    </div>
+    <div class="pair">
+      <div class="q">戦争や暴力から逃れた難民を受け入れる</div>
+      <div class="bar-row"><div class="lb">民主</div><div class="bar-track"><div class="bar-fill" style="width:85%"></div></div><div class="vl">約85%</div></div>
+      <div class="bar-row"><div class="lb">共和</div><div class="bar-track"><div class="bar-fill alt" style="width:58%"></div></div><div class="vl">約58%</div></div>
+    </div>
+    <div class="pair">
+      <div class="q">合法移民をもっと受け入れる</div>
+      <div class="bar-row"><div class="lb">民主</div><div class="bar-track"><div class="bar-fill" style="width:39%"></div></div><div class="vl">約39%</div></div>
+      <div class="bar-row"><div class="lb">共和</div><div class="bar-track"><div class="bar-fill alt" style="width:22%"></div></div><div class="vl">約22%</div></div>
+    </div>
+    <div class="legend"><span><i class="k-d"></i>民主党支持・寄り</span><span><i class="k-r"></i>共和党支持・寄り</span></div>
+    <div class="src">出典: Pew Research Center(2018・2019年)。値はグラフからの読み取り(概数)。</div>
+  </div>
+  <div class="callout">
+    <strong>ここが面白いところ:</strong> 「合法移民を増やす」は<strong>民主党支持者でも4割程度</strong>しかいない。
+    党派の差がはっきり出るのは「国境・送還」と「合法化・難民」で、「移民を増やす」こと自体はどちらの党でも人気がない。
+    なお更新注記(Gallup 2025年6月)では、<strong>移民を「良いこと」とする人が過去最高の79%</strong>、
+    「移民を減らすべき」は55%から30%へ下がっています。トランプ政権の大量送還の時期に、世論は逆に移民寄りへ振れている。
+  </div>
+
+  <h2 id="s7">7. 移民政策の現在 ― 運転免許・庇護・送還 <span class="en-inline">Recent Policies on Immigration</span></h2>
+  <table>
+    <thead><tr><th style="width:11em">政権</th><th>スライドの記載</th></tr></thead>
+    <tbody>
+      <tr><td>トランプ第2期</td><td>大量送還。<strong>執行予算1,700億ドル(2025年)</strong>。難民受け入れ上限<strong>7,500人</strong>。出生地主義の市民権を制限する大統領令は、最高裁で<strong>6対3で無効</strong>とされた(Trump v. Barbara、2026年)</td></tr>
+      <tr><td>民主党政権</td><td>クリントン: 1996年に移民の福祉受給を制限。オバマ: 在任中に多数の送還。バイデン: 国境での遭遇件数が過去最多、その後2024年6月に庇護申請を制限</td></tr>
+    </tbody>
+  </table>
+  <p>そしてスライドの最後の一行が<strong>「移民が定住する地域への影響」</strong>(Impact on areas where immigrants settle)。</p>
+  <div class="callout">
+    <strong>試験に出そうな一言:</strong> 民主党政権も移民に甘かったわけではない。福祉制限(クリントン)、大量送還(オバマ)、庇護制限(バイデン)。
+    違いは「締めるかどうか」より<strong>「どこを締めて、どこを開けるか」</strong>。
+  </div>
+
+  <h3>運転免許はなぜ政治問題になるのか</h3>
+  <p>
+    2016年の大統領選でヒラリー・クリントン氏が「不法移民に運転免許を与えるべきか」と問われた例で、両方の言い分が説明されました。
+  </p>
+  <table>
+    <thead><tr><th style="width:50%">与えるべき</th><th>与えるべきでない</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>実際に住んで運転している人が無免許・無保険だと、事故の危険が増える(公共の安全)</td>
+        <td>運転免許は<strong>政府が認めた身分証</strong>として通用する。事実上、不法滞在を暮らしやすくしてしまう</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    カギは、アメリカに<strong>全国共通の身分証がない</strong>ことです。社会保障番号・住所の証明・運転免許証が身分証の役を担い、
+    運転免許は銀行口座の開設、年齢確認、国内線の搭乗にまで使われる。だから運転免許の扱いは「運転してよいか」を超えた意味を持つ。
+  </p>
+
+  <h3>庇護・送還・押しつけ合い</h3>
+  <ul>
+    <li><strong>政治的庇護</strong>: 戦争、政府の迫害、強制的な措置などの証拠を出す必要がある。司法手続きに入ると長期化することがある(授業では中国からの移民の具体例も)</li>
+    <li><strong>送還の難しさ</strong>: 共和党側は速やかな送還を求めるが、<strong>出身国が受け入れるかどうか</strong>が壁になる。入国後にパスポートを捨てる人もいて、身元の確認が難しくなる</li>
+    <li><strong>バスでの送り込み</strong>: 共和党が主導する国境の州が、不法移民をバスでシカゴ、ニューヨーク、ロサンゼルスなど民主党の強い都市へ送った。国境の負担をめぐる対立の一例</li>
+    <li>先生の個人的な話として、9.11以前は空港の検査が緩く、乗り継ぎ中に空港を出てそのまま住み着いた人もいた、という逸話も</li>
+  </ul>
+
+  <h3>両党とも移民を必要としている、ただし理由が違う</h3>
+  <p>
+    先生の整理では、<strong>民主党</strong>にとって低所得の移民は社会福祉政策や支持層の構成と結びつき、
+    <strong>共和党と企業</strong>にとっては人件費と経済の運営コストの問題です。
+    配達、飲食、農業、家事、清掃、庭仕事など、地元の若者が避ける仕事を移民と高齢の労働者が埋めている。
+  </p>
+
+  <h2 id="s8">8. 人口はどこに住み、どれだけ老いているか <span class="en-inline">Where Americans Live / America's Population Is Growing Older</span></h2>
+  <h3>人口の分布(Figure 4.4)</h3>
+  <p>
+    1910年の郡別人口の地図では、人口の濃い地域が北東部と五大湖周辺に固まり、西部はほとんど空白です
+    (2018年の地図は2枚目のスライドで、今回の写真には入っていません)。
+    授業では、今の人口の中心は<strong>カリフォルニア州、ボストン〜ワシントンの北東海岸の都市帯、五大湖地域、フロリダ州、テキサス州</strong>で、
+    シアトルやポートランドも挙がりました。先生は、アメリカ留学を考えるなら東海岸と西海岸の学校を優先して見るよう勧めていました。
+  </p>
+
+  <h3>高齢化</h3>
+  <table>
+    <thead><tr><th style="width:13em">項目</th><th>スライドの数字</th></tr></thead>
+    <tbody>
+      <tr><td>年齢の中央値</td><td>1800年は<strong>16歳</strong> → 2024年は<strong>39.1歳</strong>(過去最高)</td></tr>
+      <tr><td>65歳以上</td><td>人口の<strong>18%</strong>。<strong>2029年までに子どもの数を上回る</strong>見込み</td></tr>
+      <tr><td>構造の問題</td><td>高齢者ほど政府のサービスを必要とするのに、支える働き手世代は減っていく</td></tr>
+      <tr><td>政治的な意味</td><td><strong>65歳以上は票の力を持つ</strong>。焦点は社会保障(Social Security)とメディケア(Medicare)</td></tr>
+    </tbody>
+  </table>
+  <p>
+    退職年齢の比較も出ました。アメリカに完全に統一された定年はないが、<strong>65歳が社会保障の大きな節目</strong>。
+    学生からは日本は60歳、ヨーロッパは64歳前後という声。
+    高齢の有権者は社会保障・医療・治安に関心が高く、福祉政策と投票行動が直結している、というのが先生のまとめです。
+  </p>
+  <div class="callout">
+    <strong>ここが面白いところ:</strong> 第4節と並べて読むと筋が通る。働き手を補っているのは移民(第4〜6節)、
+    票を持っているのは高齢者(この節)。<strong>年金と医療を守りたい高齢の有権者と、それを支える働き手としての移民</strong>は、
+    利害がぶつかるようでいて実は依存し合っている。
+  </div>
+
+  <h2 id="s9">9. 経済が政治を形づくる ― 農業ロビーと中米貿易</h2>
+  <p>
+    第4章の本題に入ったところで、先生は中米の経済貿易関係を例に「経済が政治を動かす」ことを説明しました。
+  </p>
+  <ul>
+    <li><strong>農業</strong>: アメリカの農業人口は約1%しかいないが、農業の利益団体とロビー団体は政策、とくに<strong>共和党</strong>に影響力を持つ。
+      中国は大豆をアメリカとブラジルから、小麦もアメリカから買うので、<strong>農産物の購入は対米交渉の重要なカード</strong>になる</li>
+    <li><strong>航空機</strong>: 大型機はボーイング(米)とエアバス(欧)の2強。中米関係の良し悪しが、中国がどちらから買うかに表れる。
+      中国は<strong>今後20年の部品供給の約束</strong>にも気を配る ― 制裁や供給停止で整備・保証ができなくなるのを避けるため。
+      C919は運航を始めているが、大型機ではまだ欧米の技術と供給に頼っている</li>
+  </ul>
+  <div class="callout">
+    <strong>試験に出そうな一言:</strong> 人口の1%が政策を動かせるのは、<strong>組織されたロビーと、選挙での地理的な重み(農業州)</strong>があるから。
+    数の少なさと影響力の大きさは比例しない。この論理は第12節の「貧困層は数が多いのに政治的に見えない」と裏返しになっている。
+  </div>
+
+  <h2 id="s10">10. 格差は広がっている ― 所得と富 <span class="en-inline">America's Population Is Becoming Economically More Unequal</span></h2>
+  <table>
+    <thead><tr><th style="width:50%">所得の格差(Income inequality)</th><th>富の格差(Wealth inequality)</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>
+          ・GDPが高い＝みんなが豊か、ではない<br>
+          ・国連の人間開発指数で<strong>17位</strong>(2025年)<br>
+          ・世帯所得の中央値の伸びは、GDPの伸びよりずっと遅い
+        </td>
+        <td>
+          ・上位1%が<strong>過去最高の約32%</strong>の富を保有、下位半分は<strong>3%未満</strong>(FRB、2025年)<br>
+          ・豊かな人がさらに豊かになっている
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    授業では、ウォール街占拠運動の「<strong>我々は99%だ</strong>」というスローガンに触れたうえで、
+    今はむしろ<strong>最上位0.1%</strong>に注目すべきで、AIの発展が富の集中をさらに進めるかもしれない、という見方が示されました。
+  </p>
+
+  <h3>GDPは伸びたのに、真ん中の世帯はあまり伸びていない(Figure 4.5)</h3>
+  <div class="chart">
+    <div class="ttl">1967年からの伸び(物価調整後)</div>
+    <div class="bar-row"><div class="lb">1人あたり実質GDP</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="vl">約+180%</div></div>
+    <div class="bar-row hi"><div class="lb">世帯所得の中央値</div><div class="bar-track"><div class="bar-fill alt" style="width:25%"></div></div><div class="vl">約+45%</div></div>
+    <div class="src">出典: スライドの更新注記(2024年)。2024年の実質世帯所得の中央値は 83,730ドル。グラフ本体は1967〜2018年(米国勢調査局・FRED)。</div>
+  </div>
+  <p>
+    グラフ本体では、所得の中央値(実線)は景気後退のたびに落ち込んで横ばいに近い時期が長く、1人あたりGDP(点線)はほぼ一直線に上がっています。
+    <strong>「平均は上がったのに、真ん中の人は置いていかれた」</strong>ことを、2本の線のずれで見せる図です。
+  </p>
+
+  <h3>所得の取り分(Figure 4.6)</h3>
+  <div class="chart">
+    <div class="ttl">5分位ごとの所得の取り分 ― 1970年 → 2019年</div>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>所得の層</th><th class="num">1970</th><th class="num">1996</th><th class="num">2019</th><th class="num">変化</th></tr></thead>
+      <tbody>
+        <tr><td><strong>最も豊かな20%</strong></td><td class="num">約43%</td><td class="num">約49%</td><td class="num">約52%</td><td class="num"><strong>＋約9pt</strong></td></tr>
+        <tr><td>2番目に豊かな20%</td><td class="num">約24%</td><td class="num">約23%</td><td class="num">約23%</td><td class="num">−約2pt</td></tr>
+        <tr><td>真ん中の20%</td><td class="num">約17%</td><td class="num">約15%</td><td class="num">約14%</td><td class="num">−約3pt</td></tr>
+        <tr><td>2番目に貧しい20%</td><td class="num">約11%</td><td class="num">約9%</td><td class="num">約8%</td><td class="num">−約2pt</td></tr>
+        <tr><td>最も貧しい20%</td><td class="num">約4%</td><td class="num">約4%</td><td class="num">約3%</td><td class="num">−約1pt</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="src">グラフからの読み取り(概数)。更新注記(2024年): 最上位20%が約52〜53%、最下位20%が約3%、ジニ係数は約0.48。</div>
+  </div>
+  <div class="callout">
+    <strong>試験に出そうな一言:</strong> 増えたのは<strong>最上位20%だけ</strong>で、残りの4つの層はすべて取り分を減らした。
+    しかも一番削られたのは最貧層ではなく<strong>真ん中の20%</strong>。「中間層の没落」は印象論ではなく、この表の数字。
+  </div>
+
+  <h3>最上位層の取り分は100年でU字を描いた(Figure 4.7)</h3>
+  <table>
+    <thead><tr><th style="width:12em">時期</th><th>上位1%の取り分(目安)</th><th>読み方</th></tr></thead>
+    <tbody>
+      <tr><td>1920年代</td><td>約15〜20%(1928年ごろに頂点)</td><td>大恐慌直前の「金ぴか」の時代</td></tr>
+      <tr><td>1940年代〜1970年代</td><td>約7〜10%へ低下し、底ばい</td><td>戦争・累進課税・労働組合の時代</td></tr>
+      <tr><td>1980年代以降</td><td>再び上昇し、2018年に約17%</td><td>上位5%・0.1%も同じ形をたどる</td></tr>
+      <tr><td>2023年(更新注記)</td><td><strong>約20〜21%</strong></td><td>上位5%は約35〜37%、上位0.1%は約9〜10%(税引き前所得)</td></tr>
+    </tbody>
+  </table>
+  <div class="note-gap">
+    スライドの見出しは「所得(Income)」ですが、グラフの縦軸の表記は「富(Wealth)の割合」になっています。出典(Piketty & Saez)と更新注記は所得のデータなので、所得として読むのが正しいはずです。
+  </div>
+
+  <h2 id="s11">11. 苦しむ労働者階級とチップ文化 <span class="en-inline">Troubled Working Class</span></h2>
+  <ul>
+    <li><strong>労働者階級</strong> ＝ 所得が中央値かそれ以下の人々</li>
+    <li>製造業や、低い水準のサービス業で働く</li>
+    <li>所得は<strong>横ばいか、下がっている</strong></li>
+    <li><strong>「絶望死」</strong>(Deaths of despair) ― 薬物の過剰摂取による死は、2024年にようやく大きく減った</li>
+  </ul>
+  <p>
+    ただし先生は「ブルーカラー＝低収入」とは限らないとも言っていました。<strong>トラック運転手は年収10万ドル</strong>に届くことがあり、
+    配管工などの技能職も収入が高い。厳しいのは、収入の多くを<strong>チップ</strong>に頼る飲食サービスの働き手です。
+  </p>
+  <h4>チップ文化 ― 「お礼」から「給料の一部」へ</h4>
+  <ul>
+    <li>飲食店では税抜き額の<strong>15%以上が最低ライン</strong>、近年は<strong>20〜25%</strong>が普通</li>
+    <li>ホテルの荷物運びやルームサービスでもチップが期待される</li>
+    <li>先生は、チップが足りずに中華料理店の店員に注意された経験を話していた</li>
+    <li>学生から、日本には基本的にチップの習慣がないという話。先生はフランスやスペインのチップは<strong>象徴的で任意</strong>と補足</li>
+  </ul>
+
+  <h2 id="s12">12. 貧困 ― なぜ政府は手を打たないのか <span class="en-inline">Poverty / Why Government Does Little to Reduce Poverty</span></h2>
+  <table>
+    <thead><tr><th style="width:13em">項目</th><th>スライドの記載</th></tr></thead>
+    <tbody>
+      <tr><td>貧困率(2024年)</td><td>公式の貧困率<strong>10.6%(3,590万人)</strong>。補足的貧困指標(SPM)では<strong>12.9%</strong></td></tr>
+      <tr><td>貧困は偶然ではない</td><td><strong>女性とマイノリティがもっとも貧しい</strong></td></tr>
+      <tr><td>格差が広がると政治はどうなるか</td><td>①景気が悪い時期には不満を口にする人が増える ②貧困はさまざまな社会問題とつながっている ③<strong>政治に近づけるかどうかを、お金が決める</strong></td></tr>
+    </tbody>
+  </table>
+
+  <h3>経済は誰を助け、誰を傷つけていると思われているか(Figure 4.8)</h3>
+  <div class="chart">
+    <div class="ttl">「いまの経済は、各層にどう影響していると思うか」(%)</div>
+    <div class="stack-row"><div class="lb">豊かな人</div><div class="stack"><span class="s-hurt" style="width:10%">10</span><span class="s-mid" style="width:19%">19</span><span class="s-help" style="width:69%">69</span></div></div>
+    <div class="stack-row"><div class="lb">中間層</div><div class="stack"><span class="s-hurt" style="width:58%">58</span><span class="s-mid" style="width:10%">10</span><span class="s-help" style="width:32%">32</span></div></div>
+    <div class="stack-row"><div class="lb">貧しい人</div><div class="stack"><span class="s-hurt" style="width:64%">64</span><span class="s-mid" style="width:8%">8</span><span class="s-help" style="width:27%">27</span></div></div>
+    <div class="stack-row"><div class="lb">あなたと家族</div><div class="stack"><span class="s-hurt" style="width:46%">46</span><span class="s-mid" style="width:22%">22</span><span class="s-help" style="width:31%">31</span></div></div>
+    <div class="legend"><span><i class="k-hurt"></i>傷つけている(大いに・少し)</span><span><i class="k-mid"></i>どちらでもない</span><span><i class="k-help"></i>助けている(大いに・少し)</span></div>
+    <div class="src">出典: Pew Research Center(2019年12月)。</div>
+  </div>
+  <div class="callout">
+    <strong>ここが面白いところ:</strong> 中間層については<strong>58%が「傷つけている」</strong>と答えていて、貧困層(64%)とほとんど変わらない。
+    第10節の「真ん中の20%の取り分が一番削られた」という数字と、人々の実感が一致している。
+  </div>
+
+  <h3>人種・民族別の貧困率(Figure 4.9)</h3>
+  <div class="chart">
+    <div class="ttl">貧困率(2024年)</div>
+    <div class="bar-row"><div class="lb">黒人</div><div class="bar-track"><div class="bar-fill alt" style="width:92%"></div></div><div class="vl">18.4%</div></div>
+    <div class="bar-row"><div class="lb">ヒスパニック</div><div class="bar-track"><div class="bar-fill alt" style="width:75%"></div></div><div class="vl">15.0%</div></div>
+    <div class="bar-row hi"><div class="lb">全体</div><div class="bar-track"><div class="bar-fill" style="width:53%"></div></div><div class="vl">10.6%</div></div>
+    <div class="bar-row"><div class="lb">非ヒスパニック系白人</div><div class="bar-track"><div class="bar-fill" style="width:38%"></div></div><div class="vl">7.6%</div></div>
+    <div class="bar-row"><div class="lb">アジア系</div><div class="bar-track"><div class="bar-fill" style="width:37.5%"></div></div><div class="vl">7.5%</div></div>
+    <div class="src">出典: スライドの更新注記(2024年)。棒の長さは20%を満幅とした目盛り。グラフ本体は1959〜2018年(米国勢調査局)。</div>
+  </div>
+  <p>
+    グラフ本体では、黒人の貧困率は1959年の約55%から1960年代後半に約33%まで一気に下がり、その後は長く30%前後。
+    近年は20%台前半まで下がりましたが、<strong>白人との差は一度も閉じていません</strong>。
+    1960年代の急降下は、次の図に出てくるジョンソン政権の「貧困との戦い」の時期と重なります。
+  </p>
+
+  <h3>なぜ政府は貧困を減らさないのか(Figure 4.10)</h3>
+  <p>
+    この回の締めくくりで、教科書がこの章全体で使う<strong>4層の枠組み</strong>(構造 → 政治の回路 → 政府 → 行動)で答えています。
+    下の層ほど深い原因、上が結果です。
+  </p>
+  <div class="ladder">
+    <div class="dir">↑ 下の層が上の層を押し上げる(下から読む)</div>
+    <div class="rung top">
+      <div class="layer">行動<small>Action</small></div>
+      <ul><li><strong>国内政策</strong>: 1960年代以降、貧困を本気で減らす大きな政府の事業は一つも成立していない</li></ul>
+    </div>
+    <div class="rung">
+      <div class="layer">政府<small>Government</small></div>
+      <ul>
+        <li>議会と大統領: 貧困をなくす提案は<strong>選挙で得にならない</strong>。民主党の議員の多くも増税と歳出拡大を恐れる</li>
+        <li>議会と大統領: 共和党の指導者と少なからぬ民主党議員は、貧困削減より<strong>財政均衡・規制緩和・企業寄りの政策</strong>を重んじてきた</li>
+      </ul>
+    </div>
+    <div class="rung">
+      <div class="layer">政治の回路<small>Political Linkage</small></div>
+      <ul>
+        <li>利益集団: <strong>貧困層は政治的に見えない</strong> ― 人口では少数派で、利益を押し出す組織がほとんどない</li>
+        <li>利益集団: 貧困対策の重要な担い手だった<strong>労働組合</strong>は、組合員・資金・影響力ともに昔より弱い</li>
+        <li>世論: 多くのアメリカ人は富を再分配する大きな政府の事業に反対で、<strong>働く気があれば仕事はある</strong>と考えている</li>
+        <li>企業: 富裕層と大企業は、<strong>低い税と小さな政府</strong>を約束する候補を支持しがち</li>
+      </ul>
+    </div>
+    <div class="rung">
+      <div class="layer">構造<small>Structure</small></div>
+      <ul>
+        <li>文化: 多くのアメリカ人は<strong>個人主義と自助</strong>を大事な信念にしている</li>
+        <li>歴史: ジョンソン政権期の貧困対策の多くは<strong>失敗と見なされた(実際には失敗ではなかったのに)</strong></li>
+        <li>人口構成: 黒人とヒスパニックの貧困率は白人より10ポイント高い</li>
+        <li>経済: 自動化と製造業の海外移転で高賃金・好待遇の仕事が失われ、技能や学歴の低い人の見通しが暗くなった</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">
+    <strong>試験に出そうな一言:</strong> 貧困が放置される原因は「政府の怠慢」の一層ではなく、<strong>4層すべてにある</strong>。
+    とくに歴史の項目の但し書き「失敗と見なされた(実際には失敗ではなかった)」が効いている ―
+    Figure 4.9 で黒人の貧困率が1960年代に半減しているのに、<strong>「効かなかった」という認識のほうが政治を動かした</strong>。
+    なおこの図は「(1 of 2)」で、2枚目は今回の写真に入っていません。
+  </div>
+
+  <h3>授業での議論 ― 教育は運命を変えるか</h3>
+  <p>先生は学生に「人は生まれながらに平等だと思うか」「教育で運命は変わるか」と尋ねました。</p>
+  <div class="says">
+    <div class="who">学生の意見</div>
+    教育で運命が完全に変わるわけではないが、選択肢と挑戦の機会は増える。
+    ― 別の学生からは、高校の同級生が大学院まで出たのに今はフードデリバリーで月6,000元あまり稼いでいる、という話。
+    専攻に合う仕事が少なく、配達のほうが自由だから、とのこと。
+  </div>
+  <p>
+    先生は、アメリカの若者の多くは普通の大学教育を「運命を変える手段」とは感じていない、その背景に<strong>高い学費と学生ローン</strong>がある、と説明しました。
+    私立大学の学費は年4万〜5万ドル、生活費を入れると年7万〜8万ドルにもなる。
+    オバマ夫妻も学生ローンを抱えていたこと、先生の知り合いのアメリカ人教師が何年たってもまだ返し続けていることが例に挙がりました。
+  </p>
+  <p>
+    貧困層への支えとしては、<strong>フードスタンプ</strong>(食料購入の補助)や無料の医療などのセーフティネットがあり、
+    「貧困は主に本人の責任」という立場と「社会はもっとも弱い人を守るべき」という立場が対比されました。
+    若者の失業は多くの国に共通する問題で、スペインの若年失業率は約40%と聞いたことがある、中国の公表値も10%を超えた時期があった、という話も出ました。
+  </p>
+
+  <h3>なぜ貧困は票にならないのか ― 民族と政治参加</h3>
+  <p>
+    先生の見方では、<strong>貧しい人ほど投票率が低い</strong>ので、貧困そのものは選挙で票を集めにくい。
+    政党はむしろ、政治的に活発なアイデンティティや権利の問題に力を注ぐ。
+    政治参加の度合いでいうと、<strong>黒人社会は動員が比較的活発、ラテン系は近年参加が伸びている、東アジア系は参加が少ない</strong>。
+  </p>
+  <p>
+    名門校の入学と<strong>アファーマティブ・アクション(積極的差別是正措置)</strong>については、
+    先生がNYUで助教をしていた頃の経験も交えて、成績・民族の代表性・名門校の入学のあいだの緊張が語られました。
+    アジア系の学生は同じアジア系同士の競争や枠の配分の影響を受けている、という先生の見方も示されましたが、
+    <strong>ここは授業として結論を出した部分ではなく、先生と一部の学生の意見</strong>です。
+  </p>
+  <div class="callout">
+    <strong>ここが面白いところ:</strong> Figure 4.10 の「貧困層は政治的に見えない」を、授業は<strong>投票率</strong>という一つの数字で説明していた。
+    第9節の農業(人口1%なのに強い)と並べると、政治的な力を決めるのは<strong>人数ではなく、組織と投票</strong>だと分かる。
+  </div>
+
+  <!-- ============================ 用語 ============================ -->
+  <h2 id="gloss">13. 覚えておきたい用語(英・日・中)</h2>
+  <dl class="glossary">
+    <dt>Demographic trends ― 人口動態の傾向 <span class="zh-inline">人口趋势</span></dt>
+    <dd>人口の規模・構成・分布の変化。第4章の学習目標4.1の中心。</dd>
+
+    <dt>Foreign-born population ― 外国生まれの人口 <span class="zh-inline">外国出生人口</span></dt>
+    <dd>2024年の人口増の84%は移民による。この20年の移民はアジアと中南米が中心。</dd>
+
+    <dt>Majority-minority ― 白人が過半数を割る状態 <span class="zh-inline">少数族裔占多数</span></dt>
+    <dd>非ヒスパニック系白人が人口の半分を下回ること。2040年代半ばに起きる見込み。</dd>
+
+    <dt>Melting pot ― メルティング・ポット <span class="zh-inline">大熔炉</span></dt>
+    <dd>さまざまな出自の移民が溶け合って一つの社会をつくる、というアメリカの自己像。</dd>
+
+    <dt>Undocumented immigrants ― 不法移民(在留資格のない移民) <span class="zh-inline">非法移民</span></dt>
+    <dd>運転免許・庇護・送還をめぐる党派対立の中心。全国共通の身分証がないことが論点を大きくしている。</dd>
+
+    <dt>Birthright citizenship ― 出生地主義の市民権 <span class="zh-inline">出生公民权</span></dt>
+    <dd>アメリカで生まれた人に市民権を与える原則。制限しようとした大統領令は最高裁で6対3で無効とされた(スライドの記載: Trump v. Barbara、2026年)。</dd>
+
+    <dt>Asylum ― 政治的庇護 <span class="zh-inline">政治庇护</span></dt>
+    <dd>迫害の証拠を示して保護を求める制度。司法手続きが長期化しやすく、バイデン政権は2024年6月に申請を制限した。</dd>
+
+    <dt>Median age ― 年齢の中央値 <span class="zh-inline">年龄中位数</span></dt>
+    <dd>1800年の16歳から2024年の39.1歳へ。65歳以上は2029年までに子どもの数を上回る見込み。</dd>
+
+    <dt>Social Security / Medicare ― 社会保障(年金)/メディケア <span class="zh-inline">社会保障 / 联邦医疗保险</span></dt>
+    <dd>高齢者向けの年金と医療保険。票を持つ65歳以上がもっとも関心を寄せる政策。</dd>
+
+    <dt>Human Development Index ― 人間開発指数 <span class="zh-inline">人类发展指数</span></dt>
+    <dd>所得だけでなく健康・教育も合わせた国連の指標。アメリカは2025年に17位で、GDPの順位より大きく下がる。</dd>
+
+    <dt>Income / Wealth inequality ― 所得の格差/富の格差 <span class="zh-inline">收入不平等 / 财富不平等</span></dt>
+    <dd>毎年の稼ぎの差と、持っている資産の差。富の格差のほうが大きく、上位1%が約32%、下位半分が3%未満。</dd>
+
+    <dt>Quintile ― 5分位 <span class="zh-inline">五分位</span></dt>
+    <dd>世帯を所得順に5等分した各層。1970年から2019年で取り分を増やしたのは最上位の層だけ。</dd>
+
+    <dt>Gini coefficient ― ジニ係数 <span class="zh-inline">基尼系数</span></dt>
+    <dd>0なら完全に平等、1なら1人が全部を持つ状態。アメリカは2024年に約0.48。</dd>
+
+    <dt>Working class ― 労働者階級 <span class="zh-inline">工人阶级</span></dt>
+    <dd>所得が中央値かそれ以下の人々。製造業や低い水準のサービス業で働き、所得は横ばいか減少。</dd>
+
+    <dt>Deaths of despair ― 絶望死 <span class="zh-inline">绝望之死</span></dt>
+    <dd>薬物の過剰摂取・アルコール・自殺による死。労働者階級の苦境の象徴とされ、過剰摂取による死は2024年にようやく大きく減った。</dd>
+
+    <dt>Official poverty rate / SPM ― 公式の貧困率/補足的貧困指標 <span class="zh-inline">官方贫困率 / 补充贫困衡量标准</span></dt>
+    <dd>2024年は公式10.6%(3,590万人)、税や給付・生活費の地域差を反映したSPMでは12.9%。</dd>
+
+    <dt>Food stamps ― フードスタンプ <span class="zh-inline">食品券</span></dt>
+    <dd>低所得者の食料購入を補助する制度(現在の正式名はSNAP)。貧困層へのセーフティネットの代表。</dd>
+
+    <dt>Political linkage ― 政治の回路 <span class="zh-inline">政治联系</span></dt>
+    <dd>社会の構造と政府をつなぐ層。利益集団・世論・企業・政党など。Figure 4.10 では「貧困層は政治的に見えない」原因がここにある。</dd>
+
+    <dt>Affirmative action ― アファーマティブ・アクション <span class="zh-inline">平权行动</span></dt>
+    <dd>歴史的に不利だった集団を入学や雇用で優遇する措置。成績と民族の代表性のあいだの緊張として議論された。</dd>
+
+    <dt>Panda diplomacy ― パンダ外交 <span class="zh-inline">熊猫外交</span></dt>
+    <dd>ジャイアントパンダの貸与で友好を示す中国の外交。訪米で2頭を送ることが話題に。</dd>
+
+    <dt>Strategic stability ― 戦略的安定 <span class="zh-inline">战略稳定</span></dt>
+    <dd>中国の国内メディアが中米関係について使う表現。今の関係がこの段階に入ったかは、授業では結論を出していない。</dd>
+  </dl>
+
+  <div class="note-gap">
+    このノートは、授業中に撮影したスライド写真19枚(第4章の学習目標〜Figure 4.10)と、授業の文字起こしの要約2本から起こしたものです。
+    写真に撮影日時の記録がなかったため、授業日は「続きは国慶節明けに」という発言から9月29日と判断しました。
+    Figure 4.4 と Figure 4.10 は「(1 of 2)」で、2枚目のスライドは含まれていません。
+    グラフの数値で「約」と付けたものは写真からの読み取りです。スライドは Pearson Education 版の教科書(英語)に、
+    先生が2024〜2026年の数字を「UPDATE」として書き足したものです。
+  </div>
+
+</div>
+</body>
+</html>
