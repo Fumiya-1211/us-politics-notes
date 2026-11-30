@@ -112,6 +112,27 @@ table.compare th:first-child,table.compare td:first-child{width:7.5em;color:var(
 .qa .zh-say{font-family:var(--font-zh);background:var(--accent-soft);border-radius:6px;padding:8px 12px;color:var(--ink);line-height:1.75;}
 .qa .zh-say::before{content:"中国語で言うなら";display:block;font-family:var(--font-sans);font-size:var(--fs-xs);font-weight:700;color:#8a5a12;letter-spacing:.04em;margin-bottom:2px;}
 .mine{font-family:var(--font-sans);font-size:var(--fs-xs);font-weight:700;color:var(--accent);letter-spacing:.04em;}
+/* 意見の質問:日・英・中の答え例 */
+.howto{font-family:var(--font-sans);font-size:var(--fs-sm);background:var(--brand-soft);border-radius:var(--radius-sm);padding:var(--sp-4) var(--sp-5);margin:1.2em 0;color:var(--ink-soft);}
+.howto .ttl{font-weight:700;color:var(--brand-strong);margin-bottom:.3em;}
+.howto ol,.howto ul{margin:0 0 .6em;padding-left:1.6em;}
+.howto ul{margin-bottom:0;}
+table.phrase{min-width:600px;}
+table.phrase td:first-child{color:var(--brand-strong);font-weight:700;white-space:nowrap;}
+table.phrase td:last-child{font-family:var(--font-zh);}
+.op{font-family:var(--font-sans);font-size:var(--fs-sm);border-top:1px solid var(--line);padding:20px 0 8px;}
+.op .q{font-weight:700;color:var(--brand-strong);font-size:1.04em;}
+.op .q span{display:block;font-weight:400;color:var(--muted);font-size:var(--fs-xs);margin-top:2px;}
+.op .q span.zh{font-family:var(--font-zh);}
+.ans{border-radius:6px;padding:10px 14px;margin:10px 0;line-height:1.8;color:var(--ink);white-space:pre-line;}
+.ans::before{content:attr(data-l);display:block;font-size:var(--fs-xs);font-weight:700;letter-spacing:.06em;margin-bottom:3px;}
+.ans-ja{background:var(--bg-subtle);}
+.ans-ja::before{color:var(--ink-soft);}
+.ans-en{background:var(--brand-soft);}
+.ans-en::before{color:var(--brand-strong);}
+.ans-zh{background:var(--accent-soft);font-family:var(--font-zh);}
+.ans-zh::before{color:#8a5a12;font-family:var(--font-sans);}
+.op .basis{color:var(--muted);font-size:var(--fs-xs);margin:2px 0 6px;}
 
 @page{size:A4;margin:20mm;}
 @media print{
@@ -119,8 +140,8 @@ table.compare th:first-child,table.compare td:first-child{width:7.5em;color:var(
   .page{box-shadow:none;margin:0;max-width:100%;padding:0;border-radius:0;}
   .back{display:none;}
   h2,h3{break-after:avoid;}
-  table,blockquote,.chart,.callout,.qa,.doc-strip{break-inside:avoid;}
-  table.compare{min-width:0;}
+  table,blockquote,.chart,.callout,.qa,.doc-strip,.ans,.howto{break-inside:avoid;}
+  table.compare,table.phrase{min-width:0;}
 }
 @media (max-width:480px){
   .page{padding:32px 18px;margin:0;box-shadow:none;}
@@ -192,6 +213,7 @@ table.compare th:first-child,table.compare td:first-child{width:7.5em;color:var(
       <li><a href="#s10">変わらないもの</a></li>
       <li><a href="#s11">どう説明するか ― 分析の枠組み</a></li>
       <li><a href="#s12">先生に聞かれそうな質問と答えの骨組み</a></li>
+      <li><a href="#s13">意見を聞かれたら ― 答え例(日本語・英語・中国語)</a></li>
       <li><a href="#gloss">覚えておきたい用語(英・日・中)</a></li>
     </ol>
   </nav>
@@ -571,6 +593,171 @@ table.compare th:first-child,table.compare td:first-child{width:7.5em;color:var(
 
   <p class="note-gap">原文を読み直すなら、ここだけで足ります ― 2017:pp.25–26(中露の位置づけ)・pp.47–48(欧州) / 2022:pp.8–9(中露の違い)・pp.25–27(ロシア)・pp.38–40(欧州) / 2025:pp.1–2(冷戦後の戦略批判)・pp.8–14(原則と優先事項)・pp.25–27(欧州)。</p>
 
+  <h2 id="s13">13. 意見を聞かれたら ― 「あなたはどう思う?」「日本人としてどう思う?」 <span class="mine">答えの一例。自分の考えに置き換えて使う</span></h2>
+  <p>
+    事実の質問(12節)のあとに、<strong>「你怎么看?」(あなたはどう思う?)</strong>や、留学生には<strong>「作为日本人，你怎么看?」(日本人としてどう思う?)</strong>と聞かれることが考えられます。
+    意見の質問には正解がないので、<strong>筋の通し方</strong>が見られます。下の型に沿って、<strong>30〜45秒で話せる長さ</strong>の答え例を6つ、日本語・英語・中国語で用意しました。
+  </p>
+
+  <div class="howto">
+    <div class="ttl">答え方の型(4ステップ)</div>
+    <ol>
+      <li><strong>立場を一言で</strong> ― 「半分は賛成、半分は反対」のような言い方でもよい</li>
+      <li><strong>理由を2つ</strong> ― うち1つは<strong>原文の一文かページ番号</strong>で裏づける(先生が求める「説明力」になる)</li>
+      <li><strong>反対の見方に一言触れる</strong> ― 「もちろん〜という見方もある」</li>
+      <li><strong>日本や今後への意味で締める</strong></li>
+    </ol>
+    <div class="ttl">話すときの注意</div>
+    <ul>
+      <li>「日本人として」と聞かれても、日本政府の代弁をする必要はありません。<strong>「一人の日本の学生として」</strong>と前置きすると答えやすくなります</li>
+      <li>言い切りすぎない。「〜と思う。ただし〜」の形にすると、反論されても崩れません</li>
+      <li>課題は対欧州戦略なので、領土問題など別の論点に広げなくても、答えは十分に成り立ちます</li>
+    </ul>
+  </div>
+
+  <h3>言い出しに使える決まり文句</h3>
+  <div class="table-wrap">
+  <table class="phrase">
+    <thead><tr><th>場面</th><th>日本語</th><th>English</th><th>中文</th></tr></thead>
+    <tbody>
+      <tr><td>考える時間</td><td>難しい質問ですが、2点に分けて答えます</td><td>That's a difficult question. Let me answer in two points.</td><td>这个问题比较复杂，我分两点来回答。</td></tr>
+      <tr><td>立場</td><td>私は〜と考えます</td><td>In my view, …</td><td>我认为……</td></tr>
+      <tr><td>前置き</td><td>一人の日本の学生としての考えですが</td><td>Speaking as a Japanese student, not for my government, …</td><td>作为一名日本留学生，我谈一点个人看法……</td></tr>
+      <tr><td>根拠</td><td>報告書の24ページには〜とあります</td><td>The 2025 report says on page 24 that …</td><td>2025年报告第24页明确提到……</td></tr>
+      <tr><td>反対側</td><td>もちろん、〜という見方もあります</td><td>Of course, one could argue that …</td><td>当然，也有人认为……</td></tr>
+      <tr><td>締め</td><td>つまり、〜ということだと思います</td><td>So, in short, …</td><td>总的来说，……</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="op">
+    <div class="q">O1. 2025年の対欧州戦略をどう評価するか?
+      <span>How do you evaluate the 2025 NSS's approach to Europe?</span>
+      <span class="zh">你怎么评价2025年报告的对欧战略？</span></div>
+    <div class="basis">使う根拠:負担の要求は2017年から一貫(10節)/ハーグ公約5%/「文明の消滅」「愛国的な政党」(7節)</div>
+    <div class="ans ans-ja" data-l="日本語">私は<strong>「問題提起の半分は理にかなっているが、やり方は逆効果になりうる」</strong>と考えます。
+第一に、欧州が自分の防衛に主な責任を持つべきだという主張は2017年から一貫しており、欧州自身もハーグで GDP比5%に合意しました。負担の偏りを直すという方向には一理あります。
+第二に、しかし2025年版は、移民・言論・出生率といった欧州の内政を「文明の消滅」と呼び、「愛国的な政党」の伸びを歓迎しています。同盟国の内政に踏み込めば欧州の政府や世論の反発を招き、かえって米欧の結束が弱まるおそれがあります。
+もちろん、米国内の支持がなければ同盟は続かない、という見方にも一理あります。
+結論として、<strong>負担の移転は避けられない流れですが、価値の共有を手放すと同盟は取引に近づき、不安定になる</strong>と思います。</div>
+    <div class="ans ans-en" data-l="English">In my view, the 2025 strategy is <strong>half right in its diagnosis but risky in its method</strong>.
+First, the demand that Europe take primary responsibility for its own defense has been consistent since 2017, and European allies themselves agreed to the 5% target at The Hague. Correcting an unequal burden makes sense.
+Second, however, the report calls Europe's domestic issues — migration, free speech, birth rates — "civilizational erasure," and welcomes the rise of "patriotic" parties. Interfering in allies' domestic politics may provoke a backlash and weaken transatlantic unity.
+Of course, one could argue that an alliance cannot last without support from American voters.
+Still, I think <strong>burden-shifting is unavoidable, but if shared values are abandoned, the alliance becomes more transactional and less stable</strong>.</div>
+    <div class="ans ans-zh" data-l="中文">我认为，2025年报告的<strong>问题意识有一半是合理的，但做法可能适得其反</strong>。
+第一，要求欧洲对自身防务承担主要责任，这一点从2017年起就一贯存在，欧洲盟国自己也在海牙同意了占GDP 5%的目标，纠正负担不均衡有一定道理。
+第二，但是报告把移民、言论自由、出生率等欧洲内政称为“文明消亡”，还欢迎“爱国政党”的崛起。干预盟国内政可能引起欧洲政府和舆论的反感，反而削弱美欧团结。
+当然，也有人认为，没有美国国内民众的支持，同盟本身就难以维持。
+总的来说，<strong>责任转移是大势所趋，但如果放弃共同价值观，同盟会越来越像交易，也会更加不稳定</strong>。</div>
+  </div>
+
+  <div class="op">
+    <div class="q">O2. 2022年(バイデン)と2025年(トランプ)、どちらのやり方が良いと思うか?
+      <span>Which approach do you think works better, 2022 or 2025?</span>
+      <span class="zh">你觉得2022年和2025年的做法，哪一种更好？</span></div>
+    <div class="basis">使う根拠:2022年の「民主主義の連合」(6節)/2025年の「アトラスの時代は終わった」(10節)/ロシアとの「戦略的安定」(7節)</div>
+    <div class="ans ans-ja" data-l="日本語">どちらか一方とは言えず、<strong>「何を目的にするか」で評価が変わる</strong>と考えます。
+短期的に同盟をまとめ、ロシアの侵攻に対抗するという点では、2022年の「民主主義の連合」は効果がありました。NATO はむしろ結束し、その後フィンランドとスウェーデンも加盟しました。
+一方、長期的に続けられるかという点では、2025年が言う「米国がアトラスのように一国で世界秩序を支える時代は終わった」という問題も無視できません。
+ただ、2025年版はロシアを米国の脅威と書かずに「戦略的安定」を求めており、抑止の信頼性が下がる危険があります。
+私は、<strong>2022年の「同盟の結束」と2025年の「負担の移転」を組み合わせ、欧州の力を高めながら米国も関与を続ける形</strong>がいちばん現実的だと思います。</div>
+    <div class="ans ans-en" data-l="English">I don't think one is simply better; <strong>it depends on the goal</strong>.
+In the short term, the 2022 "coalition of democracies" worked: NATO became more united against Russia's invasion, and Finland and Sweden later joined.
+In the long term, however, the 2025 report raises a real problem: the United States cannot hold up the world order alone "like Atlas."
+The risk is that the 2025 report no longer calls Russia a threat to America and seeks "strategic stability" with it, which may weaken deterrence.
+In my view, the most realistic path <strong>combines both — alliance unity from 2022 and burden-shifting from 2025 — so that Europe becomes stronger while the U.S. stays engaged</strong>.</div>
+    <div class="ans ans-zh" data-l="中文">我觉得不能简单地说哪一种更好，<strong>关键在于目标是什么</strong>。
+从短期来看，2022年的“民主国家联盟”是有效的：面对俄罗斯的入侵，北约反而更加团结，芬兰和瑞典后来也加入了北约。
+但从长期来看，2025年报告指出的问题也不能忽视，即美国不可能像“阿特拉斯”一样独自支撑整个世界秩序。
+不过，2025年报告不再把俄罗斯称为对美国的威胁，而是寻求“战略稳定”，这可能会削弱威慑的可信度。
+我个人认为，最现实的做法是<strong>把两者结合起来：既保持2022年的同盟团结，又推进2025年的责任转移，让欧洲变得更强，同时美国也继续参与</strong>。</div>
+  </div>
+
+  <div class="op">
+    <div class="q">O3. 日本人として、米国の対欧州戦略の変化をどう見るか?
+      <span>As a Japanese person, how do you see the change in U.S. strategy toward Europe?</span>
+      <span class="zh">作为日本人，你怎么看美国对欧战略的变化？</span></div>
+    <div class="basis">使う根拠:2025年版 p.24「Given President Trump's insistence on increased burden-sharing from Japan and South Korea, we must urge these countries to increase defense spending …」</div>
+    <div class="ans ans-ja" data-l="日本語">一人の日本の学生としての考えですが、私はこれを<strong>「欧州だけの話ではない」</strong>と受け止めています。
+第一に、同じ論理がアジアの同盟国にも向けられています。2025年版は24ページで、<strong>日本と韓国にさらなる負担の分担を求め、防衛費を増やすよう促す</strong>と明記しています。欧州に求めた5%と同じ発想です。
+第二に、同盟の根拠が「共通の価値」から「米国の利益」と「共通の文明」へ移りました。文明という物差しでは、日本はもともと欧米と同じ枠に入りません。日本との同盟も、価値より利益で測られる場面が増えると考えられます。
+もちろん、日米同盟はアジアでの米国自身の利益に直結しているので、欧州ほど急には変わらないという見方もあります。
+それでも、<strong>欧州で起きていることは、日本にとって数年先の予告編のようなもの</strong>だと思います。</div>
+    <div class="ans ans-en" data-l="English">Speaking as a Japanese student, not for my government, I see this as <strong>not just a European issue</strong>.
+First, the same logic is applied to Asian allies. On page 24, the 2025 report says that, "given President Trump's insistence on increased burden-sharing from Japan and South Korea," the U.S. must urge them to increase defense spending. That is the same idea as the 5% target for Europe.
+Second, the basis of the alliance is shifting from shared values to American interests and a shared "civilization." Japan does not fit into that civilizational frame, so our alliance may also be measured more by interests than by values.
+Some argue the U.S.–Japan alliance will change more slowly, because it serves America's own interests in Asia.
+Still, I think <strong>what is happening in Europe is a kind of preview for Japan</strong>.</div>
+    <div class="ans ans-zh" data-l="中文">作为一名日本留学生，我谈一点个人看法：我认为<strong>这不只是欧洲的问题</strong>。
+第一，同样的逻辑也用在了亚洲盟友身上。2025年报告第24页明确写道，鉴于特朗普总统坚持要求日本和韩国增加责任分担，美国必须敦促这些国家增加国防开支。这和要求欧洲达到5%是同一个思路。
+第二，同盟的基础正在从“共同的价值观”转向“美国的利益”和“共同的文明”。从文明的角度来看，日本本来就不在这个框架之内，所以日美同盟今后也可能更多地用利益而不是价值来衡量。
+当然，也有人认为日美同盟直接关系到美国在亚洲的利益，不会像对欧洲那样变化得那么快。
+但我觉得，<strong>欧洲现在发生的事情，可以说是日本几年后的“预告片”</strong>。</div>
+  </div>
+
+  <div class="op">
+    <div class="q">O4. では、日本はどうすべきだと思うか?
+      <span>Then what do you think Japan should do?</span>
+      <span class="zh">那么，你认为日本应该怎么做？</span></div>
+    <div class="basis">使う根拠:2025年版 p.24(日本への防衛費の要求)/日本の2022年の方針(2027年度に防衛関連費を GDP比2%へ。NSS の外の背景知識)</div>
+    <div class="ans ans-ja" data-l="日本語">3つあると考えます。
+第一に、<strong>日米同盟は保ちながら、自分の防衛を自分で担う部分を増やす</strong>ことです。日本は2022年に、2027年度に防衛関連の支出を GDP比2%にする方針を決めました。ただ大事なのは数字そのものより、何に使い、国民にどう説明するかだと思います。
+第二に、<strong>一つの国だけに頼らない</strong>ことです。欧州・オーストラリア・韓国・東南アジアなどと、安全保障・経済・技術で連携を重ねておけば、米国の方針が変わっても揺れにくくなります。
+第三に、<strong>近隣国との対話と経済関係を安定させる</strong>ことです。米国が同盟国に対中国の経済面での足並みを求めるなかで、対立を管理する外交を続けることは、地域の安定にも日本自身の利益にもつながると思います。</div>
+    <div class="ans ans-en" data-l="English">I would suggest three things.
+First, <strong>keep the U.S.–Japan alliance, but take on more of our own defense</strong>. In 2022, Japan decided to raise defense-related spending to 2% of GDP by fiscal 2027. But what matters is not only the number, but how the money is used and explained to the public.
+Second, <strong>do not depend on a single partner</strong>. If Japan builds layered ties with Europe, Australia, South Korea and Southeast Asia in security, economy and technology, it will be less shaken by changes in U.S. policy.
+Third, <strong>keep dialogue and economic relations with our neighbors stable</strong>. As the U.S. asks allies to align economically against China, diplomacy that manages differences serves both regional stability and Japan's own interests.</div>
+    <div class="ans ans-zh" data-l="中文">我认为有三点。
+第一，<strong>在维持日美同盟的同时，增加自主承担防务的部分</strong>。日本在2022年决定，到2027财年把防卫相关开支提高到GDP的2%。不过，比数字本身更重要的是钱用在哪里、怎么向国民说明。
+第二，<strong>不要只依赖一个国家</strong>。如果日本与欧洲、澳大利亚、韩国、东南亚在安全、经济和技术方面建立多层次的合作，即使美国的政策发生变化，也不容易受到冲击。
+第三，<strong>保持与邻国的对话和经济关系稳定</strong>。在美国要求盟友在经济上与其对华政策保持一致的情况下，坚持管控分歧的外交，既有利于地区稳定，也符合日本自身的利益。</div>
+  </div>
+
+  <div class="op">
+    <div class="q">O5. 欧州はどう応じると思うか?
+      <span>How do you think Europe will respond?</span>
+      <span class="zh">你认为欧洲会如何回应？</span></div>
+    <div class="basis">使う根拠:ハーグ公約5%/「文明の消滅」と「愛国的な政党」(7節)/「戦略的自律」は EU 側の議論(NSS の外の背景知識)</div>
+    <div class="ans ans-ja" data-l="日本語"><strong>「お金は出すが、口出しには反発する」</strong>という二面の対応になると思います。
+第一に、防衛費は増やすでしょう。5%に合意したのは欧州自身で、ロシアへの不安は東欧を中心に本物だからです。
+第二に、文明論や内政への関与には反発し、<strong>「戦略的自律」</strong>(米国に頼りすぎない欧州)の議論が強まると考えます。
+ただ、欧州は一枚岩ではありません。ロシアに近いポーランドやバルト3国は、やはり米国の関与を何より求めるでしょう。2025年版が歓迎する「愛国的な政党」が各国で伸びれば、米国の見方に近づく国も出てきます。
+つまり、<strong>米国の新しい戦略は、欧州の中の分かれ目をはっきりさせる</strong>と思います。</div>
+    <div class="ans ans-en" data-l="English">I think Europe will respond in two ways: <strong>pay more, but resist interference</strong>.
+First, it will raise defense spending. Europe itself agreed to the 5% target at The Hague, and fear of Russia is real, especially in Eastern Europe.
+Second, it will push back against the "civilization" narrative and interference in domestic politics, and the debate on <strong>"strategic autonomy"</strong> — a Europe less dependent on the U.S. — will grow.
+But Europe is not united. Poland and the Baltic states, close to Russia, will still want U.S. engagement above all, and if the "patriotic" parties welcomed by the 2025 report grow, some governments may move closer to Washington's view.
+So <strong>the new U.S. strategy will make Europe's internal divisions more visible</strong>.</div>
+    <div class="ans ans-zh" data-l="中文">我认为欧洲的回应会是两面的：<strong>“愿意多出钱，但反对被干涉”</strong>。
+第一，欧洲会继续增加国防开支。5%的目标是欧洲自己在海牙同意的，而且对俄罗斯的担忧是真实的，尤其是在东欧。
+第二，欧洲会反对“文明”叙事和对其内政的干预，关于<strong>“战略自主”</strong>，也就是减少对美国依赖的讨论会更加活跃。
+不过，欧洲并不是铁板一块。靠近俄罗斯的波兰和波罗的海三国仍然最希望美国继续参与；如果2025年报告所欢迎的“爱国政党”在各国壮大，一些国家的立场也可能向美国靠拢。
+所以，<strong>美国的新战略会让欧洲内部的分歧更加明显</strong>。</div>
+  </div>
+
+  <div class="op">
+    <div class="q">O6. この変化は中国にとって何を意味するか?
+      <span>What does this change mean for China?</span>
+      <span class="zh">这一变化对中国意味着什么？</span></div>
+    <div class="basis">使う根拠:2025年版 p.22(欧州・日本・韓国などに、中国経済を家計消費中心へ向かわせる貿易政策をとるよう促す。理由は中国の「過剰生産能力」)/欧州の役割は「価値の連合」から「経済の連合」へ(11節D)</div>
+    <div class="ans ans-ja" data-l="日本語"><strong>二つの面がある</strong>と考えます。
+一つは、米欧の間に距離ができることで、中国と欧州が経済の関係を保つ余地が広がる面です。
+もう一つは逆に、2025年版が22ページで、欧州・日本・韓国などに対し、中国の「過剰生産能力」を理由に、中国経済を家計消費中心へ向かわせる貿易政策をとるよう促している面です。つまり米国は、<strong>価値の連合ではなく経済の連合で、同盟国を中国の問題に引き込もうとしています</strong>。欧州や日本は、米国の要求と中国との経済関係の間で難しい選択を迫られるでしょう。
+私は、世界が経済のブロックに分かれることは誰の利益にもならないと思うので、<strong>中欧・日中の経済対話の価値はむしろ上がる</strong>と考えます。</div>
+    <div class="ans ans-en" data-l="English">I think it <strong>has two sides</strong>.
+On one hand, distance between the U.S. and Europe may give China and Europe more room to maintain economic ties.
+On the other hand, on page 22 the 2025 report urges Europe, Japan and Korea to adopt trade policies that push China's economy toward household consumption, citing China's "excess capacity." In other words, <strong>the U.S. is trying to bring its allies into the China issue through an economic coalition rather than a coalition of values</strong>. Europe and Japan will face hard choices between U.S. demands and their economic ties with China.
+Since I believe splitting the world into economic blocs serves no one's interest, I think <strong>economic dialogue between China and Europe, and between China and Japan, becomes even more valuable</strong>.</div>
+    <div class="ans ans-zh" data-l="中文">我认为<strong>有两个方面</strong>。
+一方面，美欧之间出现距离，可能让中欧之间有更多保持经济关系的空间。
+另一方面，2025年报告第22页又以中国的“过剩产能”为由，要求欧洲、日本、韩国等采取贸易政策，推动中国经济转向以家庭消费为主。也就是说，<strong>美国试图通过“经济联盟”而不是“价值观联盟”，把盟友拉进对华问题</strong>。欧洲和日本将在美国的要求和对华经济关系之间面临艰难的选择。
+我认为世界分裂成经济集团对谁都没有好处，所以<strong>中欧之间、中日之间的经济对话反而变得更加重要</strong>。</div>
+  </div>
+
+  <p class="note-gap">13節の答えは<strong>意見の一例</strong>です。そのまま暗記するより、立場(太字の部分)だけ自分の考えに差し替えて、理由と根拠の組み立てを借りるのがおすすめです。</p>
+
   <h2 id="gloss">覚えておきたい用語(英・日・中)</h2>
   <dl class="glossary">
     <dt>National Security Strategy(NSS)/ 国家安全保障戦略 / <span class="zh">国家安全战略报告</span></dt>
@@ -615,7 +802,8 @@ table.compare th:first-child,table.compare td:first-child{width:7.5em;color:var(
 
   <p class="note-gap">
     出典:班のグループで共有された南京大学クラウド(box.nju.edu.cn)の3ファイル ― NSS-Final-12-18-2017-0905.pdf(68ページ)、Biden-Harris-Administrations-National-Security-Strategy-10.2022.pdf(48ページ)、2025-National-Security-Strategy.pdf(33ページ)。
-    ページ番号は各文書に印刷されたもの。11節(分析の枠組み)と12節の答えの骨組みは、原文ではなく整理のための見方です。用語集のハーグ公約の日付は NSS の外の背景知識。
+    ページ番号は各文書に印刷されたもの。11節(分析の枠組み)と12節の答えの骨組みは、原文ではなく整理のための見方です。13節は意見の答え例。
+    NSS の外の背景知識:ハーグ公約の日付、フィンランド(2023年)・スウェーデン(2024年)の NATO 加盟、日本の2022年の方針(2027年度に防衛関連費を GDP比2%へ)、EU の「戦略的自律」の議論。
   </p>
 
 </div>
