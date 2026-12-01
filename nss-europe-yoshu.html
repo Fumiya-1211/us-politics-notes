@@ -112,6 +112,12 @@ table.compare th:first-child,table.compare td:first-child{width:7.5em;color:var(
 .qa .zh-say{font-family:var(--font-zh);background:var(--accent-soft);border-radius:6px;padding:8px 12px;color:var(--ink);line-height:1.75;}
 .qa .zh-say::before{content:"中国語で言うなら";display:block;font-family:var(--font-sans);font-size:var(--fs-xs);font-weight:700;color:#8a5a12;letter-spacing:.04em;margin-bottom:2px;}
 .mine{font-family:var(--font-sans);font-size:var(--fs-xs);font-weight:700;color:var(--accent);letter-spacing:.04em;}
+/* 各節の「自分の考え」 */
+.myview{font-family:var(--font-sans);font-size:var(--fs-sm);background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:0 8px 8px 0;padding:12px 16px;margin:1.6em 0 .8em;}
+.myview .lbl{font-size:var(--fs-xs);font-weight:700;letter-spacing:.06em;color:var(--brand);margin-bottom:4px;}
+.myview p{margin:0 0 .5em;text-align:left;line-height:1.75;color:var(--ink);}
+.myview p.en{margin:0;color:var(--ink-soft);}
+.myview p.en::before{content:"EN";display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--brand-strong);background:var(--brand-soft);border-radius:4px;padding:0 6px;margin-right:6px;vertical-align:1px;}
 /* 意見の質問:日・英・中の答え例 */
 .howto{font-family:var(--font-sans);font-size:var(--fs-sm);background:var(--brand-soft);border-radius:var(--radius-sm);padding:var(--sp-4) var(--sp-5);margin:1.2em 0;color:var(--ink-soft);}
 .howto .ttl{font-weight:700;color:var(--brand-strong);margin-bottom:.3em;}
@@ -143,7 +149,7 @@ table.easy td:nth-child(2){color:var(--muted);}
   .page{box-shadow:none;margin:0;max-width:100%;padding:0;border-radius:0;}
   .back{display:none;}
   h2,h3{break-after:avoid;}
-  table,blockquote,.chart,.callout,.qa,.doc-strip,.ans,.howto{break-inside:avoid;}
+  table,blockquote,.chart,.callout,.qa,.doc-strip,.ans,.howto,.myview{break-inside:avoid;}
   table.compare,table.phrase,table.easy{min-width:0;}
 }
 @media (max-width:480px){
@@ -174,6 +180,7 @@ table.easy td:nth-child(2){color:var(--muted);}
     このページは、<strong>まず3本それぞれの全体像</strong>を押さえ、<strong>次に欧州の部分を詳しく</strong>読み、
     <strong>最後に「何が変わり、何が変わらないか」と、それをどう説明するか</strong>を整理します。
     原文の大事な一文は英語のまま引き、日本語訳を添えました。授業は中国語なので、用語集は英・日・中の3語併記です。
+    各節の最後には、<strong>「自分の考え」</strong>を日本語と簡単な英語で短く置きました(原文ではなく私見の一例)。
   </p>
 
   <div class="doc-strip">
@@ -244,6 +251,12 @@ table.easy td:nth-child(2){color:var(--muted);}
   </table>
   </div>
 
+  <div class="myview">
+    <div class="lbl">自分の考え ・ My view</div>
+    <p class="ja">3本を並べると、2017年と2022年は言葉こそ違っても「同盟を守り、中露と競う」という骨組みは同じで、2025年だけが別物に見えます。私は、いちばん大きな違いは<strong>地域の順番</strong>で、西半球が先頭に来たことが2025年版の性格をいちばんよく表していると思います。</p>
+    <p class="en" lang="en">When I put the three reports side by side, 2017 and 2022 use different words, but they share the same base: protect the alliance and compete with China and Russia. Only 2025 is really different. I think the clearest sign is <strong>the order of regions</strong>. In 2025, the Western Hemisphere comes first.</p>
+  </div>
+
   <h2 id="s2">2. 2017年版(トランプ1期)― 大国間競争の復活 <span class="en-inline">National Security Strategy, December 2017</span></h2>
   <p>
     冷戦に勝った米国は「唯一の超大国」になったが、<strong>成功が慢心を生み、米国は漂流した</strong>、というのが出発点です。
@@ -270,6 +283,12 @@ table.easy td:nth-child(2){color:var(--muted);}
     中国とロシアの意図は「必ずしも固まっていない」として、共通の利益があれば協力する余地も残しています。
     全体の性格は、本人たちの言葉でいえば<strong>「原則ある現実主義」</strong> ― 力の役割を認める点で現実主義、米国の原則を広めることが平和につながると考える点で原則的、という説明です。
   </p>
+
+  <div class="myview">
+    <div class="lbl">自分の考え ・ My view</div>
+    <p class="ja">「関与すれば相手は変わる、という前提は誤りだった」という一文は、その後の米国の対中・対露政策の出発点になったと思います。ただ、「原則ある現実主義」という言葉は、力と価値のどちらを優先するのかがあいまいで、私は<strong>少し都合のよい言葉</strong>だと感じました。</p>
+    <p class="en" lang="en">I think one idea in the 2017 report — "working with rivals did not change them" — became the starting point for later U.S. policy on China and Russia. But "principled realism" feels <strong>a little vague</strong> to me. It does not say which is more important: power or values.</p>
+  </div>
 
   <h2 id="s3">3. 2022年版(バイデン)― 決定的な10年と民主主義の連合 <span class="en-inline">National Security Strategy, October 2022</span></h2>
   <p>
@@ -300,6 +319,12 @@ table.easy td:nth-child(2){color:var(--muted);}
     重なり合う枠組みの<strong>「格子」</strong>(latticework)をつくる、という言い方をしています。
     さらに<strong>インド太平洋と欧州の同盟国どうしをつなぐ</strong>ことを重視し、欧州が台湾海峡の平和や航行の自由に関わることを米国の利益だと書いています(p.17)。
   </p>
+
+  <div class="myview">
+    <div class="lbl">自分の考え ・ My view</div>
+    <p class="ja">2022年版は、競争と協力を「二本立て」で進める点で、3本の中で<strong>いちばんバランスが取れている</strong>と思います。一方で、「民主主義対専制主義」という分け方は、民主主義ではないが協力が必要な国を遠ざけるおそれがあり、そこが弱点だと考えます。</p>
+    <p class="en" lang="en">I think the 2022 report is <strong>the most balanced</strong> of the three, because it tries to compete and cooperate at the same time. But dividing the world into "democracies and autocracies" may push away countries that are not democracies but are still needed as partners. That is its weak point.</p>
+  </div>
 
   <h2 id="s4">4. 2025年版(トランプ2期)― 国益を絞り込む <span class="en-inline">National Security Strategy, November 2025</span></h2>
   <p>
@@ -335,6 +360,12 @@ table.easy td:nth-child(2){color:var(--muted);}
     中国は<strong>主に経済の問題</strong>として扱われ(貿易の均衡、供給網、知的財産)、軍事面では台湾をめぐる抑止と第1列島線の防衛を、同盟国の負担増とセットで求めています。
   </p>
   <p class="note-gap">2025年版は「トランプ大統領は8か月で8つの紛争に和平をもたらした」など政権の実績を多く書き込んでいます。これは文書自身の主張で、評価は分かれる点に注意。</p>
+
+  <div class="myview">
+    <div class="lbl">自分の考え ・ My view</div>
+    <p class="ja">「すべての問題を米国の戦略の中心にはできない」という考え方そのものは、現実的で理解できます。ただ、冷戦後の外交を丸ごと「失敗」と言い切り、政権の実績を多く書き込んでいる点は、戦略文書というより<strong>国内向けの政治的なメッセージ</strong>に近いと感じました。</p>
+    <p class="en" lang="en">The idea that "the U.S. cannot focus on every problem" is realistic, and I understand it. But the report calls all U.S. policy after the Cold War a "failure," and it lists many successes of the current government. To me, it reads more like <strong>a political message to American voters</strong> than a strategy paper.</p>
+  </div>
 
   <!-- ============================ PART 2 ============================ -->
   <div class="part-open">
@@ -375,6 +406,12 @@ table.easy td:nth-child(2){color:var(--muted);}
     トランプ色が出るのは<strong>「負担の公平」と「公正で相互的な貿易」</strong>の2点、そして EU だけでなく<strong>英国など各国と個別に</strong>取引すると書いた点です。
   </div>
 
+  <div class="myview">
+    <div class="lbl">自分の考え ・ My view</div>
+    <p class="ja">トランプ政権の文書なのに、欧州の部分が価値の共有や第5条といった<strong>伝統的な同盟の言葉</strong>で書かれているのは意外でした。この時点では、「負担の公平」という要求を、まだ同盟の枠の内側で出していたのだと思います。</p>
+    <p class="en" lang="en">I was surprised that the 2017 Europe section uses <strong>traditional alliance words</strong>, like shared values and Article 5, even though it was written by the Trump government. I think, at that time, the demand to "pay a fair share" was still made inside the alliance.</p>
+  </div>
+
   <h2 id="s6">6. 2022年 ― 「同盟を深める」:ウクライナと民主主義の最前線 <span class="en-inline">Deepen Our Alliance with Europe(pp.38–40)/ Russia(pp.25–27)</span></h2>
   <blockquote>
     the transatlantic relationship is a vital platform on which many other elements of our foreign policy are built. Europe has been, and will continue to be, our foundational partner in addressing the full range of global challenges.
@@ -405,6 +442,12 @@ table.easy td:nth-child(2){color:var(--muted);}
   <div class="callout">
     <strong>2022年の読みどころ:</strong> 欧州は<strong>「民主主義と国際秩序を守る陣営の中核」</strong>として描かれ、EU も NATO も「強めるべきもの」です。
     同時に、欧州を<strong>対中競争の仲間</strong>にも組み込もうとしている(NATO で中国リスクを扱う、欧州のインド太平洋関与を歓迎する)点が、2017年からの大きな変化です。
+  </div>
+
+  <div class="myview">
+    <div class="lbl">自分の考え ・ My view</div>
+    <p class="ja">ロシアの侵攻を「西側とロシアの争いではなく、国連憲章の原則の問題」と位置づけたのは、多くの国の支持を得るための<strong>上手な書き方</strong>だと思います。ただ、同時に欧州を対中国の仲間に組み込もうとしたことで、中国との経済関係を大事にする欧州の国々との間に温度差が生まれたとも考えます。</p>
+    <p class="en" lang="en">The 2022 report said the war is not "the West against Russia," but a question of the UN Charter. I think this was <strong>a smart way</strong> to get support from many countries. But the U.S. also tried to bring Europe into its competition with China. Some European countries care a lot about trade with China, so this created a gap.</p>
   </div>
 
   <h2 id="s7">7. 2025年 ― 「欧州の偉大さを取り戻す」:文明の危機という診断 <span class="en-inline">Promoting European Greatness(pp.25–27)</span></h2>
@@ -458,6 +501,12 @@ table.easy td:nth-child(2){color:var(--muted);}
     欧州の部分以外でも、「気候変動とネットゼロの思想が欧州を大きく傷つけた」(p.14)、「欧州や英語圏での<strong>エリート主導の</strong>自由の制限に反対する」(p.12)と、欧州の国内政策に踏み込んでいます。
   </div>
 
+  <div class="myview">
+    <div class="lbl">自分の考え ・ My view</div>
+    <p class="ja">3本の中で私が<strong>いちばん驚いた部分</strong>です。欧州経済の弱さの指摘は分かりますが、移民や出生率まで「文明の消滅」と呼び、「愛国的な政党」を応援するのは、同盟国の内政に踏み込みすぎだと思います。一方で、停戦を急ぐ姿勢は、戦争が長引けば誰もが損をするという意味で、理解できる面もあります。</p>
+    <p class="en" lang="en">This part <strong>surprised me the most</strong>. I understand the point about Europe's weak economy. But calling migration and low birth rates "civilizational erasure," and supporting "patriotic" parties, goes too far into allies' own politics. On the other hand, I can partly understand the wish for a quick ceasefire, because a long war hurts everyone.</p>
+  </div>
+
   <!-- ============================ PART 3 ============================ -->
   <div class="part-open">
     <div class="num">PART 3</div>
@@ -506,6 +555,12 @@ table.easy td:nth-child(2){color:var(--muted);}
     <div class="src">PDFの本文を機械で数えた概数(目次・見出しを含む)。ほかに「EU / European Union」は 3 → 15 → 1回、「Article 5(第5条)」は 1 → 1 → 0回、「sovereign(主権)」は 30 → 11 → 14回。</div>
   </div>
 
+  <div class="myview">
+    <div class="lbl">自分の考え ・ My view</div>
+    <p class="ja">2025年版は短いのに「欧州」が最も多く、「民主主義」は88回から8回に減ったのが印象的でした。米国は欧州への関心を失ったのではなく、欧州を測る<strong>物差しを、民主主義から文明・主権へ取り替えた</strong>のだと思います。ただ、回数だけで重みは決まらないので、文脈と合わせて読む必要があります。</p>
+    <p class="en" lang="en">The 2025 report is short, but it uses "Europe" the most, while "democracy" drops from 88 times to 8. I think the U.S. did not lose interest in Europe. It <strong>changed its measuring stick, from democracy to civilization and sovereignty</strong>. But numbers alone are not enough. We also need to read the context.</p>
+  </div>
+
   <h2 id="s9">9. 7つの軸で見る変化</h2>
   <table>
     <thead><tr><th style="width:8em">軸</th><th>2017 → 2022 → 2025</th></tr></thead>
@@ -525,6 +580,12 @@ table.easy td:nth-child(2){color:var(--muted);}
     2017年版は口調こそ「アメリカ第一」ですが、欧州の部分に限れば<strong>2022年版との共通点のほうが多い</strong>のが意外な点です。
   </p>
 
+  <div class="myview">
+    <div class="lbl">自分の考え ・ My view</div>
+    <p class="ja">7つの軸のうち、私がいちばん重要だと思うのは<strong>⑦「欧州の中の誰と組むか」</strong>です。政府や EU ではなく、相手国の中の特定の政党を選んで組むのは同盟のあり方としてかなり新しく、長い目で見ると欧州の分断を深めるかもしれません。</p>
+    <p class="en" lang="en">Of the seven points, I think <strong>number 7, "who the U.S. works with inside Europe,"</strong> is the most important. Choosing certain parties inside other countries, not their governments or the EU, is a very new way to run an alliance. In the long run, it may divide Europe more.</p>
+  </div>
+
   <h2 id="s10">10. 変わらないもの</h2>
   <ul>
     <li><strong>負担の分担 → 移転</strong> ― 3本すべてが欧州にもっと払えと言い、要求は<strong>2% → 「さらに増やせ」→ 5%</strong> と上がり続けています。2025年版は「分担」(burden-sharing)に<strong>「移転」(burden-shifting)</strong>という言葉を足し、「米国がアトラスのように世界秩序を支える時代は終わった」と書きます</li>
@@ -532,6 +593,12 @@ table.easy td:nth-child(2){color:var(--muted);}
     <li><strong>欧州を対中国の仲間にする</strong> ― 2017年は中国の欧州進出を警戒、2022年は NATO で中国リスクを扱う、2025年は欧州に過剰生産・技術窃取への対抗を求める。形は違っても<strong>欧州を中国問題に引き込む</strong>方向は同じです</li>
     <li><strong>貿易の公正</strong> ― 2017年の「公正で相互的な貿易」は、2025年の「欧州市場を開かせる」へ引き継がれています(2022年は「高い基準」「公正な競争」と、言い方が協調的)</li>
   </ul>
+
+  <div class="myview">
+    <div class="lbl">自分の考え ・ My view</div>
+    <p class="ja">政権が替わっても「欧州にもっと払わせる」要求が続いていることが、<strong>いちばん大事な発見</strong>だと思います。負担の問題はトランプ氏個人の考えではなく、米国の力が相対的に下がるなかでの構造的な流れなので、今後どの政権になっても続くと考えます。</p>
+    <p class="en" lang="en">I think <strong>the most important finding</strong> is that the demand "Europe should pay more" continues under every president. So it is not just Trump's personal idea. It comes from a bigger change: America's power is smaller than before, compared with other countries. I think it will continue whoever is president.</p>
+  </div>
 
   <h2 id="s11">11. どう説明するか ― 分析の枠組み <span class="mine">ここからは原文ではなく、整理のための見方</span></h2>
   <p>
@@ -561,6 +628,12 @@ table.easy td:nth-child(2){color:var(--muted);}
     2022年は「民主主義陣営として対中に連携させる」、2025年は「経済(過剰生産・供給網)で対中にそろえさせる」と、欧州に期待する役割が<strong>価値の連合から経済の連合へ</strong>変わりました。
     ロシアとの「戦略的安定」も、資源を中国と西半球に回すための整理と読めます。
   </p>
+
+  <div class="myview">
+    <div class="lbl">自分の考え ・ My view</div>
+    <p class="ja">4つのうち、私は<strong>A(目的―手段)を軸にし、B(現実主義)で理由を、C(国内政治)で2025年の特殊さを補う</strong>のがいちばん説得力があると思います。D(中国要因)も大事ですが、欧州の「文明」論までは説明できないので、それだけでは足りないと考えます。</p>
+    <p class="en" lang="en">Of the four, I think it is most convincing to <strong>use A (goals and means) as the base, B (realism) to explain why, and C (domestic politics) to explain why 2025 is so unusual</strong>. D (the China factor) is important, but it cannot explain the "civilization" talk about Europe, so it is not enough on its own.</p>
+  </div>
 
   <h2 id="s12">12. 先生に聞かれそうな質問と答えの骨組み</h2>
 
@@ -595,6 +668,12 @@ table.easy td:nth-child(2){color:var(--muted);}
   </div>
 
   <p class="note-gap">原文を読み直すなら、ここだけで足ります ― 2017:pp.25–26(中露の位置づけ)・pp.47–48(欧州) / 2022:pp.8–9(中露の違い)・pp.25–27(ロシア)・pp.38–40(欧州) / 2025:pp.1–2(冷戦後の戦略批判)・pp.8–14(原則と優先事項)・pp.25–27(欧州)。</p>
+
+  <div class="myview">
+    <div class="lbl">自分の考え ・ My view</div>
+    <p class="ja">事実の質問でも、「どう変わったか」だけでなく<strong>「なぜ変わったか」を一言添える</strong>と、答えの評価が上がると思います。私なら「目的は同じで、優先順位と負担の担い手が変わった」という一文を、どの答えの最後にも使える決めぜりふとして準備しておきます。</p>
+    <p class="en" lang="en">Even for fact questions, I think it is better to <strong>add one sentence on why it changed</strong>, not only how it changed. I would prepare one key line for the end of any answer: "The goal is the same, but the priorities and who pays the cost have changed."</p>
+  </div>
 
   <h2 id="s13">13. 意見を聞かれたら ― 「あなたはどう思う?」「日本人としてどう思う?」 <span class="mine">答えの一例。自分の考えに置き換えて使う</span></h2>
   <p>
