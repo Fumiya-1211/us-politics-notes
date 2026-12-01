@@ -112,6 +112,16 @@ table.compare th:first-child,table.compare td:first-child{width:7.5em;color:var(
 .qa .zh-say{font-family:var(--font-zh);background:var(--accent-soft);border-radius:6px;padding:8px 12px;color:var(--ink);line-height:1.75;}
 .qa .zh-say::before{content:"中国語で言うなら";display:block;font-family:var(--font-sans);font-size:var(--fs-xs);font-weight:700;color:#8a5a12;letter-spacing:.04em;margin-bottom:2px;}
 .mine{font-family:var(--font-sans);font-size:var(--fs-xs);font-weight:700;color:var(--accent);letter-spacing:.04em;}
+/* 項目ごとの「自分の考え」 */
+.mv{font-family:var(--font-sans);font-size:var(--fs-xs);line-height:1.7;border-left:2px solid var(--brand);padding:2px 0 2px 10px;margin:6px 0 12px;color:var(--ink);text-align:left;}
+.mv::before{content:"自分の考え";display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;color:#fff;background:var(--brand);border-radius:4px;padding:0 6px;margin-bottom:2px;}
+.mv-ja,.mv-en{display:block;}
+.mv-en{color:var(--muted);}
+.mv .k{color:var(--brand-strong);margin-right:6px;}
+.mv-list{margin:.6em 0 1.6em;}
+.mv-list .mv-ttl{font-family:var(--font-sans);font-size:var(--fs-xs);font-weight:700;color:#fff;background:var(--brand);display:inline-block;border-radius:4px;padding:1px 8px;margin-bottom:6px;}
+.mv-list .mv::before{display:none;}
+blockquote + .mv{margin-top:-4px;}
 /* 各節の「自分の考え」 */
 .myview{font-family:var(--font-sans);font-size:var(--fs-sm);background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:0 8px 8px 0;padding:12px 16px;margin:1.6em 0 .8em;}
 .myview .lbl{font-size:var(--fs-xs);font-weight:700;letter-spacing:.06em;color:var(--brand);margin-bottom:4px;}
@@ -149,7 +159,7 @@ table.easy td:nth-child(2){color:var(--muted);}
   .page{box-shadow:none;margin:0;max-width:100%;padding:0;border-radius:0;}
   .back{display:none;}
   h2,h3{break-after:avoid;}
-  table,blockquote,.chart,.callout,.qa,.doc-strip,.ans,.howto,.myview{break-inside:avoid;}
+  table,blockquote,.chart,.callout,.qa,.doc-strip,.ans,.howto,.myview,.mv{break-inside:avoid;}
   table.compare,table.phrase,table.easy{min-width:0;}
 }
 @media (max-width:480px){
@@ -180,7 +190,7 @@ table.easy td:nth-child(2){color:var(--muted);}
     このページは、<strong>まず3本それぞれの全体像</strong>を押さえ、<strong>次に欧州の部分を詳しく</strong>読み、
     <strong>最後に「何が変わり、何が変わらないか」と、それをどう説明するか</strong>を整理します。
     原文の大事な一文は英語のまま引き、日本語訳を添えました。授業は中国語なので、用語集は英・日・中の3語併記です。
-    各節の最後には、<strong>「自分の考え」</strong>を日本語と簡単な英語で短く置きました(原文ではなく私見の一例)。
+    <strong>表の行・箇条書き・引用など項目ごと</strong>と<strong>各節の最後</strong>に、<strong>「自分の考え」</strong>を日本語と簡単な英語で短く置きました(原文ではなく私見の一例)。
   </p>
 
   <div class="doc-strip">
@@ -250,6 +260,16 @@ table.easy td:nth-child(2){color:var(--muted);}
     </tbody>
   </table>
   </div>
+  <div class="mv-list">
+    <div class="mv-ttl">表の項目ごとの自分の考え(日本語 / English)</div>
+    <div class="mv"><span class="mv-ja"><b class="k">合言葉</b>2017と2025はどちらも「現実主義」を名乗るが、2017は「原則ある」、2025は「柔軟な」を付けている。同じ言葉でも中身はかなり違うと思う。</span><span class="mv-en" lang="en">Both 2017 and 2025 call themselves "realist," but 2017 adds "principled" and 2025 adds "flexible." The same word can mean quite different things.</span></div>
+    <div class="mv"><span class="mv-ja"><b class="k">世界の見方</b>3本とも「今までのやり方はもう通じない」から書き始めている。新しい政権が前の時代を区切るのは、NSS のいつもの型だと思う。</span><span class="mv-en" lang="en">All three begin by saying the old way no longer works. I think this is a usual pattern: each new government draws a line under the past.</span></div>
+    <div class="mv"><span class="mv-ja"><b class="k">主な相手</b>中国の扱いが「安全保障の相手」から「主に経済の問題」へ移ったのが大きい。軍事の言葉が減っても、競争が弱まったわけではないと思う。</span><span class="mv-en" lang="en">China moves from a security rival to mainly an economic problem. Fewer military words do not mean less competition.</span></div>
+    <div class="mv"><span class="mv-ja"><b class="k">構成の柱</b>2025年版は「何を望むか→手段→優先順位」と教科書どおりの組み立てで、3本の中でいちばん読みやすい形だと思う。</span><span class="mv-en" lang="en">The 2025 report is built like a textbook: goals, then tools, then priorities. I think it is the easiest of the three to follow.</span></div>
+    <div class="mv"><span class="mv-ja"><b class="k">地域の順番</b>地域の順番は、その政権が何をいちばん大事にしているかを素直に表していると思う。欧州は2017・2022年は2番目、2025年は3番目に下がった。</span><span class="mv-en" lang="en">The order of regions honestly shows what each government cares about most. Europe is second in 2017 and 2022, but third in 2025.</span></div>
+    <div class="mv"><span class="mv-ja"><b class="k">欧州の位置づけ</b>「同盟国」→「土台」→「直すべき相手」。欧州を見る目が、対等な仲間から上から目線へ変わったと感じる。</span><span class="mv-en" lang="en">Ally, then foundation, then something to fix. I feel the U.S. view changed from an equal partner to looking down on Europe.</span></div>
+    <div class="mv"><span class="mv-ja"><b class="k">NATOへの要求</b>2%→5%は大きな跳ね上がり。ただ5%は「中核の国防費3.5%+関連の支出1.5%」なので、数字だけで単純に比べないほうがよいと思う。</span><span class="mv-en" lang="en">2% to 5% is a big jump. But the 5% is 3.5% for core defense plus 1.5% for related spending, so we should not compare only the numbers.</span></div>
+  </div>
 
   <div class="myview">
     <div class="lbl">自分の考え ・ My view</div>
@@ -267,6 +287,7 @@ table.easy td:nth-child(2){color:var(--muted);}
     <span class="ja">ライバルと関わり、国際制度や世界の商取引に組み入れれば、穏やかで信頼できる相手になる ― 過去20年の政策はこの前提に立っていた。その前提は、おおむね誤りだった。</span>
     <cite>2017 NSS, Introduction(p.3)</cite>
   </blockquote>
+  <div class="mv"><span class="mv-ja">中国の WTO 加盟を後押ししたような過去20年の関与政策への反省で、3本の中でも最も影響の大きい一文だと思う。</span><span class="mv-en" lang="en">This sentence looks back on 20 years of engagement, like helping China join the WTO. I think it is one of the most important sentences in all three reports.</span></div>
   <h4>4本の柱(Pillars)</h4>
   <table>
     <thead><tr><th style="width:12em">柱</th><th>中身</th></tr></thead>
@@ -277,12 +298,20 @@ table.easy td:nth-child(2){color:var(--muted);}
       <tr><td>Ⅳ 影響力を広げる</td><td>志のあるパートナーの育成、多国間の場でより良い結果を出す、米国の価値を掲げる</td></tr>
     </tbody>
   </table>
+  <div class="mv-list">
+    <div class="mv-ttl">表の項目ごとの自分の考え(日本語 / English)</div>
+    <div class="mv"><span class="mv-ja"><b class="k">Ⅰ 守る</b>最初に国境管理と移民が来るのは、2017年からすでに移民を安全保障の問題と見ていた証拠だと思う。2025年の「大量移民の時代は終わった」につながる。</span><span class="mv-en" lang="en">Border control and migration come first. This shows migration was already a security issue in 2017. It leads to the 2025 report.</span></div>
+    <div class="mv"><span class="mv-ja"><b class="k">Ⅱ 繁栄</b>経済を安全保障の柱に入れたのはトランプ政権らしい特徴。「エネルギー支配」は、エネルギーを外交の道具にする発想だと思う。</span><span class="mv-en" lang="en">Putting the economy into security is typical of Trump. "Energy dominance" means using energy as a tool in foreign policy.</span></div>
+    <div class="mv"><span class="mv-ja"><b class="k">Ⅲ 力による平和</b>中露を「修正主義国」と一つにまとめたのは分かりやすいが、両国の違い(経済力の差など)が見えにくくなる。2022年版はこの違いを書き分けた。</span><span class="mv-en" lang="en">Putting China and Russia in one group is simple, but it hides their differences, like the size of their economies. The 2022 report explains the difference.</span></div>
+    <div class="mv"><span class="mv-ja"><b class="k">Ⅳ 影響力</b>価値を広げる柱は残っているが、2017年版の重心は前の3本(守る・稼ぐ・力)にあったと思う。2025年版ではこの柱がさらに弱くなる。</span><span class="mv-en" lang="en">The pillar about spreading values is still there, but the main focus of 2017 was the first three. In 2025, this idea becomes even weaker.</span></div>
+  </div>
   <p>
     ロシアについては「大国の地位を取り戻し、国境周辺に<strong>勢力圏</strong>をつくろうとしている」「NATO と EU を脅威とみなしている」と書き、
     ロシアの核は<strong>「米国にとって最も重大な存立上の脅威」</strong>だと明言しています(pp.25–26)。
     中国とロシアの意図は「必ずしも固まっていない」として、共通の利益があれば協力する余地も残しています。
     全体の性格は、本人たちの言葉でいえば<strong>「原則ある現実主義」</strong> ― 力の役割を認める点で現実主義、米国の原則を広めることが平和につながると考える点で原則的、という説明です。
   </p>
+  <div class="mv"><span class="mv-ja">ロシアの核を「最も重大な存立上の脅威」と呼びつつ協力の余地も残したのは、文書の厳しさとトランプ氏自身のロシアへの柔らかい姿勢との間のずれを表しているのかもしれない。</span><span class="mv-en" lang="en">The report calls Russia's nuclear weapons the biggest threat, but still leaves room to work together. This may show a gap between the document and Trump's own softer view of Russia.</span></div>
 
   <div class="myview">
     <div class="lbl">自分の考え ・ My view</div>
@@ -302,6 +331,7 @@ table.easy td:nth-child(2){color:var(--muted);}
     <span class="ja">ロシアは自由で開かれた国際システムへの差し迫った脅威だ。対して中国は、国際秩序を作り変える意図と、それを進める経済・外交・軍事・技術の力を(ますます)併せ持つ唯一の競争相手だ。</span>
     <cite>2022 NSS, Part I(p.8)</cite>
   </blockquote>
+  <div class="mv"><span class="mv-ja">ロシアは「今すぐの危険」、中国は「長い競争の相手」と分けたのは正確な見立てだと思う。両国を同じ箱に入れた2017年より一歩進んでいる。</span><span class="mv-en" lang="en">Russia is a danger now; China is a long-term rival. I think this is an accurate view, and a step forward from 2017.</span></div>
   <h4>5部構成</h4>
   <table>
     <thead><tr><th style="width:12em">部</th><th>中身</th></tr></thead>
@@ -313,12 +343,21 @@ table.easy td:nth-child(2){color:var(--muted);}
       <tr><td>Ⅴ 結論</td><td>評価の物差しは「米国民の暮らしをより良く、安全に、公平にするか」</td></tr>
     </tbody>
   </table>
+  <div class="mv-list">
+    <div class="mv-ttl">表の項目ごとの自分の考え(日本語 / English)</div>
+    <div class="mv"><span class="mv-ja"><b class="k">Ⅰ 競争</b>「新冷戦は求めない」と書きつつ「民主主義対専制主義」を掲げるのは、少し矛盾していると感じる。</span><span class="mv-en" lang="en">It says "no new Cold War," but it also talks about democracy versus autocracy. I feel this is a little contradictory.</span></div>
+    <div class="mv"><span class="mv-ja"><b class="k">Ⅱ 自国への投資</b>国内の産業への投資を安全保障の柱にしたのは新しい。外交の力は国内の経済力から来る、という考えには賛成。</span><span class="mv-en" lang="en">Investing at home as part of security is new. I agree that power abroad starts with a strong economy at home.</span></div>
+    <div class="mv"><span class="mv-ja"><b class="k">Ⅲ 世界的な優先事項</b>競争と、気候・感染症のような協力を同時に並べたのは理想的だが、実際には競争のほうが優先されがちだと思う。</span><span class="mv-en" lang="en">Putting competition and cooperation, like climate and health, side by side is ideal. But in reality, competition usually wins.</span></div>
+    <div class="mv"><span class="mv-ja"><b class="k">Ⅳ 地域別</b>北極や宇宙まで入っていて守備範囲がとても広い。2025年版が「絞り込め」と批判したのは、この広さのことだと思う。</span><span class="mv-en" lang="en">It even includes the Arctic and space, so it covers a lot. I think the 2025 call to "focus" is a reaction to this.</span></div>
+    <div class="mv"><span class="mv-ja"><b class="k">Ⅴ 結論</b>評価の物差しを「米国民の暮らし」に置いたのは、実は2025年の「アメリカ第一」と近い。どちらの政権も国内の支持を強く意識している。</span><span class="mv-en" lang="en">It measures success by Americans' lives. This is actually close to "America First" in 2025. Both governments care about support at home.</span></div>
+  </div>
   <p>
     方法の特徴は<strong>「二本立て」</strong>(dual-track)です。共通課題については競争相手も含めどの国とも協力し、国際機関を強化する。
     同時に、民主主義国・同志国とは協力をさらに深める ― Quad(日米豪印)、<strong>米EU貿易技術評議会(TTC)</strong>、AUKUS(米英豪)、I2U2(印・イスラエル・UAE・米)のような
     重なり合う枠組みの<strong>「格子」</strong>(latticework)をつくる、という言い方をしています。
     さらに<strong>インド太平洋と欧州の同盟国どうしをつなぐ</strong>ことを重視し、欧州が台湾海峡の平和や航行の自由に関わることを米国の利益だと書いています(p.17)。
   </p>
+  <div class="mv"><span class="mv-ja">Quad や AUKUS などを重ねる「格子」は、一つの大きな同盟より柔軟で、現実的なやり方だと思う。欧州をアジアの問題につなげた点は、日本にも関係が深い。</span><span class="mv-en" lang="en">A "lattice" of small groups like the Quad and AUKUS is more flexible than one big alliance. Linking Europe to Asia also matters a lot for Japan.</span></div>
 
   <div class="myview">
     <div class="lbl">自分の考え ・ My view</div>
@@ -338,13 +377,14 @@ table.easy td:nth-child(2){color:var(--muted);}
     <span class="ja">戦略とは、評価し、選り分け、優先順位をつけることだ。どれほど立派でも、すべての国・地域・問題・大義を米国の戦略の焦点にはできない。</span>
     <cite>2025 NSS, Introduction(p.1)</cite>
   </blockquote>
+  <div class="mv"><span class="mv-ja">「すべてはできない、だから選ぶ」は戦略の基本で、この一文自体には賛成。問題は、何を捨てるかの選び方だと思う。</span><span class="mv-en" lang="en">"You can't do everything, so choose" is basic strategy, and I agree. The real question is what to give up.</span></div>
   <h4>世界に対して米国が望むこと(核心的利益 5つ)</h4>
   <ol>
-    <li><strong>西半球</strong>の安定 ― 大量移民と麻薬カルテルを止め、域外勢力に重要資産を握らせない(モンロー主義への<strong>「トランプ系論」</strong>)</li>
-    <li>米国経済への害を止めつつ、<strong>インド太平洋</strong>を自由で開かれた状態に保ち、航行の自由と供給網を守る</li>
-    <li>同盟国が<strong>欧州</strong>の自由と安全を守るのを支え、<strong>欧州の「文明としての自信」と西洋のアイデンティティを取り戻す</strong></li>
-    <li>敵対勢力に<strong>中東</strong>(石油・ガスと海峡)を支配させない。ただし「終わりなき戦争」は避ける</li>
-    <li>AI・バイオ・量子で米国の技術と標準が世界を引っぱる</li>
+    <li><strong>西半球</strong>の安定 ― 大量移民と麻薬カルテルを止め、域外勢力に重要資産を握らせない(モンロー主義への<strong>「トランプ系論」</strong>)<div class="mv"><span class="mv-ja">移民と麻薬が最優先なのは、米国の有権者にいちばん身近な問題だからだと思う。</span><span class="mv-en" lang="en">Migration and drugs come first because they are the issues closest to American voters.</span></div></li>
+    <li>米国経済への害を止めつつ、<strong>インド太平洋</strong>を自由で開かれた状態に保ち、航行の自由と供給網を守る<div class="mv"><span class="mv-ja">軍事より先に「経済への害」「供給網」が出てくる。アジアを主に経済の競争の場として見ているのが分かる。</span><span class="mv-en" lang="en">"Economic harm" and "supply chains" come before the military. The U.S. sees Asia mainly as economic competition.</span></div></li>
+    <li>同盟国が<strong>欧州</strong>の自由と安全を守るのを支え、<strong>欧州の「文明としての自信」と西洋のアイデンティティを取り戻す</strong><div class="mv"><span class="mv-ja">安全保障の目標に「文明としての自信」や「アイデンティティ」が入るのは異例で、国家戦略の言葉としては違和感がある。</span><span class="mv-en" lang="en">"Civilizational self-confidence" and "identity" are unusual words for a security goal. They feel strange in a national strategy.</span></div></li>
+    <li>敵対勢力に<strong>中東</strong>(石油・ガスと海峡)を支配させない。ただし「終わりなき戦争」は避ける<div class="mv"><span class="mv-ja">「終わりなき戦争は避ける」は、イラクやアフガニスタンの経験からの教訓で、多くの米国民が支持すると思う。</span><span class="mv-en" lang="en">"No more endless wars" is a lesson from Iraq and Afghanistan. I think many Americans support it.</span></div></li>
+    <li>AI・バイオ・量子で米国の技術と標準が世界を引っぱる<div class="mv"><span class="mv-ja">AI・バイオ・量子を核心的利益に入れたのは、これからの競争の中心が技術だという認識で、正しい見方だと思う。</span><span class="mv-en" lang="en">Putting AI, biotech and quantum computing in the core interests shows that technology is the center of future competition. I think this is right.</span></div></li>
   </ol>
   <h4>原則(Principles)と優先事項(Priorities)</h4>
   <table>
@@ -354,11 +394,21 @@ table.easy td:nth-child(2){color:var(--muted);}
       <tr><td>優先事項</td><td>①<strong>大量移民の時代は終わった</strong> ②言論・信教の自由を守る(<strong>欧州などでの「エリート主導の」自由の制限に反対</strong>) ③<strong>負担の分担と負担の移転</strong>(NATO の GDP比5%) ④和平合意による再編 ⑤経済安全保障(貿易の均衡、供給網、再工業化、防衛産業、エネルギー支配、金融)</td></tr>
     </tbody>
   </table>
+  <div class="mv-list">
+    <div class="mv-ttl">表の項目ごとの自分の考え(日本語 / English)</div>
+    <div class="mv"><span class="mv-ja"><b class="k">原則</b>「不介入」「国家が基本単位」「勢力均衡」は古典的な現実主義そのもの。ただ欧州の内政には深く踏み込んでおり、自分の「不介入」の原則と矛盾していると思う。</span><span class="mv-en" lang="en">Non-intervention, the nation-state and balance of power are classic realism. But the report gets deeply involved in Europe's own politics, which goes against its own rule of non-intervention.</span></div>
+    <div class="mv"><span class="mv-ja"><b class="k">優先① 移民</b>移民を外交文書の優先事項の1番に置くのは珍しい。国内政治が外交を引っぱっている例だと思う。</span><span class="mv-en" lang="en">Putting migration first in a foreign policy paper is unusual. It shows home politics leading foreign policy.</span></div>
+    <div class="mv"><span class="mv-ja"><b class="k">優先② 言論の自由</b>言論の自由は大切だが、他国の規制を米国が名指しで批判すると、内政干渉と受け取られやすいと思う。</span><span class="mv-en" lang="en">Free speech is important, but criticizing other countries' rules by name can easily look like interference.</span></div>
+    <div class="mv"><span class="mv-ja"><b class="k">優先③ 負担</b>「分担」に「移転」を足したのは、同盟国への要求が一段上がったことを示すいちばん分かりやすい言葉だと思う。</span><span class="mv-en" lang="en">Adding "shifting" to "sharing" is the clearest sign that demands on allies went up a level.</span></div>
+    <div class="mv"><span class="mv-ja"><b class="k">優先④ 和平</b>和平合意で地域を作り直す発想は前向きだが、合意が長続きするかは別の問題だと思う。</span><span class="mv-en" lang="en">Using peace deals to reshape regions is positive, but whether those deals last is another question.</span></div>
+    <div class="mv"><span class="mv-ja"><b class="k">優先⑤ 経済安全保障</b>経済安全保障を一つにまとめたのは時代に合っていると思う。日本も2022年に経済安全保障推進法を作り、同じ方向に動いている。</span><span class="mv-en" lang="en">Bringing economic security together fits our time. Japan made an economic security law in 2022 and is moving the same way.</span></div>
+  </div>
   <p>
     地域の順番は<strong>西半球が先頭</strong>で、「域外の競争相手に軍や重要資産を置かせない」「世界の米軍配置を、重要度が下がった戦域から西半球の脅威へ振り向ける」とまで書いています。
     どの戦域を減らすかは名指ししていませんが、従来の重点地域(欧州・中東)が相対的に下がることは読み取れます。
     中国は<strong>主に経済の問題</strong>として扱われ(貿易の均衡、供給網、知的財産)、軍事面では台湾をめぐる抑止と第1列島線の防衛を、同盟国の負担増とセットで求めています。
   </p>
+  <div class="mv"><span class="mv-ja">米軍を「重要度が下がった戦域」から西半球へ振り向けるという一文は、欧州や中東の同盟国にとって最も不安な記述だと思う。</span><span class="mv-en" lang="en">Moving U.S. forces from "less important" regions to the Western Hemisphere is probably the most worrying line for allies in Europe and the Middle East.</span></div>
   <p class="note-gap">2025年版は「トランプ大統領は8か月で8つの紛争に和平をもたらした」など政権の実績を多く書き込んでいます。これは文書自身の主張で、評価は分かれる点に注意。</p>
 
   <div class="myview">
@@ -380,12 +430,13 @@ table.easy td:nth-child(2){color:var(--muted);}
     <span class="ja">強く自由な欧州は、米国にとって死活的に重要だ。我々は民主主義・個人の自由・法の支配という原則への共通の献身で結ばれている。</span>
     <cite>2017 NSS, Europe(p.47)</cite>
   </blockquote>
+  <div class="mv"><span class="mv-ja">民主主義・自由・法の支配で「結ばれている」という書き方は2022年版とほぼ同じ。2017年の欧州観は伝統的だったことがよく分かる。</span><span class="mv-en" lang="en">Being "bound together" by democracy, freedom and the rule of law is almost the same as 2022. The 2017 view of Europe was traditional.</span></div>
   <h4>欧州が直面する脅威(文書の見立て)</h4>
   <ul>
-    <li><strong>ロシア</strong> ― 「転覆的な手段」で米国の欧州への関与の信頼性を損ない、大西洋の結束と欧州の制度・政府を弱めようとしている。ジョージアとウクライナへの侵攻で他国の主権を侵す意思を示した。核の威嚇や攻撃能力の前方配備で隣国を威圧している</li>
-    <li><strong>中国</strong> ― 不公正な貿易慣行を広げ、重要産業・機微技術・インフラに投資して<strong>欧州に戦略的な足場</strong>を築いている</li>
-    <li><strong>イスラム過激派のテロ</strong> ― スペイン・フランス・ドイツ・ベルギー・英国などでの攻撃</li>
-    <li><strong>移民・難民</strong> ― 中東・アフリカの不安定が数百万人の移動を生み、地域の不安定と緊張を強めている</li>
+    <li><strong>ロシア</strong> ― 「転覆的な手段」で米国の欧州への関与の信頼性を損ない、大西洋の結束と欧州の制度・政府を弱めようとしている。ジョージアとウクライナへの侵攻で他国の主権を侵す意思を示した。核の威嚇や攻撃能力の前方配備で隣国を威圧している<div class="mv"><span class="mv-ja">軍事だけでなく「転覆的な手段」(選挙介入や情報工作)を脅威にした点は、今から見ても的確だと思う。</span><span class="mv-en" lang="en">It saw not only military threats but also "subversion," like election interference. I think this was correct.</span></div></li>
+    <li><strong>中国</strong> ― 不公正な貿易慣行を広げ、重要産業・機微技術・インフラに投資して<strong>欧州に戦略的な足場</strong>を築いている<div class="mv"><span class="mv-ja">2017年の時点で、中国の欧州への投資を「戦略的な足場」と見ていたのは早い指摘。その後、EU も外国投資の審査を強めた。</span><span class="mv-en" lang="en">Already in 2017, it saw China's investment in Europe as a "strategic foothold." Later, the EU also started checking foreign investment more carefully.</span></div></li>
+    <li><strong>イスラム過激派のテロ</strong> ― スペイン・フランス・ドイツ・ベルギー・英国などでの攻撃<div class="mv"><span class="mv-ja">当時は欧州で大きなテロが続いていたので、脅威の上位に来るのは自然だと思う。</span><span class="mv-en" lang="en">At that time, there were many big terror attacks in Europe, so it is natural that terrorism is high on the list.</span></div></li>
+    <li><strong>移民・難民</strong> ― 中東・アフリカの不安定が数百万人の移動を生み、地域の不安定と緊張を強めている<div class="mv"><span class="mv-ja">移民を「不安定の原因」として書いている点に、2025年の「文明の消滅」の考え方の芽がすでにあったと思う。</span><span class="mv-en" lang="en">Seeing migration as a cause of instability shows that the seed of the 2025 "civilization" idea was already here.</span></div></li>
   </ul>
   <h4>米国の約束と要求</h4>
   <p>
@@ -393,6 +444,7 @@ table.easy td:nth-child(2){color:var(--muted);}
     欧州の同盟国は米国に前方基地や上空通過の権利を与え、アフガニスタン・イラク・アフリカでのテロとの戦いに部隊を出している、と貢献も認めます。
     そのうえで<strong>「すべての加盟国が責任を引き受け、応分の負担を払えば NATO はもっと強くなる」</strong>。
   </p>
+  <div class="mv"><span class="mv-ja">第5条を守ると明言しつつ、欧州の貢献も認めているのはバランスの良い書き方。「払え」だけでなく「認める」があるのが2025年との違い。</span><span class="mv-en" lang="en">It promises Article 5 and also thanks Europe for its help. Unlike 2025, it does not only say "pay more."</span></div>
   <table>
     <thead><tr><th style="width:8em">分野</th><th>優先行動(Priority Actions)</th></tr></thead>
     <tbody>
@@ -401,6 +453,12 @@ table.easy td:nth-child(2){color:var(--muted);}
       <tr><td>軍事・安全保障</td><td>「米国は防衛の責任を果たす。他国にも同じことを期待する」。<strong>2024年までに国防費 GDP比2%、うち20%を能力強化に</strong>。NATO の<strong>東部方面</strong>の抑止・防衛を強化。統合防空ミサイル防衛(とくにイランの脅威に備え)。テロ対策とサイバーの協力</td></tr>
     </tbody>
   </table>
+  <div class="mv-list">
+    <div class="mv-ttl">表の項目ごとの自分の考え(日本語 / English)</div>
+    <div class="mv"><span class="mv-ja"><b class="k">政治</b>北朝鮮やイランまで欧州と一緒に対処するとしたのは、欧州を世界規模の仲間と見ていた証拠だと思う。</span><span class="mv-en" lang="en">Working with Europe even on North Korea and Iran shows that the U.S. saw Europe as a global partner.</span></div>
+    <div class="mv"><span class="mv-ja"><b class="k">経済</b>EU だけでなく英国など各国と個別に取引するという書き方に、多国間より二国間を好むトランプ流が出ていると思う。</span><span class="mv-en" lang="en">Making deals with each country, like the UK, not only with the EU, shows Trump's style: one-on-one deals.</span></div>
+    <div class="mv"><span class="mv-ja"><b class="k">軍事・安全保障</b>2%の目標は2014年に NATO が合意したもので、トランプ政権が作ったものではない。新しかったのは、それを強く迫った姿勢だと思う。</span><span class="mv-en" lang="en">The 2% goal was agreed by NATO in 2014, not created by Trump. What was new was how strongly the U.S. pushed it.</span></div>
+  </div>
   <div class="callout">
     <strong>2017年の読みどころ:</strong> 口調は「アメリカ第一」でも、欧州の部分は<strong>伝統的な大西洋同盟の言葉</strong>(価値の共有・第5条・東部方面の抑止)でできています。
     トランプ色が出るのは<strong>「負担の公平」と「公正で相互的な貿易」</strong>の2点、そして EU だけでなく<strong>英国など各国と個別に</strong>取引すると書いた点です。
@@ -418,26 +476,28 @@ table.easy td:nth-child(2){color:var(--muted);}
     <span class="ja">大西洋の関係は、米国の外交の他の多くの要素がその上に築かれる重要な土台だ。欧州はこれまでも、これからも、あらゆる世界的課題に取り組む基礎的なパートナーだ。</span>
     <cite>2022 NSS, Deepen Our Alliance with Europe(p.38)</cite>
   </blockquote>
+  <div class="mv"><span class="mv-ja">欧州を「土台」と呼ぶのは最大級の評価。ただ、ここまで持ち上げると、逆に欧州が米国に頼りすぎる原因にもなると思う。</span><span class="mv-en" lang="en">Calling Europe the "foundation" is the highest praise. But too much praise may also make Europe depend on the U.S. too much.</span></div>
   <h4>ロシアの扱い ― 「差し迫った持続的な脅威」</h4>
   <p>
     ロシア政府はこの10年<strong>帝国主義的な外交</strong>を選び、2014年のウクライナ侵攻、シリア介入、隣国の不安定化、欧州や米国の民主的手続きへの介入を経て全面侵攻に至った、と経緯を書きます。
     歴代政権は協力の道を探ったが<strong>「プーチン大統領はそれを拒み、もう変わらないことは明らか」</strong>。
     そして「これは西側とロシアの争いではなく、<strong>国連憲章の原則(主権・領土保全・戦争による領土取得の禁止)</strong>の問題だ」と位置づけます。
   </p>
+  <div class="mv"><span class="mv-ja">「プーチンはもう変わらない」と言い切ったのは関与政策をはっきり諦めた宣言で、2017年の「前提は誤りだった」の流れを引き継いでいると思う。</span><span class="mv-en" lang="en">Saying "Putin will not change" clearly ends the idea of engagement. It continues the 2017 idea that the old assumption was wrong.</span></div>
   <p>今後の方針として5点を挙げています(p.26)。</p>
   <ol>
-    <li>ウクライナを支え続け、経済の回復と<strong>EU への地域統合</strong>を後押しする</li>
-    <li><strong>NATO 領土の「1インチ残らず」守る</strong>。同盟国と連合を深め、ロシアが欧州の安全・民主主義・制度をさらに傷つけるのを防ぐ</li>
-    <li>米国のインフラや民主主義への攻撃には抑止し、必要なら反撃する</li>
-    <li>通常戦力が弱ったロシアは核への依存を強めるだろうが、<strong>核の使用・威嚇で目的を達成させない</strong>。新STARTの後継となる軍備管理と、壊れた欧州安全保障の枠組みの立て直しには関心を持ち続ける</li>
-    <li>互いに利益のある問題では、実務的な付き合い方を保つ</li>
+    <li>ウクライナを支え続け、経済の回復と<strong>EU への地域統合</strong>を後押しする<div class="mv"><span class="mv-ja">支援だけでなく EU 統合まで書いたのは、戦後のウクライナの将来まで考えていて評価できる。</span><span class="mv-en" lang="en">It talks not only about aid but also about joining the EU. I like that it thinks about Ukraine's future after the war.</span></div></li>
+    <li><strong>NATO 領土の「1インチ残らず」守る</strong>。同盟国と連合を深め、ロシアが欧州の安全・民主主義・制度をさらに傷つけるのを防ぐ<div class="mv"><span class="mv-ja">「1インチ残らず」は分かりやすく強い言葉で、抑止としては効果的だと思う。</span><span class="mv-en" lang="en">"Every inch" is simple and strong. I think it works well as deterrence.</span></div></li>
+    <li>米国のインフラや民主主義への攻撃には抑止し、必要なら反撃する<div class="mv"><span class="mv-ja">インフラや民主主義への攻撃まで抑止の対象にしたのは、戦争の形が変わったことへの対応だと思う。</span><span class="mv-en" lang="en">Including attacks on infrastructure and democracy shows that the form of war has changed.</span></div></li>
+    <li>通常戦力が弱ったロシアは核への依存を強めるだろうが、<strong>核の使用・威嚇で目的を達成させない</strong>。新STARTの後継となる軍備管理と、壊れた欧州安全保障の枠組みの立て直しには関心を持ち続ける<div class="mv"><span class="mv-ja">核の威嚇に屈しないと書きつつ、軍備管理の扉は開けている。この両方を書いた点が大事だと思う。</span><span class="mv-en" lang="en">It says the U.S. will not give in to nuclear threats, but keeps the door open to arms control. I think having both is important.</span></div></li>
+    <li>互いに利益のある問題では、実務的な付き合い方を保つ<div class="mv"><span class="mv-ja">対立のなかでも実務的な付き合いを残しているのは現実的で、2025年の「戦略的安定」と実はつながる面もあると思う。</span><span class="mv-en" lang="en">Keeping practical contact even during conflict is realistic. It actually connects a little to the 2025 idea of "strategic stability."</span></div></li>
   </ol>
   <h4>欧州との協力の中身</h4>
   <ul>
-    <li><strong>NATO</strong> ― 第5条への「揺るぎない」関与、拡大抑止の維持。米国も貢献を増やすが、同盟国にも支出・能力の上積みを期待。欧州の防衛投資は「NATO を通じて、または NATO を補完する形で」重要。<strong>フィンランドとスウェーデンの加盟を歓迎</strong>。NATO がサイバー・気候安全保障・<strong>中国がもたらす安全保障上のリスク</strong>にも適応することを支持</li>
-    <li><strong>EU</strong> ― 「4億5千万人の統合市場である EU は<strong>不可欠なパートナー</strong>」で、<strong>EU の結束を支持</strong>。欧州委員会と組んで<strong>ロシア産化石燃料への依存を減らし</strong>、エネルギー安全保障と気候目標を同時に進める。EU と英国の協力、北アイルランドの和平合意(ベルファスト合意)も支持</li>
-    <li><strong>周辺</strong> ― ジョージアとモルドバの欧州志向、西バルカンの民主化、南コーカサスの紛争解決、トルコと西側の結びつき、中央アジア5か国(C5+1)</li>
-    <li><strong>世界大の課題</strong> ― EU と貿易・投資・技術で協力(公正な競争、労働者の権利、脱炭素、汚職対策、技術の保護)。G7 で仏独伊英と協力し、<strong>ベラルーシや新疆</strong>の人権を共に守る</li>
+    <li><strong>NATO</strong> ― 第5条への「揺るぎない」関与、拡大抑止の維持。米国も貢献を増やすが、同盟国にも支出・能力の上積みを期待。欧州の防衛投資は「NATO を通じて、または NATO を補完する形で」重要。<strong>フィンランドとスウェーデンの加盟を歓迎</strong>。NATO がサイバー・気候安全保障・<strong>中国がもたらす安全保障上のリスク</strong>にも適応することを支持<div class="mv"><span class="mv-ja">NATO が中国のリスクまで扱うのは、欧州の安全保障とアジアをつなぐ大きな一歩。日本にも関係が深い。</span><span class="mv-en" lang="en">NATO dealing with risks from China links Europe and Asia. This matters for Japan too.</span></div></li>
+    <li><strong>EU</strong> ― 「4億5千万人の統合市場である EU は<strong>不可欠なパートナー</strong>」で、<strong>EU の結束を支持</strong>。欧州委員会と組んで<strong>ロシア産化石燃料への依存を減らし</strong>、エネルギー安全保障と気候目標を同時に進める。EU と英国の協力、北アイルランドの和平合意(ベルファスト合意)も支持<div class="mv"><span class="mv-ja">EU を「不可欠なパートナー」と呼び結束を支持したのは、2025年と正反対。EU の評価は3本の中で最も大きく変わった点だと思う。</span><span class="mv-en" lang="en">Calling the EU an "essential partner" is the opposite of 2025. The view of the EU changed the most.</span></div></li>
+    <li><strong>周辺</strong> ― ジョージアとモルドバの欧州志向、西バルカンの民主化、南コーカサスの紛争解決、トルコと西側の結びつき、中央アジア5か国(C5+1)<div class="mv"><span class="mv-ja">ジョージアやモルドバまで書いていて、ロシアの周りの国々の将来を重視していたことが分かる。</span><span class="mv-en" lang="en">It even mentions Georgia and Moldova. It cared about the future of the countries around Russia.</span></div></li>
+    <li><strong>世界大の課題</strong> ― EU と貿易・投資・技術で協力(公正な競争、労働者の権利、脱炭素、汚職対策、技術の保護)。G7 で仏独伊英と協力し、<strong>ベラルーシや新疆</strong>の人権を共に守る<div class="mv"><span class="mv-ja">新疆の人権まで欧州と一緒に扱うとしたのは、「価値の連合」の考え方がいちばん強く出ている部分。中国側からは強い反発を招く部分でもある。</span><span class="mv-en" lang="en">Working with Europe even on human rights in Xinjiang is where the "coalition of values" is strongest. China strongly opposes this part.</span></div></li>
   </ul>
   <div class="callout">
     <strong>2022年の読みどころ:</strong> 欧州は<strong>「民主主義と国際秩序を守る陣営の中核」</strong>として描かれ、EU も NATO も「強めるべきもの」です。
@@ -459,41 +519,45 @@ table.easy td:nth-child(2){color:var(--muted);}
     <span class="ja">この経済の衰退も、<strong>文明の消滅</strong>という、より現実的で厳しい見通しの前ではかすんでしまう。……今の傾向が続けば、この大陸は20年以内に見る影もなくなるだろう。</span>
     <cite>2025 NSS, Promoting European Greatness(p.25)</cite>
   </blockquote>
+  <div class="mv"><span class="mv-ja">「20年以内に見る影もなくなる」は強すぎる予言で、政策文書というより政治的な主張に近いと思う。</span><span class="mv-en" lang="en">"Unrecognizable in 20 years" is a very strong prediction. It sounds more like a political opinion than a policy paper.</span></div>
   <h4>欧州の「病」の診断</h4>
   <ul>
-    <li><strong>経済</strong> ― 欧州大陸の世界GDPに占める割合は<strong>1990年の25%から今は14%</strong>。国と超国家(EU)の規制が創造性と勤勉さを損ねている</li>
-    <li><strong>政治と社会</strong> ― EU などの超国家機関が政治的自由と主権を損ねている/移民政策が大陸を変え争いを生んでいる/<strong>言論の検閲と野党の抑圧</strong>/出生率の急落/国民のアイデンティティと自信の喪失</li>
-    <li><strong>同盟としての信頼性</strong> ― 「一部の欧州の国が、頼れる同盟国でいられるだけの経済と軍事を保てるかは決して明らかではない」。さらに<strong>「数十年以内に、一部の NATO 加盟国は非欧州系が多数派になる」可能性が高く</strong>、そうなれば NATO 条約に署名した人々と同じように同盟を見るかは分からない、とまで書いています</li>
+    <li><strong>経済</strong> ― 欧州大陸の世界GDPに占める割合は<strong>1990年の25%から今は14%</strong>。国と超国家(EU)の規制が創造性と勤勉さを損ねている<div class="mv"><span class="mv-ja">25%→14%という数字は分かりやすい。ただ原因を規制だけに求めるのは単純すぎると思う(中国など新興国の成長も大きな理由)。</span><span class="mv-en" lang="en">The drop from 25% to 14% is easy to understand. But blaming only regulations is too simple. The growth of China and other countries is also a big reason.</span></div></li>
+    <li><strong>政治と社会</strong> ― EU などの超国家機関が政治的自由と主権を損ねている/移民政策が大陸を変え争いを生んでいる/<strong>言論の検閲と野党の抑圧</strong>/出生率の急落/国民のアイデンティティと自信の喪失<div class="mv"><span class="mv-ja">移民や出生率は欧州自身も悩んでいる問題。でも米国がそれを「検閲」「抑圧」と断じるのは、相手の民主主義を疑うとても強い言い方だと思う。</span><span class="mv-en" lang="en">Europe itself worries about migration and birth rates. But calling Europe's rules "censorship" questions Europe's democracy. That is very strong.</span></div></li>
+    <li><strong>同盟としての信頼性</strong> ― 「一部の欧州の国が、頼れる同盟国でいられるだけの経済と軍事を保てるかは決して明らかではない」。さらに<strong>「数十年以内に、一部の NATO 加盟国は非欧州系が多数派になる」可能性が高く</strong>、そうなれば NATO 条約に署名した人々と同じように同盟を見るかは分からない、とまで書いています<div class="mv"><span class="mv-ja">同盟国の住民の構成を理由に同盟への忠誠を疑うような書き方は、3本の中でいちばん問題が大きい部分だと思う。</span><span class="mv-en" lang="en">Questioning an ally's loyalty because of who lives there is, I think, the most problematic part of all three reports.</span></div></li>
   </ul>
   <h4>ロシアとウクライナ ― 「調停役」としての米国</h4>
   <p>
     欧州の自信のなさは<strong>ロシアとの関係</strong>に最もよく表れる、と言います。欧州は核を除けば<strong>ほぼすべての指標でロシアより強い</strong>のに、
     多くの欧州人はロシアを存立上の脅威とみなしている ― つまり「ロシアは脅威だ」は<strong>欧州人の認識として</strong>書かれ、米国自身の評価としては書かれていません。
   </p>
+  <div class="mv"><span class="mv-ja">「欧州は核以外ではロシアより強い」という指摘には一理ある。「欧州は自分で守れるはずだ」という主張の根拠になっている。</span><span class="mv-en" lang="en">"Europe is stronger than Russia except for nuclear weapons" has a point. It supports the idea that Europe can protect itself.</span></div>
   <blockquote>
     It is a core interest of the United States to negotiate an expeditious cessation of hostilities in Ukraine, in order to stabilize European economies, prevent unintended escalation or expansion of the war, and reestablish strategic stability with Russia…
     <span class="ja">ウクライナでの戦闘の速やかな停止を交渉でまとめることは、米国の核心的利益だ。欧州経済を安定させ、意図しない戦争の拡大を防ぎ、<strong>ロシアとの戦略的安定を再構築する</strong>ために。</span>
     <cite>2025 NSS, Promoting European Greatness(p.25)</cite>
   </blockquote>
+  <div class="mv"><span class="mv-ja">停戦を「米国の核心的利益」と書いたのは、ウクライナの勝利より戦争を終わらせることを優先する、という方向転換をはっきり示していると思う。</span><span class="mv-en" lang="en">Calling a ceasefire a "core interest" shows a clear change: ending the war matters more than Ukraine winning.</span></div>
   <p>
     戦後はウクライナが「存続可能な国家」として再建されることも目標に入っています。
     一方で、<strong>戦争に「非現実的な期待」を持つ欧州の当局者</strong>とは対立していると認め、その多くは「不安定な少数与党政権」で、
     <strong>野党を抑えるために民主主義の基本原則を踏みにじっている</strong>、と欧州の政府をはっきり批判しています。
     また、戦争がかえって欧州(とくにドイツ)の対外依存を深めた例として、<strong>ドイツの化学企業が、国内では手に入らないロシア産ガスを使って中国に巨大工場を建てている</strong>ことを挙げています。
   </p>
+  <div class="mv"><span class="mv-ja">同盟国の政府を「民主主義の基本原則を踏みにじっている」と批判するのは、外交文書としては極めて異例。ドイツ企業の例は具体的で読みごたえがあった。</span><span class="mv-en" lang="en">Saying allied governments "trample democracy" is very unusual in a diplomatic paper. The example of the German company was concrete and interesting.</span></div>
   <h4>それでも欧州は大事 ― 7つの優先事項</h4>
   <p>
     「大西洋の貿易は世界経済と米国の繁栄の柱」「欧州を見捨てることは自滅的だ」とし、目標は<strong>欧州が今の軌道を修正するのを助けること</strong>。
     欧州の<strong>「愛国的な政党」の影響力の拡大は大いに楽観できる理由</strong>だ、とも書いています。対欧政策の優先事項は次の7つです(p.27)。
   </p>
   <ol>
-    <li>欧州内の安定と、<strong>ロシアとの戦略的安定</strong>を再確立する</li>
-    <li>欧州が<strong>自分の足で立ち</strong>、「足並みのそろった<strong>主権国家の集まり</strong>」として動けるようにする。<strong>自らの防衛に主たる責任</strong>を負わせる</li>
-    <li><strong>欧州の現在の軌道への抵抗を、欧州諸国の内部で育てる</strong></li>
-    <li>欧州市場を米国の財・サービスに開かせ、米国の労働者・企業を公正に扱わせる</li>
-    <li>中欧・東欧・南欧の<strong>「健全な国々」</strong>を、通商・武器売却・政治協力・文化教育交流で強くする</li>
-    <li><strong>NATO が「際限なく拡大し続ける同盟」だという認識を終わらせ、その現実も防ぐ</strong></li>
-    <li>重商主義的な過剰生産・技術窃取・サイバー諜報など敵対的な経済慣行に、欧州も対抗させる(=対中)</li>
+    <li>欧州内の安定と、<strong>ロシアとの戦略的安定</strong>を再確立する<div class="mv"><span class="mv-ja">欧州の安定とロシアとの安定を並べたのは、ロシアを「欧州の秩序の一員」として扱い直す発想だと思う。</span><span class="mv-en" lang="en">Putting Europe's stability next to stability with Russia treats Russia again as part of Europe's order.</span></div></li>
+    <li>欧州が<strong>自分の足で立ち</strong>、「足並みのそろった<strong>主権国家の集まり</strong>」として動けるようにする。<strong>自らの防衛に主たる責任</strong>を負わせる<div class="mv"><span class="mv-ja">「主権国家の集まり」は、EU の統合を弱めたいという意味にも読める。欧州が自分で守ることには賛成だが、統合を否定する必要はないと思う。</span><span class="mv-en" lang="en">"A group of sovereign nations" can also mean a weaker EU. I agree Europe should defend itself, but that does not need a weaker EU.</span></div></li>
+    <li><strong>欧州の現在の軌道への抵抗を、欧州諸国の内部で育てる</strong><div class="mv"><span class="mv-ja">相手国の「内部で」抵抗を育てるという書き方は、同盟国に対して使う言葉ではないと感じた。</span><span class="mv-en" lang="en">"Growing resistance inside" other countries is not language you use with allies, I feel.</span></div></li>
+    <li>欧州市場を米国の財・サービスに開かせ、米国の労働者・企業を公正に扱わせる<div class="mv"><span class="mv-ja">市場を開かせる要求は2017年からの続きで、ここはトランプ政権として一貫している。</span><span class="mv-en" lang="en">Opening markets continues from 2017. Here the Trump government is consistent.</span></div></li>
+    <li>中欧・東欧・南欧の<strong>「健全な国々」</strong>を、通商・武器売却・政治協力・文化教育交流で強くする<div class="mv"><span class="mv-ja">一部の国だけを「健全」と呼ぶのは欧州の中で国を選び分けるやり方で、欧州の分断につながると思う。</span><span class="mv-en" lang="en">Calling only some countries "healthy" splits Europe into good and bad. I think it may divide Europe.</span></div></li>
+    <li><strong>NATO が「際限なく拡大し続ける同盟」だという認識を終わらせ、その現実も防ぐ</strong><div class="mv"><span class="mv-ja">NATO の拡大を止めるのはロシアの主張に近い。ウクライナが NATO に入る道を閉ざす意味もあると思う。</span><span class="mv-en" lang="en">Stopping NATO expansion is close to Russia's position. It may also close the door to Ukraine joining NATO.</span></div></li>
+    <li>重商主義的な過剰生産・技術窃取・サイバー諜報など敵対的な経済慣行に、欧州も対抗させる(=対中)<div class="mv"><span class="mv-ja">欧州に対中国の経済政策をそろえさせる点は2022年と目的が同じで、言葉が「価値」から「経済」に変わっただけだと思う。</span><span class="mv-en" lang="en">Asking Europe to join economic steps against China has the same goal as 2022. Only the words changed, from "values" to "economy."</span></div></li>
   </ol>
   <div class="callout">
     <strong>2025年の読みどころ:</strong> 欧州は「守るべき同盟」から<strong>「米国が内側から作り変えたい相手」</strong>になりました。
@@ -554,6 +618,14 @@ table.easy td:nth-child(2){color:var(--muted);}
     <div class="legend"><span><i style="background:var(--seg-mid)"></i>2017(約2.3万語)</span><span><i style="background:var(--brand)"></i>2022(約2.3万語)</span><span><i style="background:var(--accent)"></i>2025(約1万語)</span></div>
     <div class="src">PDFの本文を機械で数えた概数(目次・見出しを含む)。ほかに「EU / European Union」は 3 → 15 → 1回、「Article 5(第5条)」は 1 → 1 → 0回、「sovereign(主権)」は 30 → 11 → 14回。</div>
   </div>
+  <div class="mv-list">
+    <div class="mv-ttl">表の項目ごとの自分の考え(日本語 / English)</div>
+    <div class="mv"><span class="mv-ja"><b class="k">Europe</b>いちばん短い2025年版で最多の49回。欧州への関心はむしろ強まっている。</span><span class="mv-en" lang="en">49 times in the shortest report. Interest in Europe actually grew.</span></div>
+    <div class="mv"><span class="mv-ja"><b class="k">Russia</b>71回→10回の急減。ロシアを「語らない」こと自体が一つのメッセージだと思う。</span><span class="mv-en" lang="en">From 71 to 10. Not talking about Russia is itself a message.</span></div>
+    <div class="mv"><span class="mv-ja"><b class="k">NATO</b>15回→5回。NATO を同盟の中心として語らなくなった。</span><span class="mv-en" lang="en">From 15 to 5. NATO is no longer the center of the story.</span></div>
+    <div class="mv"><span class="mv-ja"><b class="k">democracy</b>88回→8回が最大の変化。価値で結ぶ同盟から、利益で結ぶ同盟への転換を象徴していると思う。</span><span class="mv-en" lang="en">88 to 8 is the biggest change. It shows the move from an alliance of values to an alliance of interests.</span></div>
+    <div class="mv"><span class="mv-ja"><b class="k">climate</b>56回→1回。気候を安全保障の問題と見るかどうかで、2つの政権の考えが正反対だと分かる。</span><span class="mv-en" lang="en">56 to 1. The two governments see climate as a security issue in completely opposite ways.</span></div>
+  </div>
 
   <div class="myview">
     <div class="lbl">自分の考え ・ My view</div>
@@ -574,6 +646,16 @@ table.easy td:nth-child(2){color:var(--muted);}
       <tr><td>⑦ 欧州の中の誰と組むか</td><td><span class="yr y17">2017</span>政府・NATO・EU と<br><span class="yr y22">2022</span>EU・NATO・G7 の枠組みで<br><span class="yr y25">2025</span>「愛国的な政党」・中欧/東欧/南欧の「健全な国々」と。<strong>相手国の内部の勢力を選んで組む</strong></td></tr>
     </tbody>
   </table>
+  <div class="mv-list">
+    <div class="mv-ttl">表の項目ごとの自分の考え(日本語 / English)</div>
+    <div class="mv"><span class="mv-ja"><b class="k">① レンズ</b>「仲間」から「直す相手」へ。米国の立ち位置が「横」から「上」へ移ったのが一番の変化だと思う。</span><span class="mv-en" lang="en">From partner to something to fix. The U.S. moved from standing beside Europe to standing above it.</span></div>
+    <div class="mv"><span class="mv-ja"><b class="k">② ロシア</b>脅威 → 安定を取り戻す相手。ロシアの行動が変わったのではなく、米国の優先順位が変わったのだと思う。</span><span class="mv-en" lang="en">From threat to a partner for stability. Russia did not change; U.S. priorities did.</span></div>
+    <div class="mv"><span class="mv-ja"><b class="k">③ ウクライナ</b>1回だけ → 支援 → 停戦。米国の関心の強さが、ウクライナの運命を大きく左右していると感じる。</span><span class="mv-en" lang="en">Mentioned once, then support, then ceasefire. U.S. interest shapes Ukraine's future a lot.</span></div>
+    <div class="mv"><span class="mv-ja"><b class="k">④ NATO</b>第5条が消えたのは小さく見えて大きい。書かないことで、約束の重みが下がったように見える。</span><span class="mv-en" lang="en">Article 5 disappearing looks small, but it is big. Not writing it makes the promise look weaker.</span></div>
+    <div class="mv"><span class="mv-ja"><b class="k">⑤ EU</b>パートナーから批判の対象へ。EU の評価は3本の中で最も大きく揺れた。</span><span class="mv-en" lang="en">From partner to target of criticism. The EU's image changed the most.</span></div>
+    <div class="mv"><span class="mv-ja"><b class="k">⑥ エネルギーと気候</b>多様化 → 脱ロシア → 米国産を買え。どれもエネルギーを外交の道具にしている点は共通だと思う。</span><span class="mv-en" lang="en">Diversify, then less Russian gas, then buy American energy. All three use energy as a tool of diplomacy.</span></div>
+    <div class="mv"><span class="mv-ja"><b class="k">⑦ 誰と組むか</b>政府ではなく政党を選んで組むのは、同盟の相手を「国」から「考えの近い勢力」へ変える動きだと思う。</span><span class="mv-en" lang="en">Choosing parties, not governments, changes the partner from a country to a political group with similar ideas.</span></div>
+  </div>
   <p>
     大きな流れでいうと、<strong>2017→2022 は「同じ枠組みの中での強弱の変化」</strong>(同盟は守る、ロシアへの評価が厳しくなる、民主主義の言葉が増える)、
     <strong>2022→2025 は「枠組みそのものの組み替え」</strong>(欧州を守る対象から作り変える対象へ、ロシアを抑える相手から安定を取り戻す相手へ)と見ることができます。
@@ -588,10 +670,10 @@ table.easy td:nth-child(2){color:var(--muted);}
 
   <h2 id="s10">10. 変わらないもの</h2>
   <ul>
-    <li><strong>負担の分担 → 移転</strong> ― 3本すべてが欧州にもっと払えと言い、要求は<strong>2% → 「さらに増やせ」→ 5%</strong> と上がり続けています。2025年版は「分担」(burden-sharing)に<strong>「移転」(burden-shifting)</strong>という言葉を足し、「米国がアトラスのように世界秩序を支える時代は終わった」と書きます</li>
-    <li><strong>欧州を敵対勢力に支配させない</strong> ― 2017年は「米国に有利な勢力均衡」、2022年は「一つの地域が敵対的な大国に支配されれば他の地域の利益も損なう」、2025年も「どの敵対者にも欧州を支配させないために強い欧州が必要」と、目的の部分は一貫しています</li>
-    <li><strong>欧州を対中国の仲間にする</strong> ― 2017年は中国の欧州進出を警戒、2022年は NATO で中国リスクを扱う、2025年は欧州に過剰生産・技術窃取への対抗を求める。形は違っても<strong>欧州を中国問題に引き込む</strong>方向は同じです</li>
-    <li><strong>貿易の公正</strong> ― 2017年の「公正で相互的な貿易」は、2025年の「欧州市場を開かせる」へ引き継がれています(2022年は「高い基準」「公正な競争」と、言い方が協調的)</li>
+    <li><strong>負担の分担 → 移転</strong> ― 3本すべてが欧州にもっと払えと言い、要求は<strong>2% → 「さらに増やせ」→ 5%</strong> と上がり続けています。2025年版は「分担」(burden-sharing)に<strong>「移転」(burden-shifting)</strong>という言葉を足し、「米国がアトラスのように世界秩序を支える時代は終わった」と書きます<div class="mv"><span class="mv-ja">要求は政権を問わず上がり続けている。欧州が自分で払う流れはもう止まらないと思う。</span><span class="mv-en" lang="en">Demands keep rising under every government. Europe paying for itself will not stop.</span></div></li>
+    <li><strong>欧州を敵対勢力に支配させない</strong> ― 2017年は「米国に有利な勢力均衡」、2022年は「一つの地域が敵対的な大国に支配されれば他の地域の利益も損なう」、2025年も「どの敵対者にも欧州を支配させないために強い欧州が必要」と、目的の部分は一貫しています<div class="mv"><span class="mv-ja">目的が一貫しているからこそ、手段(とくに誰が担うか)の変化に注目すべきだと思う。</span><span class="mv-en" lang="en">Because the goal stays the same, we should look at how the means change, especially who carries the cost.</span></div></li>
+    <li><strong>欧州を対中国の仲間にする</strong> ― 2017年は中国の欧州進出を警戒、2022年は NATO で中国リスクを扱う、2025年は欧州に過剰生産・技術窃取への対抗を求める。形は違っても<strong>欧州を中国問題に引き込む</strong>方向は同じです<div class="mv"><span class="mv-ja">欧州を中国問題に引き込む流れは3本に共通。欧州が中国とどう付き合うかが、今後の米欧関係の試金石になると思う。</span><span class="mv-en" lang="en">All three pull Europe into the China issue. How Europe deals with China will be a big test for U.S.–Europe ties.</span></div></li>
+    <li><strong>貿易の公正</strong> ― 2017年の「公正で相互的な貿易」は、2025年の「欧州市場を開かせる」へ引き継がれています(2022年は「高い基準」「公正な競争」と、言い方が協調的)<div class="mv"><span class="mv-ja">「公正」の中身が、一緒にルールを作ることから「市場を開け」という要求に変わった。同じ言葉でも圧力の強さが違う。</span><span class="mv-en" lang="en">"Fair trade" changed from making rules together to "open your market." Same words, more pressure.</span></div></li>
   </ul>
 
   <div class="myview">
@@ -611,23 +693,27 @@ table.easy td:nth-child(2){color:var(--muted);}
     変わったのは<strong>①脅威の順位</strong>(2017・2022は中露を正面の相手、2025は中国=経済、ロシア=安定の相手)と<strong>②それを誰が担うか</strong>(米国主導 → 欧州主導へ)。
     2025年版自身が「戦略とは目的と手段をつなぐこと」と書いているので、この枠組みは文書の論理とも合います。
   </p>
+  <div class="mv"><span class="mv-ja">「目的は同じ」という見方は3本を一本の線で説明できるので、答えの軸にいちばん向いていると思う。</span><span class="mv-en" lang="en">Saying "the goal is the same" connects all three reports with one line. It is the best base for an answer.</span></div>
   <h4>B. 現実主義 ― 負担転嫁・オフショア・バランシング</h4>
   <p>
     米国の力が相対的に下がるなか、主戦場(インド太平洋・西半球)に資源を集め、<strong>欧州の防衛は欧州自身に任せる</strong>(地域の大国に均衡を担わせ、米国は外から支える)という考え方。
     2025年版の「勢力均衡」「各国が地域に主たる責任を」「米国は招集者・支援者」は、この理屈にほぼそのまま当てはまります。2017年からの負担要求の上昇も同じ線上で説明できます。
   </p>
+  <div class="mv"><span class="mv-ja">負担転嫁の理論は、2025年版の言葉と驚くほど一致する。ただ「文明」の話は説明できない。</span><span class="mv-en" lang="en">Buck-passing theory fits the 2025 words very well. But it cannot explain the "civilization" talk.</span></div>
   <h4>C. アイデンティティと国内政治の延長(構成主義的な見方)</h4>
   <p>
     同盟の根拠が<strong>「共通の制度と価値(民主主義・法の支配)」から「共通の文明と国民的アイデンティティ」へ</strong>移った、と読む見方。
     2025年版が欧州の移民・言論・出生率に踏み込むのは、<strong>米国内の政治的な争点(移民・言論の自由・DEI)をそのまま外交に持ち出している</strong>から。
     2022年版が「国内と外交の間にはっきりした線はない」「とくに中間層の強さが安全保障の鍵」(p.14)として国内投資を軸にしたのと同じく、NSS は<strong>その時の政権の国内の物語の外向け版</strong>だと言えます。
   </p>
+  <div class="mv"><span class="mv-ja">2025年の特殊さを説明するには、この見方がいちばん強い。ただ国内政治だけでは、2017年から続く負担の要求は説明しにくい。</span><span class="mv-en" lang="en">This view best explains why 2025 is unusual. But home politics alone cannot explain the cost demands since 2017.</span></div>
   <h4>D. 中国要因で決まる欧州の位置</h4>
   <p>
     欧州の扱いは、<strong>中国との競争の中で欧州が何の役に立つか</strong>で決まる、という見方。
     2022年は「民主主義陣営として対中に連携させる」、2025年は「経済(過剰生産・供給網)で対中にそろえさせる」と、欧州に期待する役割が<strong>価値の連合から経済の連合へ</strong>変わりました。
     ロシアとの「戦略的安定」も、資源を中国と西半球に回すための整理と読めます。
   </p>
+  <div class="mv"><span class="mv-ja">欧州を「中国との競争の中での道具」と見る視点は鋭いが、欧州自身が何を望んでいるかが見えにくくなると思う。</span><span class="mv-en" lang="en">Seeing Europe as a tool in the China competition is sharp, but it hides what Europe itself wants.</span></div>
 
   <div class="myview">
     <div class="lbl">自分の考え ・ My view</div>
@@ -641,30 +727,35 @@ table.easy td:nth-child(2){color:var(--muted);}
     <div class="q">Q1. 3本の報告で、欧州の位置づけはどう変わったか?<span class="zh">三份报告中，欧洲的定位发生了怎样的变化？</span></div>
     <div class="a">2017年は「価値を共有するが負担が足りない同盟国」、2022年は「民主主義陣営の基礎的パートナー・最前線」、2025年は「文明の危機にあり、米国が軌道修正を手伝う相手」。2017→2022は同じ枠の中での強化、2022→2025は枠そのものの組み替え。</div>
     <div class="zh-say">欧洲的定位从2017年“价值观相同、但分担不足的盟友”，到2022年“民主阵营的基础伙伴和前线”，再到2025年“面临文明危机、需要美国帮助纠正方向的对象”。前一次是同一框架内的强化，后一次是框架本身的重组。</div>
+    <div class="mv"><span class="mv-ja">「枠の中での強化」と「枠の組み替え」という2段の対比は短くて説得力があるので、最初に言い切るのがよいと思う。</span><span class="mv-en" lang="en">The contrast "stronger inside the frame" versus "a new frame" is short and convincing. Say it first.</span></div>
   </div>
 
   <div class="qa">
     <div class="q">Q2. ロシアに対する認識はどう変化したか?<span class="zh">美国对俄罗斯的认知如何演变？</span></div>
     <div class="a">2017年は中国と並ぶ「修正主義国」。2022年は全面侵攻を受けて「差し迫った持続的脅威」となり、戦争を「戦略的失敗」にさせることが目標。2025年はロシアを米国自身の脅威とは書かず、「ロシアとの戦略的安定の再構築」と「速やかな停戦」を核心的利益とし、米国は対抗の当事者から欧露の調停役へ移った。</div>
     <div class="zh-say">2017年把俄罗斯定义为“修正主义大国”；2022年升级为“迫在眉睫且持续的威胁”；而2025年报告不再把俄罗斯直接称为对美国的威胁，而是强调“与俄罗斯重建战略稳定”和“尽快停火”，美国从对抗者转变为欧俄之间的调停者。</div>
+    <div class="mv"><span class="mv-ja">ロシアの評価の変化は、数字(71回→10回)を添えると印象に残ると思う。</span><span class="mv-en" lang="en">Adding numbers, like 71 times to 10, makes the change easy to remember.</span></div>
   </div>
 
   <div class="qa">
     <div class="q">Q3. 変わらない部分はあるか?<span class="zh">有没有不变的部分？</span></div>
     <div class="a">ある。①負担の分担(2% → 上積み → 5%、2025年は「負担の移転」)、②敵対勢力に欧州を支配させないという目的、③欧州を対中国の協力相手に組み込むこと。要求は上がり続け、米国の関与はだんだん条件つきになった。</div>
     <div class="zh-say">贯穿三份报告不变的是：第一，责任分担，从GDP的2%到“承担更多”，再到“海牙承诺”的5%，2025年更提出“责任转移”；第二，防止敌对大国主导欧洲这一目标；第三，把欧洲拉入对华竞争。美国对欧洲的承诺越来越有条件。</div>
+    <div class="mv"><span class="mv-ja">「変わらないもの」を聞かれたら、2%→5%の数字を必ず入れると答えが具体的になる。</span><span class="mv-en" lang="en">When asked what stays the same, always say "2% to 5%." It makes the answer concrete.</span></div>
   </div>
 
   <div class="qa">
     <div class="q">Q4. 2025年版はなぜ「文明」を強調するのか?<span class="zh">2025年报告为什么强调“文明”？</span></div>
     <div class="a">欧州の問題を軍事費や経済から「文明の消滅」(移民・言論の自由・出生率・国民的アイデンティティ)の次元へ引き上げ、同盟の根拠を「共通の制度と価値」から「共通の文明」へ置き換えた。米国内の争点(移民・言論・DEI)を外交に持ち出したもので、欧州の「愛国的な政党」を支持するという内政への関与にもつながっている。</div>
     <div class="zh-say">2025年报告把欧洲的问题从军费和经济提升到“文明消亡”的层面，把移民、言论自由、出生率等内政问题纳入安全战略，同盟的基础也从“共同的制度与价值观”变成了“共同的文明”。这反映了美国国内政治议程向外延伸，报告甚至表示看好欧洲“爱国政党”影响力的上升。</div>
+    <div class="mv"><span class="mv-ja">文明の話は感情的になりやすいので、原文の言葉(civilizational erasure)を引いて、事実として落ち着いて説明するのがよいと思う。</span><span class="mv-en" lang="en">The civilization topic can get emotional. Quote the original words and explain them calmly.</span></div>
   </div>
 
   <div class="qa">
     <div class="q">Q5. この変化をどう説明するか?<span class="zh">如何解释这种变化？</span></div>
     <div class="a">目的―手段の枠組みで説明できる。目的(敵対大国にユーラシアを支配させない)は不変で、変わったのは脅威の順位(中国・西半球が上、ロシアは安定の相手)と、担い手(米国主導から欧州主導へ)。現実主義の負担転嫁と、国内政治の延長という2つの見方で補える。</div>
     <div class="zh-say">可以用“目标—手段”框架来解释：美国防止敌对大国主导欧亚大陆的目标基本不变，变化的是威胁的排序（中国和西半球优先，俄罗斯变成需要稳定关系的对象）和承担者（从美国主导转向欧洲自主）。再结合现实主义的“责任转嫁”逻辑和国内政治的延伸，就能形成比较完整的解释。</div>
+    <div class="mv"><span class="mv-ja">枠組みを1つに決めて残りを補足にすると、先生の言う「説明力」が出ると思う。</span><span class="mv-en" lang="en">Choose one framework as the base and use the others as support. That gives the "explanatory power" the teacher wants.</span></div>
   </div>
 
   <p class="note-gap">原文を読み直すなら、ここだけで足ります ― 2017:pp.25–26(中露の位置づけ)・pp.47–48(欧州) / 2022:pp.8–9(中露の違い)・pp.25–27(ロシア)・pp.38–40(欧州) / 2025:pp.1–2(冷戦後の戦略批判)・pp.8–14(原則と優先事項)・pp.25–27(欧州)。</p>
@@ -1063,7 +1154,7 @@ Third, <strong>neighbors need a place to talk together</strong>. Europe has the 
   <p class="note-gap">
     出典:班のグループで共有された南京大学クラウド(box.nju.edu.cn)の3ファイル ― NSS-Final-12-18-2017-0905.pdf(68ページ)、Biden-Harris-Administrations-National-Security-Strategy-10.2022.pdf(48ページ)、2025-National-Security-Strategy.pdf(33ページ)。
     ページ番号は各文書に印刷されたもの。11節(分析の枠組み)と12節の答えの骨組みは、原文ではなく整理のための見方です。13節は意見の答え例(英語は簡単な語彙で書き直したもの)。
-    NSS の外の背景知識:ハーグ公約の日付、フィンランド(2023年)・スウェーデン(2024年)の NATO 加盟、日本の2022年の方針(2027年度に防衛関連費を GDP比2%へ)、EU の「戦略的自律」の議論、G7 の対ロシア制裁への日本の参加とウクライナ支援、2022年の NATO 首脳会議への日本の首相の初出席、サハリンの天然ガス事業、日本の防衛力整備5年間で約43兆円、CPTPP(2018年発効)と RCEP(日本は2022年発効)、ドイツの天然ガスのロシア依存(侵攻前は半分以上)、中国が日本の最大級の貿易相手であること。
+    NSS の外の背景知識:ハーグ公約の日付、フィンランド(2023年)・スウェーデン(2024年)の NATO 加盟、日本の2022年の方針(2027年度に防衛関連費を GDP比2%へ)、EU の「戦略的自律」の議論、G7 の対ロシア制裁への日本の参加とウクライナ支援、2022年の NATO 首脳会議への日本の首相の初出席、サハリンの天然ガス事業、日本の防衛力整備5年間で約43兆円、CPTPP(2018年発効)と RCEP(日本は2022年発効)、ドイツの天然ガスのロシア依存(侵攻前は半分以上)、中国が日本の最大級の貿易相手であること、NATO の GDP比2%目標(2014年合意)と5%の内訳(中核の国防費3.5%+関連1.5%)、中国の WTO 加盟(2001年)、EU の外国投資審査の強化、日本の経済安全保障推進法(2022年)。
   </p>
 
 </div>
